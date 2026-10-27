@@ -57,7 +57,7 @@ protected:
 	TArray<TObjectPtr<AZCZombieSpawner>> ZombieSpawners;
 
 	UPROPERTY(EditAnywhere, Category = "ZC|Weapon")
-	TArray<FName> Weapons;//全局配置的武器，升级什么的都用该数组和对应指针。
+	TArray<FName> Weapons;//全局配置的武器，升级什么的都用该数组和对应指针。不存具体数据，单纯作为索引
 
 	int32 CurrentAliveZombie = 0;//场上还剩余的僵尸，全死完进入下一波
 	int32 Wave = 0;//当前波次
