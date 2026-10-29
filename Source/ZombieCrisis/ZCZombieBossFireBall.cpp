@@ -1,0 +1,56 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "ZCZombieBossFireBall.h"
+#include "ZCZombieBossCharacter.h"
+
+// Sets default values
+AZCZombieBossFireBall::AZCZombieBossFireBall()
+{
+ 	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
+	PrimaryActorTick.bCanEverTick = true;
+
+}
+
+// Called when the game starts or when spawned
+void AZCZombieBossFireBall::BeginPlay()
+{
+	Super::BeginPlay();
+
+	AZCZombieBossCharacter* FireBallOwner = Cast<AZCZombieBossCharacter>(Owner);
+	if (!IsValid(FireBallOwner)) return;
+	FlyingDirection = FireBallOwner->GetActorForwardVector();
+	StartPosition = FireBallOwner->GetFireBallStartLocation();
+}
+
+// Called every frame
+void AZCZombieBossFireBall::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+	if (ElapsedTime > (ScaleDuration + FlyingDuration)) {
+		Destroy();
+		return;
+	}
+	ElapsedTime += DeltaTime;
+	if (ElapsedTime > ScaleDuration) {
+		float Alpha = FMath::Clamp(
+			(ElapsedTime - ScaleDuration) / (FlyingDuration + ScaleDuration),
+			0.f, 1.f
+		);
+		if (!bIsFlying&&Alpha >= 0.5) {
+			bIsFlying = true;
+			AZCZombieBossCharacter* Boss = Cast<AZCZombieBossCharacter>(GetOwner());
+			if (IsValid(Boss)) {
+				Boss->AttackFinished();
+			}
+		}
+		FVector EndPosition = StartPosition + FlyingDirection * FlyingDuration * FlyingSpeed;
+		FVector CurrentPosition = FMath::Lerp(StartPosition, EndPosition, Alpha);
+		SetActorLocation(CurrentPosition, true);
+	}
+	else {
+		SetActorScale3D(FVector(ElapsedTime / ScaleDuration + 1));
+	}
+}
+

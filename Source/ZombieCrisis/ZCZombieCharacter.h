@@ -43,16 +43,16 @@ protected:
 	) override;
 
 	UFUNCTION(BlueprintCallable, Category = "Attack")
-	void StartAttack(AActor* NewTarget);//开始攻击
+	virtual void StartAttack(AActor* NewTarget);//开始攻击
 
 	UFUNCTION(BlueprintCallable, Category = "Attack")
-	void StopAttack(AActor* LeavingTarget);//停止攻击，即判定失效了
+	virtual void StopAttack(AActor* LeavingTarget);//停止攻击，即判定失效了
 
 	UFUNCTION(BlueprintCallable, Category = "Attack")
 	void AttackHitCheck();//动画播完后判断是否击中
 
 	UFUNCTION(BlueprintCallable, Category = "Attack")
-	void AttackFinished();//角色未离开范围，一次攻击结束，会继续攻击
+	virtual void AttackFinished();//角色未离开范围，一次攻击结束，会继续攻击
 
 	void RestartAttackIfStillInRange();//如果离开就退出，否则执行Start Attack函数
 
@@ -73,6 +73,4 @@ protected:
 	bool bIsAttacking = false;
 	bool bIsTargetInAttackRange = false;
 	bool bIsDead = false;
-private:
-	FVector KnockbackVelocityEachAxis;
 };
