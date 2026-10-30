@@ -22,11 +22,51 @@ void AZCZombieBossCharacter::SpawnFireBall()
 	FActorSpawnParameters SpawnParas{};
 	SpawnParas.Owner = this;
 
+	SpawnTransform.SetLocation(
+		GetCapsuleComponent()->GetComponentLocation()
+		+
+		GetActorForwardVector() * GetCapsuleComponent()->GetScaledCapsuleRadius()
+	);
+
 	AZCZombieBossFireBall* FireBall = World->SpawnActor<AZCZombieBossFireBall>(
 		FireBallClass,
 		SpawnTransform,
 		SpawnParas
 	);
+}
+
+void AZCZombieBossCharacter::Tick(float DeltaTime)
+{
+	Super::Tick(DeltaTime);
+
+	if (bIsTurning && !bIsAttacking) {
+		if (IsValid(AttackTarget)) {
+			FVector Direction = (AttackTarget->GetActorLocation() - this->GetActorLocation()).GetSafeNormal2D();
+			if (FVector::DotProduct(
+				Direction,
+				GetActorForwardVector().GetSafeNormal2D()
+			) < FMath::Cos(FMath::DegreesToRadians(5.f))) {
+				const FRotator NextRotation = FMath::RInterpConstantTo(
+					GetActorRotation(),
+					Direction.Rotation(),
+					DeltaTime,
+					360.f
+				);
+				SetActorRotation(NextRotation);
+			}
+			else {
+				bIsTurning = false;
+				BP_PlayAttackAnimation();
+			}
+
+		}
+	}
+}
+
+void AZCZombieBossCharacter::OnHandsLowered()
+{
+	bIsTurning = true;
+	
 }
 
 void AZCZombieBossCharacter::StartAttack(AActor* NewTarget)
@@ -50,34 +90,28 @@ void AZCZombieBossCharacter::StartAttack(AActor* NewTarget)
 
 	if (bIsAttacking) return;
 	bIsAttacking = true;
-	SpawnTransform.SetLocation(
-		GetCapsuleComponent()->GetComponentLocation()
-		+
-		GetActorForwardVector()*GetCapsuleComponent()->GetScaledCapsuleRadius()
-	);
 
 	BP_PlayAttackAnimation();
 }
 
 void AZCZombieBossCharacter::AttackFinished()
 {
-	/*
+
 	bIsAttacking = false;
 	bIsAnimationStarted = false;
-	*/
 	if (!bIsTargetInAttackRange || !IsValid(AttackTarget)) {
 		AttackTarget = nullptr;
 		return;
 	}
 
-	FVector Direction = AttackTarget->GetActorLocation() - this->GetActorLocation();
-	SetActorRotation(Direction.Rotation());
-
-	SpawnTransform.SetLocation(
-		GetCapsuleComponent()->GetComponentLocation()
-		+
-		GetActorForwardVector() * GetCapsuleComponent()->GetScaledCapsuleRadius()
-	);
+	FVector Direction = (AttackTarget->GetActorLocation() - this->GetActorLocation()).GetSafeNormal2D();
+	if (FVector::DotProduct(
+			Direction, 
+			GetActorForwardVector().GetSafeNormal2D()
+		) < FMath::Cos(FMath::DegreesToRadians(5.f))) {
+		BP_LowerAttackAnimation();
+		return;
+	}
 
 	GetWorldTimerManager().SetTimerForNextTick(
 		this,

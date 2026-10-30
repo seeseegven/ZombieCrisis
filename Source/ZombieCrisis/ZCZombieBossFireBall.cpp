@@ -34,11 +34,18 @@ void AZCZombieBossFireBall::Tick(float DeltaTime)
 	}
 	ElapsedTime += DeltaTime;
 	if (ElapsedTime > ScaleDuration) {
+		if (!bBeginRecoil) {
+			bBeginRecoil = true;
+			AZCZombieBossCharacter* Boss = Cast<AZCZombieBossCharacter>(GetOwner());
+			if (IsValid(Boss)) {
+				Boss->BP_PlayFireRecoil();
+			}
+		}
 		float Alpha = FMath::Clamp(
 			(ElapsedTime - ScaleDuration) / (FlyingDuration + ScaleDuration),
 			0.f, 1.f
 		);
-		if (!bIsFlying&&Alpha >= 0.5) {
+		if (!bIsFlying&&Alpha >= 0.2) {
 			bIsFlying = true;
 			AZCZombieBossCharacter* Boss = Cast<AZCZombieBossCharacter>(GetOwner());
 			if (IsValid(Boss)) {

@@ -32,6 +32,7 @@ protected:
 	FVector FlyingDirection;
 	FVector StartPosition;
 	bool bIsFlying = false;
+	bool bBeginRecoil = false;
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
