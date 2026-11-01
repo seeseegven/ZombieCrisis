@@ -6,6 +6,8 @@
 #include "GameFramework/Actor.h"
 #include "ZCZombieBossFireBall.generated.h"
 
+class UNiagaraSystem;
+
 UCLASS()
 class ZOMBIECRISIS_API AZCZombieBossFireBall : public AActor
 {
@@ -28,10 +30,15 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "TimeSettings")
 	float FlyingSpeed;
 
+	UFUNCTION(BlueprintCallable)
+	void HandleOverlap(AActor* OtherActor);
+
+	UPROPERTY(EditAnywhere, Category = "FX")
+	TObjectPtr<UNiagaraSystem> BoomSystem = nullptr;
+
 	float ElapsedTime = 0.f;
 	FVector FlyingDirection;
 	FVector StartPosition;
-	bool bIsFlying = false;
 	bool bBeginRecoil = false;
 public:	
 	// Called every frame

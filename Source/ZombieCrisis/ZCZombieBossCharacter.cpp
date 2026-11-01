@@ -14,10 +14,19 @@ FVector AZCZombieBossCharacter::GetFireBallStartLocation() const
 
 void AZCZombieBossCharacter::SpawnFireBall()
 {
+	if (!IsValid(AttackTarget)) return;
+
+	FVector Direction = (AttackTarget->GetActorLocation() - this->GetActorLocation()).GetSafeNormal2D();
+	if (FVector::DotProduct(
+		Direction,
+		GetActorForwardVector().GetSafeNormal2D())
+		< FMath::Cos(FMath::DegreesToRadians(5.f))) {
+		BP_LowerAttackAnimation();
+		return;
+	}
 	if (!IsValid(FireBallClass)) return;
 	UWorld* World = GetWorld();
 	if (!IsValid(World)) return;
-
 
 	FActorSpawnParameters SpawnParas{};
 	SpawnParas.Owner = this;
@@ -33,13 +42,20 @@ void AZCZombieBossCharacter::SpawnFireBall()
 		SpawnTransform,
 		SpawnParas
 	);
+	GetWorldTimerManager().SetTimer(
+		AttackTimerHandle,
+		this,
+		&AZCZombieBossCharacter::SpawnFireBall,
+		1/FireRate,
+		false
+	);
 }
 
 void AZCZombieBossCharacter::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (bIsTurning && !bIsAttacking) {
+	if (bIsTurning) {
 		if (IsValid(AttackTarget)) {
 			FVector Direction = (AttackTarget->GetActorLocation() - this->GetActorLocation()).GetSafeNormal2D();
 			if (FVector::DotProduct(
@@ -56,23 +72,17 @@ void AZCZombieBossCharacter::Tick(float DeltaTime)
 			}
 			else {
 				bIsTurning = false;
-				BP_PlayAttackAnimation();
+				StartAttack(AttackTarget);
 			}
-
 		}
 	}
-}
-
-void AZCZombieBossCharacter::OnHandsLowered()
-{
-	bIsTurning = true;
-	
 }
 
 void AZCZombieBossCharacter::StartAttack(AActor* NewTarget)
 {
 	AttackTarget = NewTarget;
-	bIsTargetInAttackRange = true;
+	//bIsTargetInAttackRange = true;
+	//bIsAttacking = true;
 
 	AAIController* BossController = Cast<AAIController>(GetController());
 	if (IsValid(BossController)) {
@@ -84,12 +94,15 @@ void AZCZombieBossCharacter::StartAttack(AActor* NewTarget)
 		BossController->PauseMove(FAIRequestID::CurrentRequest);
 		//BossController->StopMovement();
 	}
-	if (!IsValid(NewTarget)) return;
+	if (!IsValid(NewTarget)) {
+		AttackTarget = nullptr;
+		return;
+	}
 	FVector Direction = NewTarget->GetActorLocation() - this->GetActorLocation();
 	SetActorRotation(Direction.Rotation());
 
-	if (bIsAttacking) return;
-	bIsAttacking = true;
+	//if (bIsAttacking) return;
+	//bIsAttacking = true;
 
 	BP_PlayAttackAnimation();
 }
@@ -119,13 +132,17 @@ void AZCZombieBossCharacter::AttackFinished()
 	);
 }
 
+
 void AZCZombieBossCharacter::StopAttack(AActor* LeavingTarget)
 {
 	if (LeavingTarget != AttackTarget) return;
 
-	bIsAttacking = false;
-	bIsTargetInAttackRange = false;
+	//bIsAttacking = false;
+	//bIsTargetInAttackRange = false;
 	AttackTarget = nullptr;
+	bIsTurning = false;
+
+	GetWorldTimerManager().ClearTimer(AttackTimerHandle);
 
 	AAIController* BossController = Cast<AAIController>(GetController());
 	if (IsValid(BossController)) {
