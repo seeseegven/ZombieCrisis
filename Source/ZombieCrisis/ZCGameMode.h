@@ -49,7 +49,14 @@ public:
 	void UpgradePlayerMaxHealth(float NewMaxHealth);
 
 	const TObjectPtr<UZCPlayerProgressionComponent> GetPlayerProgressionComponent() const;
+	TPair<int32, int32> GetRowAndCol(float X, float Y);
+	bool CheckCanPlace(int32 X, int32 Y);
+	bool CheckPosIsValid(float PosX, float PosY);
+	void SetCanPlaceStatus(int32 X, int32 Y);
+	FVector GetGridPosition(int32 X, int32 Y);
 protected:
+	void InitializePlaceArray();
+
 	UPROPERTY(EditDefaultsOnly, Category = "Score")
 	int32 ZombieKilledScore = 100;
 
@@ -65,6 +72,15 @@ protected:
 	FTimerHandle WaveTimerHandle;//波次之前间隔的计时器
 
 	void SpawningEachWave();
+
+	float MinX = -2000.f;
+	float MinY = -600.f;
+	float MaxX = -800.f;
+	float MaxY = 600.f;
+	float Length = 200.f;
+
+	TArray<TArray<bool>> CanPlace;
+
 private:
 	int32 UnlockIndex = 0;
 	int32 DamageMuliplierIndex = 0;

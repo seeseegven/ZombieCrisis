@@ -99,6 +99,12 @@ void AZCGameMode::StartPlay()
 	PlayerProgression->ApplyNewLevelRewards();
 	ZombieSpawners.Reset();
 
+	MinX = -3429.f;
+	MinY = -2170.f;
+	MaxX = 3429.f;
+	MaxY = 1785.f;
+	Length = 200.f;
+
 	TArray<AActor*> SpawnersInMap;
 
 	UGameplayStatics::GetAllActorsOfClass(
@@ -115,6 +121,9 @@ void AZCGameMode::StartPlay()
 	}
 
 	SpawningEachWave();
+
+	InitializePlaceArray();
+	
 }
 
 void AZCGameMode::HandleRestartLevel()
@@ -264,6 +273,86 @@ void AZCGameMode::UpgradePlayerMaxHealth(float NewMaxHealth)
 const TObjectPtr<UZCPlayerProgressionComponent> AZCGameMode::GetPlayerProgressionComponent() const
 {
 	return PlayerProgression;
+}
+
+TPair<int32, int32> AZCGameMode::GetRowAndCol(float X, float Y)
+{
+	int IndexX, IndexY;
+
+	if (X == MaxX) IndexX = (int32)((MaxX - MinX) / Length);
+	else IndexX = (int32)((X - MinX) / Length + 0.5);
+	if (Y == MaxY)IndexY = (int32)((MaxY - MinY) / Length);
+	else IndexY = (int32)((Y - MinY) / Length + 0.5);
+	return TPair<int32, int32>(IndexX, IndexY);
+}
+
+bool AZCGameMode::CheckCanPlace(int32 X, int32 Y)
+{
+	if (!CanPlace.IsValidIndex(X) || !CanPlace[X].IsValidIndex(Y)) return false;
+	return CanPlace[X][Y];
+}
+
+bool AZCGameMode::CheckPosIsValid(float PosX, float PosY)
+{
+	if (PosX<MinX || PosX>MaxX || PosY<MinY || PosY>MaxY) return false;
+	return true;
+}
+
+void AZCGameMode::SetCanPlaceStatus(int32 X, int32 Y)
+{
+	CanPlace[X][Y] = false;
+}
+
+FVector AZCGameMode::GetGridPosition(int32 X, int32 Y)
+{
+	return FVector(
+		MinX + X*Length,
+		MinY+Y*Length,
+		0
+	);
+}
+
+void AZCGameMode::InitializePlaceArray()
+{
+	const int32 RowCount = static_cast<int32>((MaxX - MinX) / Length + 1);
+	const int32 ColCount = static_cast<int32>((MaxY - MinY) / Length + 1);
+	CanPlace.SetNum(RowCount);
+	for (TArray<bool>& Row : CanPlace) {
+		Row.Init(true, ColCount);
+	}
+
+	UWorld* World = GetWorld();
+	if (!IsValid(World)) return;
+
+	FVector HalfExtent(Length * 0.5f, Length * 0.5f, 90.f);
+	FCollisionShape CheckBox = FCollisionShape::MakeBox(HalfExtent);
+
+	for (int32 X = 0; X < RowCount; X++) {
+		for (int32 Y = 0; Y < ColCount; Y++) {
+			FVector CheckCenter = GetGridPosition(X, Y);
+			CheckCenter.Z += HalfExtent.Z;
+
+			bool bBlocked = World->OverlapBlockingTestByChannel(
+				CheckCenter,
+				FQuat::Identity,
+				ECC_GameTraceChannel3,
+				CheckBox
+			);
+
+			CanPlace[X][Y] = !bBlocked;
+
+			DrawDebugBox(
+				World,
+				CheckCenter,
+				HalfExtent,
+				bBlocked ? FColor::Red : FColor::Green,
+				false,
+				20.f,
+				0,
+				2.0f
+			);
+		}
+	}
 }
 
 int32 AZCGameMode::ManageSpawningCount()
