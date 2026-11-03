@@ -102,7 +102,6 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 			Computed.ExplosionRadius = Definition->ExplosiveConfig.BaseExplosionRadius;
 			Computed.TriggerType = Definition->ExplosiveConfig.TriggerType;
 			Computed.WorldActorClass = Definition->WorldActorClass;
-			Computed.PlacementOffset = Definition->PlacementOffset;
 			// 只是复制初速度配置，不在这里执行投掷；实际是否使用由场景实体类决定。
 			Computed.ThrowVelocity = Definition->ThrowVelocity;
 
@@ -122,7 +121,6 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 
 		case EZCWeaponType::Wall:
 			Computed.WorldActorClass = Definition->WorldActorClass;
-			Computed.PlacementOffset = Definition->PlacementOffset;
 			Computed.MaxHealth = Definition->BaseMaxHealth;
 			break;
 		}

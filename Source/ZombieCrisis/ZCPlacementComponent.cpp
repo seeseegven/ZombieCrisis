@@ -6,9 +6,12 @@
 #include "ZCGameMode.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/Character.h"
+#include "ZCWeaponBombAndWall.h"
+#include "ZCPlayerProgressionComponent.h"
+#include "ZCWeaponTypes.h"
 
 // Sets default values for this component's properties
-UZC_PlacementComponent::UZC_PlacementComponent()
+UZCPlacementComponent::UZCPlacementComponent()
 {
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
@@ -19,7 +22,7 @@ UZC_PlacementComponent::UZC_PlacementComponent()
 
 
 // Called when the game starts
-void UZC_PlacementComponent::BeginPlay()
+void UZCPlacementComponent::BeginPlay()
 {
 	Super::BeginPlay();
 
@@ -27,10 +30,8 @@ void UZC_PlacementComponent::BeginPlay()
 	
 }
 
-void UZC_PlacementComponent::SpawnEntity()
+void UZCPlacementComponent::SpawnEntity()
 {
-	if (!IsValid(PlaceClass)) return;
-
 	UWorld* World = GetWorld();
 	if (!IsValid(World)) return;
 
@@ -39,22 +40,35 @@ void UZC_PlacementComponent::SpawnEntity()
 	);
 	if (!IsValid(GameMode)) return;
 
+	UZCPlayerProgressionComponent* Progression
+		= GameMode->FindComponentByClass<UZCPlayerProgressionComponent>();
+	if (!IsValid(Progression)) return;
+
+	const FZCWeaponComputedStats* States = Progression->GetWeaponStates().Find(FName("Barrel"));
+	if (!States || !States->WorldActorClass) return;
+
 	FTransform SpawnTransform{};
 	SpawnTransform.SetLocation(
 		FVector(
 			GameMode->GetGridPosition(SpawnIndexX, SpawnIndexY)
 		)
 	);
-	AActor* SpawnedActor = World->SpawnActor<AActor>(
-		PlaceClass,
-		SpawnTransform
+	FActorSpawnParameters SpawnParams{};
+	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+	AZCWeaponBombAndWall* SpawnedActor = World->SpawnActor<AZCWeaponBombAndWall>(
+		States->WorldActorClass,
+		SpawnTransform,
+		SpawnParams
 	);
+	//AZCWeaponBombAndWall* PlacedWeapon = Cast<AZCWeaponBombAndWall>(SpawnedActor);
 	if (IsValid(SpawnedActor)) {
+		SpawnedActor->SetBasicProperty(*States);
 		GameMode->SetCanPlaceStatus(SpawnIndexX, SpawnIndexY);
 	}
 }
 
-void UZC_PlacementComponent::ManagePlacement()
+void UZCPlacementComponent::ManagePlacement()
 {
 	AZCGameMode* GameMode = Cast<AZCGameMode>(
 		UGameplayStatics::GetGameMode(this)
@@ -87,6 +101,18 @@ void UZC_PlacementComponent::ManagePlacement()
 	SpawnIndexX = X;
 	SpawnIndexY = Y;
 	SpawnEntity();
+}
+
+void UZCPlacementComponent::HandleWeaponElimination()
+{
+	AZCGameMode* GameMode = Cast<AZCGameMode>(
+		UGameplayStatics::GetGameMode(this)
+	);
+	if (!IsValid(GameMode)) return;
+	if (!IsValid(GetOwner())) return;
+
+	GameMode->SetCanPlaceStatus(SpawnIndexX, SpawnIndexY);
+	GetOwner()->Destroy();
 }
 
 

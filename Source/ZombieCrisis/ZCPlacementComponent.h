@@ -9,16 +9,17 @@
 class ATargetPoint;
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
-class ZOMBIECRISIS_API UZC_PlacementComponent : public UActorComponent
+class ZOMBIECRISIS_API UZCPlacementComponent : public UActorComponent
 {
 	GENERATED_BODY()
 
 public:	
 	// Sets default values for this component's properties
-	UZC_PlacementComponent();
+	UZCPlacementComponent();
 
 	UFUNCTION(BlueprintCallable)
 	void ManagePlacement();
+	void HandleWeaponElimination();
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;

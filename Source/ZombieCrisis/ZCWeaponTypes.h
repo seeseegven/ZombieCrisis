@@ -166,12 +166,6 @@ struct FZCWeaponDefinitionRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, Category = "Weapon|WorldActor", meta = (ClampMin = "0.0"))
 	float BaseMaxHealth = 100.0f;
 
-	// 投放起点相对玩家的局部位置偏移，单位为厘米。
-	// X 向前、Y 向右、Z 向上；实际世界落点由以后投放时计算。
-	// 它与手持外观的 VisualRelativeTransform 分别配置。
-	UPROPERTY(EditAnywhere, Category = "Weapon|Placement")
-	FVector PlacementOffset = FVector::ZeroVector;
-
 	// 投掷型实体的局部初速度，单位为厘米/秒，X 向前、Y 向右、Z 向上。
 	// 手雷类以后读取它来发起投掷；不投掷的地雷、油桶等保持为零。
 	UPROPERTY(EditAnywhere, Category = "Weapon|Placement")
@@ -283,9 +277,6 @@ struct FZCWeaponComputedStats
 	// 使用后实际留在世界中的实体类，仅爆炸物和假墙使用。
 	UPROPERTY(VisibleAnywhere, Category = "Weapon|Placement")
 	TSubclassOf<AActor> WorldActorClass;
-
-	UPROPERTY(VisibleAnywhere, Category = "Weapon|Placement")
-	FVector PlacementOffset = FVector::ZeroVector;
 
 	UPROPERTY(VisibleAnywhere, Category = "Weapon|Placement")
 	FVector ThrowVelocity = FVector::ZeroVector;

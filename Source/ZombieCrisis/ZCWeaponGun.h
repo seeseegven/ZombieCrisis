@@ -28,5 +28,4 @@ protected:
 private:
 	virtual bool WeaponApply() override;
 	virtual void UpdateProperty(const FZCWeaponComputedStats& Value) override;
-	void DrawTraceEffect();
 };
