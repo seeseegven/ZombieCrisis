@@ -3,6 +3,9 @@
 
 #include "ZCWeaponBombAndWall.h"
 #include "ZCPlacementComponent.h"
+#include "NiagaraFunctionLibrary.h"
+#include "GameFramework/DamageType.h"
+#include "Kismet/GameplayStatics.h"
 
 void AZCWeaponBombAndWall::SetBasicProperty(const FZCWeaponComputedStats& States)
 {
@@ -93,6 +96,28 @@ bool AZCWeaponBombAndWall::WeaponApply()
 void AZCWeaponBombAndWall::Explosion()
 {
 	//伤害，特效
+	if (!IsValid(BoomNiagara)) return;
+	
+	if (bCanDamage && WeaponDamage > 0.f && ExplosionRadius > 0.f) {
+		UGameplayStatics::ApplyRadialDamage(
+			this,
+			WeaponDamage,
+			GetActorLocation(),
+			ExplosionRadius,
+			UGameplayStatics::StaticClass(),
+			{},
+			this,
+			nullptr,
+			true,
+			ECC_MAX
+		);
+	}
+
+	UNiagaraFunctionLibrary::SpawnSystemAtLocation(
+		this,
+		BoomNiagara,
+		GetActorLocation()
+	);
 	PlacementComponent->HandleWeaponElimination();
 }
 

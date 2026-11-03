@@ -29,9 +29,6 @@ protected:
 	UPROPERTY(EditInstanceOnly)
 	TObjectPtr<ATargetPoint> TestPoint = nullptr;
 
-	UPROPERTY(EditDefaultsOnly, Category = "Placement")
-	TSubclassOf<AActor> PlaceClass;
-
 	FVector PlacePosition;
 	int32 SpawnIndexX, SpawnIndexY;
 };

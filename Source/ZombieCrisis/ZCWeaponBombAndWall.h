@@ -8,6 +8,7 @@
 #include "ZCWeaponBombAndWall.generated.h"
 
 class UZCPlacementComponent;
+class UNiagaraSystem;
 
 /**
  * 
@@ -31,6 +32,9 @@ protected:
 	
 	UPROPERTY(VisibleAnywhere, Category = "Placement")
 	TObjectPtr<UZCPlacementComponent> PlacementComponent = nullptr;
+
+	UPROPERTY(EditDefaultsOnly, Category = "FX")
+	TObjectPtr<UNiagaraSystem> BoomNiagara = nullptr;
 
 	// 每个实例保存自己的属性；已经放下的实体不会共享后续强化的数据。
 	float WeaponDamage = 0.0f; // 本实体触发作用时造成的伤害。
