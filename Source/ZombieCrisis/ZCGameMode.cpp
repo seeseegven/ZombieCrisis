@@ -324,7 +324,8 @@ void AZCGameMode::InitializePlaceArray()
 	UWorld* World = GetWorld();
 	if (!IsValid(World)) return;
 
-	FVector HalfExtent(Length * 0.5f, Length * 0.5f, 90.f);
+	FVector HalfExtent(8.f, 8.f, 90.f);
+	//FVector HalfExtent(100.f, 100.f, 90.f);
 	FCollisionShape CheckBox = FCollisionShape::MakeBox(HalfExtent);
 
 	for (int32 X = 0; X < RowCount; X++) {
@@ -344,7 +345,7 @@ void AZCGameMode::InitializePlaceArray()
 			DrawDebugBox(
 				World,
 				CheckCenter,
-				HalfExtent,
+				FVector(Length * 0.5f, Length * 0.5f, 90.f),
 				bBlocked ? FColor::Red : FColor::Green,
 				false,
 				20.f,
