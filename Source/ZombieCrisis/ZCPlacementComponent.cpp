@@ -63,6 +63,11 @@ void UZCPlacementComponent::SpawnEntity()
 	);
 	//AZCWeaponBombAndWall* PlacedWeapon = Cast<AZCWeaponBombAndWall>(SpawnedActor);
 	if (IsValid(SpawnedActor)) {
+		UZCPlacementComponent* NewPlacement = SpawnedActor
+			->FindComponentByClass<UZCPlacementComponent>();
+		if (!IsValid(NewPlacement)) return;
+		NewPlacement->SpawnIndexX = SpawnIndexX;
+		NewPlacement->SpawnIndexY = SpawnIndexY;
 		SpawnedActor->SetBasicProperty(*States);
 		GameMode->SetCanPlaceStatus(SpawnIndexX, SpawnIndexY);
 	}

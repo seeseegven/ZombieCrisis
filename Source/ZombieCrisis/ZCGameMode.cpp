@@ -300,7 +300,7 @@ bool AZCGameMode::CheckPosIsValid(float PosX, float PosY)
 
 void AZCGameMode::SetCanPlaceStatus(int32 X, int32 Y)
 {
-	CanPlace[X][Y] = false;
+	CanPlace[X][Y] = !CanPlace[X][Y];
 }
 
 FVector AZCGameMode::GetGridPosition(int32 X, int32 Y)
