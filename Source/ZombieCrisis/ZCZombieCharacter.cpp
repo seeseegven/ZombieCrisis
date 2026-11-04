@@ -105,6 +105,7 @@ float AZCZombieCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
 	}
 	else {
 		AActor* Attacker = DamageCauser->GetOwner();
+		if (!IsValid(Attacker)) Attacker = DamageCauser;
 		if (UZCManageKnockback* Knockback = FindComponentByClass<UZCManageKnockback>()) {
 			Knockback->StartKnockback(Attacker->GetActorForwardVector(), KnockbackVelocity, 0.5f);
 		}

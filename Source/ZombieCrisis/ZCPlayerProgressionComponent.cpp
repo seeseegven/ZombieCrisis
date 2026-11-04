@@ -111,7 +111,6 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 				Computed.FuseDelay = Definition->ExplosiveConfig.FuseDelay;
 				break;
 			case EZCExplosiveTriggerType::Overlap:
-				Computed.OverlapTriggerRadius = Definition->ExplosiveConfig.OverlapTriggerRadius;
 				break;
 			case EZCExplosiveTriggerType::Damage:
 				Computed.MaxHealth = Definition->BaseMaxHealth;

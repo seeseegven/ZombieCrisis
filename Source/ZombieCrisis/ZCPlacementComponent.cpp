@@ -30,7 +30,7 @@ void UZCPlacementComponent::BeginPlay()
 	
 }
 
-void UZCPlacementComponent::SpawnEntity()
+void UZCPlacementComponent::SpawnEntity(FName NameIn)
 {
 	UWorld* World = GetWorld();
 	if (!IsValid(World)) return;
@@ -44,7 +44,7 @@ void UZCPlacementComponent::SpawnEntity()
 		= GameMode->FindComponentByClass<UZCPlayerProgressionComponent>();
 	if (!IsValid(Progression)) return;
 
-	const FZCWeaponComputedStats* States = Progression->GetWeaponStates().Find(FName("Barrel"));
+	const FZCWeaponComputedStats* States = Progression->GetWeaponStates().Find(FName(NameIn));
 	if (!States || !States->WorldActorClass) return;
 
 	FTransform SpawnTransform{};
@@ -68,12 +68,13 @@ void UZCPlacementComponent::SpawnEntity()
 		if (!IsValid(NewPlacement)) return;
 		NewPlacement->SpawnIndexX = SpawnIndexX;
 		NewPlacement->SpawnIndexY = SpawnIndexY;
-		SpawnedActor->SetBasicProperty(*States);
 		GameMode->SetCanPlaceStatus(SpawnIndexX, SpawnIndexY);
+		SpawnedActor->SetBasicProperty(*States);
+		//先占用再初始化触发方式，确保不会销毁后设为false的问题
 	}
 }
 
-void UZCPlacementComponent::ManagePlacement()
+void UZCPlacementComponent::ManagePlacement(FName NameIn)
 {
 	AZCGameMode* GameMode = Cast<AZCGameMode>(
 		UGameplayStatics::GetGameMode(this)
@@ -105,7 +106,7 @@ void UZCPlacementComponent::ManagePlacement()
 	}
 	SpawnIndexX = X;
 	SpawnIndexY = Y;
-	SpawnEntity();
+	SpawnEntity(NameIn);
 }
 
 void UZCPlacementComponent::HandleWeaponElimination()

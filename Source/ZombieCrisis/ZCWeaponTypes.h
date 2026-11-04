@@ -80,7 +80,7 @@ struct FZCExplosiveConfig
 	// 重叠触发检测范围的半径，单位为厘米，仅 Overlap 模式使用。
 	// 它表示“多近会触发”，与“爆炸后伤害多远”是两个独立范围。
 	UPROPERTY(EditAnywhere, Category = "Explosive", meta = (ClampMin = "0.0"))
-	float OverlapTriggerRadius = 80.0f;
+	FVector OverlapTriggerExtent = FVector(60.f, 60.f, 10.f);
 };
 
 

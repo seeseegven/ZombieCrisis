@@ -18,13 +18,13 @@ public:
 	UZCPlacementComponent();
 
 	UFUNCTION(BlueprintCallable)
-	void ManagePlacement();
+	void ManagePlacement(FName NameIn);
 	void HandleWeaponElimination();
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
-	void SpawnEntity();
+	void SpawnEntity(FName NameIn);//namein仅测试，后续删除
 	
 	UPROPERTY(EditInstanceOnly)
 	TObjectPtr<ATargetPoint> TestPoint = nullptr;

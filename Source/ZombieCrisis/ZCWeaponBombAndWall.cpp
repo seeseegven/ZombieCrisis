@@ -6,6 +6,8 @@
 #include "NiagaraFunctionLibrary.h"
 #include "GameFramework/DamageType.h"
 #include "Kismet/GameplayStatics.h"
+#include "Components/BoxComponent.h"
+#include "ZCZombieCharacter.h"
 
 void AZCWeaponBombAndWall::SetBasicProperty(const FZCWeaponComputedStats& States)
 {
@@ -17,6 +19,17 @@ void AZCWeaponBombAndWall::SetBasicProperty(const FZCWeaponComputedStats& States
 			break;
 		case EZCExplosiveTriggerType::Overlap:
 			break;
+		case EZCExplosiveTriggerType::Timed:
+		{
+			GetWorldTimerManager().SetTimer(
+				TimedBoomHandle,
+				this,
+				&AZCWeaponBombAndWall::Explosion,
+				States.FuseDelay,
+				false
+			);
+			break;
+		}
 	}
 }
 
@@ -89,8 +102,19 @@ void AZCWeaponBombAndWall::UpdateProperty(const FZCWeaponComputedStats& Value)
 bool AZCWeaponBombAndWall::WeaponApply()
 {
 	checkf(IsValid(PlacementComponent), TEXT("Invalid Component!"));
-	PlacementComponent->ManagePlacement();
+	PlacementComponent->ManagePlacement("Barrel");
 	return true;
+}
+
+void AZCWeaponBombAndWall::NotifyActorBeginOverlap(AActor* OtherActor)
+{
+	Super::NotifyActorBeginOverlap(OtherActor);
+
+	if (TriggerType != EZCExplosiveTriggerType::Overlap) return;
+	if (!IsValid(OtherActor)) return;
+	if (!OtherActor->IsA<AZCZombieCharacter>()) return;
+
+	Explosion();
 }
 
 void AZCWeaponBombAndWall::Explosion()
@@ -104,7 +128,7 @@ void AZCWeaponBombAndWall::Explosion()
 			WeaponDamage,
 			GetActorLocation(),
 			ExplosionRadius,
-			UGameplayStatics::StaticClass(),
+			UDamageType::StaticClass(),
 			{},
 			this,
 			nullptr,

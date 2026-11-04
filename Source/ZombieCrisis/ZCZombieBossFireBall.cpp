@@ -31,16 +31,13 @@ void AZCZombieBossFireBall::BeginPlay()
 void AZCZombieBossFireBall::HandleOverlap(AActor* OtherActor)
 {
 	if (!IsValid(OtherActor)) return;
-	if (OtherActor->IsA<AZCZombieCharacter>() || 
-		OtherActor->IsA<AZCPlayerCharacter>()) {
-		UGameplayStatics::ApplyDamage(
-			OtherActor,
-			20.f,
-			nullptr,
-			this,
-			UDamageType::StaticClass()
-		);
-	}
+	UGameplayStatics::ApplyDamage(
+		OtherActor,
+		20.f,
+		nullptr,
+		this,
+		UDamageType::StaticClass()
+	);
 
 	if (IsValid(BoomSystem)) {
 		UNiagaraFunctionLibrary::SpawnSystemAtLocation(
