@@ -26,6 +26,6 @@ protected:
 	UPROPERTY()
 	TObjectPtr<UNiagaraSystem> MuzzleFlashSystem = nullptr;
 private:
-	virtual bool WeaponApply() override;
+	virtual bool WeaponApply(FName NameIn) override;
 	virtual void UpdateProperty(const FZCWeaponComputedStats& Value) override;
 };

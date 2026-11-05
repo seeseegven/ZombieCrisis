@@ -61,7 +61,7 @@ protected:
 private:
 	// 更新最终属性，不在这里启动计时、绑定触发事件或恢复当前生命。
 	virtual void UpdateProperty(const FZCWeaponComputedStats& Value) override;
-	virtual bool WeaponApply() override;
+	virtual bool WeaponApply(FName NameIn) override;
 	virtual void NotifyActorBeginOverlap(AActor* OtherActor) override;
 	void Explosion();
 };

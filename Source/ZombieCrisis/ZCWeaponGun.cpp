@@ -8,7 +8,7 @@
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraComponent.h"
 
-bool AZCWeaponGun::WeaponApply()
+bool AZCWeaponGun::WeaponApply(FName NameIn)
 {
 	UWorld* World = GetWorld();
 	if (!World) return false;

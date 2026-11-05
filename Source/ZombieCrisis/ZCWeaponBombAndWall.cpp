@@ -99,10 +99,10 @@ void AZCWeaponBombAndWall::UpdateProperty(const FZCWeaponComputedStats& Value)
 	// 不重置 NextPistolFireTime，保持当前已经开始的使用冷却。
 }
 
-bool AZCWeaponBombAndWall::WeaponApply()
+bool AZCWeaponBombAndWall::WeaponApply(FName NameIn)
 {
 	checkf(IsValid(PlacementComponent), TEXT("Invalid Component!"));
-	PlacementComponent->ManagePlacement("Barrel");
+	if (!PlacementComponent->ManagePlacement(NameIn)) return false;
 	return true;
 }
 

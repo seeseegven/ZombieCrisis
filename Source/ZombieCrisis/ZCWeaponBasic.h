@@ -18,7 +18,7 @@ public:
 	// Sets default values for this actor's properties
 	AZCWeaponBasic();
 	virtual void UpdateProperty(const FZCWeaponComputedStats& Value) {};
-	virtual bool WeaponApply() { return false; };
+	virtual bool WeaponApply(FName NameIn) { return false; };
 protected:
 	// Called when the game starts or when spawned
 	float ShotInterval;

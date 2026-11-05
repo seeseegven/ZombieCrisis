@@ -138,7 +138,14 @@ void AZCPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 			FireAction,
 			ETriggerEvent::Triggered,
 			this,
-			&AZCPlayerCharacter::FireWeapon
+			&AZCPlayerCharacter::FireOnHold
+		);
+
+		EnhancedInput->BindAction(
+			FireAction,
+			ETriggerEvent::Started,
+			this,
+			&AZCPlayerCharacter::FireStarted
 		);
 	}
 
@@ -273,6 +280,38 @@ void AZCPlayerCharacter::Move(const FInputActionValue& Value)
 	//合成强度不超过1
 }
 
+void AZCPlayerCharacter::FireOnHold()
+{
+	FName CurrentWeaponName = Weapons[CurrentWeaponIndex];
+	AZCGameMode* GameMode = Cast<AZCGameMode>(
+		UGameplayStatics::GetGameMode(this)
+	);
+	checkf(IsValid(GameMode), TEXT("Invalid Game Mode!"));
+
+	const FZCWeaponComputedStats* Row = (GameMode->GetPlayerProgressionComponent()
+		->GetWeaponStates()).Find(CurrentWeaponName);
+
+	if (!Row || !Row->VisualClass) return;
+	if (Row->UseMode == EZCWeaponUseMode::RepeatWhileHeld)
+		FireWeapon();
+}
+
+void AZCPlayerCharacter::FireStarted()
+{
+	FName CurrentWeaponName = Weapons[CurrentWeaponIndex];
+	AZCGameMode* GameMode = Cast<AZCGameMode>(
+		UGameplayStatics::GetGameMode(this)
+	);
+	checkf(IsValid(GameMode), TEXT("Invalid Game Mode!"));
+
+	const FZCWeaponComputedStats* Row = (GameMode->GetPlayerProgressionComponent()
+		->GetWeaponStates()).Find(CurrentWeaponName);
+
+	if (!Row || !Row->VisualClass) return;
+	if (Row->UseMode == EZCWeaponUseMode::SinglePress)
+		FireWeapon();
+}
+
 void AZCPlayerCharacter::FireWeapon()
 {
 	if (GetWorldTimerManager().IsTimerActive(HitReactionTimerHandle) || bIsDead) return;
@@ -292,7 +331,7 @@ void AZCPlayerCharacter::FireWeapon()
 	}
 	if (WeaponCurrentAmmo[CurrentWeaponName].Key) {
 		if (WeaponCurrentAmmo[CurrentWeaponName].Value <= 0) return;
-		if (CurrentWeapon->WeaponApply()) {
+		if (CurrentWeapon->WeaponApply(Weapons[CurrentWeaponIndex])) {
 			WeaponCurrentAmmo[CurrentWeaponName].Value--;
 			OnWeaponChanged.Broadcast(
 				FText::FromName(Weapons[CurrentWeaponIndex]),
@@ -302,7 +341,8 @@ void AZCPlayerCharacter::FireWeapon()
 		}
 	}
 	else {
-		CurrentWeapon->WeaponApply();
+		//不消耗弹药就不需要判断弹药够不够了。
+		CurrentWeapon->WeaponApply(Weapons[CurrentWeaponIndex]);
 	}
 	/*
 	UE_LOG(

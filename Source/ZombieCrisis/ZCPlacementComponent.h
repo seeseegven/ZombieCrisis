@@ -17,14 +17,13 @@ public:
 	// Sets default values for this component's properties
 	UZCPlacementComponent();
 
-	UFUNCTION(BlueprintCallable)
-	void ManagePlacement(FName NameIn);
+	bool ManagePlacement(FName NameIn);
 	void HandleWeaponElimination();
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
-	void SpawnEntity(FName NameIn);//namein仅测试，后续删除
+	bool SpawnEntity(FName NameIn);
 	
 	UPROPERTY(EditInstanceOnly)
 	TObjectPtr<ATargetPoint> TestPoint = nullptr;

@@ -125,6 +125,8 @@ protected:
 
 private:
 	void Move(const FInputActionValue& Value);
+	void FireOnHold();
+	void FireStarted();
 	void FireWeapon();
 	void ChangeWeapons(const FInputActionValue & Value);
 	void TogglePause();

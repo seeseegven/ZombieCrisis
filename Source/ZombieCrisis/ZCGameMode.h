@@ -48,7 +48,7 @@ public:
 	// NewMaxHealth 是奖励表给出的新生命上限，由玩家处理自己的剩余生命和血条。
 	void UpgradePlayerMaxHealth(float NewMaxHealth);
 
-	const TObjectPtr<UZCPlayerProgressionComponent> GetPlayerProgressionComponent() const;
+	const TObjectPtr<UZCPlayerProgressionComponent>& GetPlayerProgressionComponent() const;
 	TPair<int32, int32> GetRowAndCol(float X, float Y);
 	bool CheckCanPlace(int32 X, int32 Y);
 	bool CheckPosIsValid(float PosX, float PosY);

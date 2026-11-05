@@ -270,7 +270,7 @@ void AZCGameMode::UpgradePlayerMaxHealth(float NewMaxHealth)
 	if (IsValid(Player)) Player->ApplyMaxHealthUpgrade(NewMaxHealth);
 }
 
-const TObjectPtr<UZCPlayerProgressionComponent> AZCGameMode::GetPlayerProgressionComponent() const
+const TObjectPtr<UZCPlayerProgressionComponent>& AZCGameMode::GetPlayerProgressionComponent() const
 {
 	return PlayerProgression;
 }
@@ -358,7 +358,7 @@ void AZCGameMode::InitializePlaceArray()
 
 int32 AZCGameMode::ManageSpawningCount()
 {
-	return Wave*2;
+	return Wave;
 }
 
 void AZCGameMode::SpawningEachWave()

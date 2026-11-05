@@ -30,22 +30,22 @@ void UZCPlacementComponent::BeginPlay()
 	
 }
 
-void UZCPlacementComponent::SpawnEntity(FName NameIn)
+bool UZCPlacementComponent::SpawnEntity(FName NameIn)
 {
 	UWorld* World = GetWorld();
-	if (!IsValid(World)) return;
+	if (!IsValid(World)) return false;
 
 	AZCGameMode* GameMode = Cast<AZCGameMode>(
 		UGameplayStatics::GetGameMode(this)
 	);
-	if (!IsValid(GameMode)) return;
+	if (!IsValid(GameMode)) return false;
 
 	UZCPlayerProgressionComponent* Progression
 		= GameMode->FindComponentByClass<UZCPlayerProgressionComponent>();
-	if (!IsValid(Progression)) return;
+	if (!IsValid(Progression)) return false;
 
-	const FZCWeaponComputedStats* States = Progression->GetWeaponStates().Find(FName(NameIn));
-	if (!States || !States->WorldActorClass) return;
+	const FZCWeaponComputedStats* States = Progression->GetWeaponStates().Find(NameIn);
+	if (!States || !States->WorldActorClass) return false;
 
 	FTransform SpawnTransform{};
 	SpawnTransform.SetLocation(
@@ -65,24 +65,25 @@ void UZCPlacementComponent::SpawnEntity(FName NameIn)
 	if (IsValid(SpawnedActor)) {
 		UZCPlacementComponent* NewPlacement = SpawnedActor
 			->FindComponentByClass<UZCPlacementComponent>();
-		if (!IsValid(NewPlacement)) return;
+		if (!IsValid(NewPlacement)) return false;
 		NewPlacement->SpawnIndexX = SpawnIndexX;
 		NewPlacement->SpawnIndexY = SpawnIndexY;
 		GameMode->SetCanPlaceStatus(SpawnIndexX, SpawnIndexY);
 		SpawnedActor->SetBasicProperty(*States);
 		//先占用再初始化触发方式，确保不会销毁后设为false的问题
 	}
+	return true;
 }
 
-void UZCPlacementComponent::ManagePlacement(FName NameIn)
+bool UZCPlacementComponent::ManagePlacement(FName NameIn)
 {
 	AZCGameMode* GameMode = Cast<AZCGameMode>(
 		UGameplayStatics::GetGameMode(this)
 	);
-	if (!IsValid(GameMode)) return;
+	if (!IsValid(GameMode)) return false;
 
 	ACharacter* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
-	if (!IsValid(Player)) return;
+	if (!IsValid(Player)) return false;
 
 	PlacePosition = Player->GetActorLocation();
 	if (!GameMode->CheckPosIsValid(PlacePosition.X, PlacePosition.Y)) {
@@ -91,7 +92,7 @@ void UZCPlacementComponent::ManagePlacement(FName NameIn)
 			Error,
 			TEXT("X or Y out of range!")
 		);
-		return;
+		return false;
 	}
 	int X, Y;
 	X = GameMode->GetRowAndCol(PlacePosition.X, PlacePosition.Y).Key;
@@ -102,11 +103,12 @@ void UZCPlacementComponent::ManagePlacement(FName NameIn)
 			Error,
 			TEXT("This Pos already exists a cube")
 		);
-		return;
+		return false;
 	}
 	SpawnIndexX = X;
 	SpawnIndexY = Y;
-	SpawnEntity(NameIn);
+	if (!SpawnEntity(NameIn)) return false;
+	return true;
 }
 
 void UZCPlacementComponent::HandleWeaponElimination()
