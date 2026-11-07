@@ -23,7 +23,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(
 	FOnWeaponChangedSignature,
 	FText, NewWeaponName,
-	bool, bUseAmmo,
+	bool, bUseAmmo,//是否使用弹药决定ui是否显示剩余弹药数
 	int32, CurrentAmmo
 );
 
@@ -56,6 +56,9 @@ public:
 	// NewMaxHealth 为新上限；当前生命增加上限增加量的 60%，并通知血条。
 	void ApplyMaxHealthUpgrade(float NewMaxHealth);
 
+	bool ApplyHealthCrate();
+
+	TPair<bool, FName> ApplyAmmoCrate();
 protected:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
@@ -119,10 +122,12 @@ protected:
 	virtual void BeginPlay() override;
 
 	TArray<FName> Weapons;
+	TArray<FName> SupplyWeapons;//补给候选数组
 
 	UFUNCTION(BlueprintImplementableEvent)
 	void BP_PlayHitReactionAnimation();
 
+	int32 QueryAmmoCapacity(FName& Name);
 private:
 	void Move(const FInputActionValue& Value);
 	void FireOnHold();
@@ -135,9 +140,9 @@ private:
 	void ChangeWeaponProperty(const FZCWeaponComputedStats& Values);
 	bool bIsDead = false;
 	float NextPistolFireTime = 0.0f;
-	int32 CurrentWeaponIndex = 0;
-	AZCWeaponBasic* CurrentWeapon = nullptr;
+	int32 CurrentWeaponIndex = 0;//当前武器索引，可以找到fname
+	AZCWeaponBasic* CurrentWeapon = nullptr;//当前使用的武器类
 	FTimerHandle HitReactionTimerHandle;
 	FVector KnockbackVelocityEachAxis;
-	TMap<FName, TPair<bool, int32>> WeaponCurrentAmmo;
+	TMap<FName, TPair<bool, int32>> WeaponCurrentAmmo;//根据名字找是否消耗弹药，还剩多少弹药
 };

@@ -101,6 +101,50 @@ void AZCPlayerCharacter::ApplyMaxHealthUpgrade(float NewMaxHealth)
 	OnHealthChanged.Broadcast(BloodPercent);
 }
 
+bool AZCPlayerCharacter::ApplyHealthCrate()
+{
+	if (CurrentHealth == MaxHealth) return false;
+
+	CurrentHealth += MaxHealth * 0.5;
+	BloodPercent = CurrentHealth / MaxHealth;
+	OnHealthChanged.Broadcast(BloodPercent);
+
+	return true;
+}
+
+TPair<bool, FName> AZCPlayerCharacter::ApplyAmmoCrate()
+{
+	if (SupplyWeapons.IsEmpty()) return TPair<bool, FName>(false, NAME_None);
+
+	int32 Index = FMath::RandRange(0, SupplyWeapons.Num() - 1);
+	FName SuppliedWeapon = SupplyWeapons[Index];
+	UE_LOG(
+		LogTemp,
+		Display,
+		TEXT("SupplyWeapons Length: %d"),
+		SupplyWeapons.Num()
+	);
+	WeaponCurrentAmmo[SuppliedWeapon].Value = QueryAmmoCapacity(SuppliedWeapon);
+	if (Weapons[CurrentWeaponIndex] == SuppliedWeapon) {
+		OnWeaponChanged.Broadcast(
+			FText::FromName(SuppliedWeapon),
+			true,
+			WeaponCurrentAmmo[SuppliedWeapon].Value
+		);
+	}
+	SupplyWeapons.RemoveAt(Index);
+	UE_LOG(
+		LogTemp,
+		Display,
+		TEXT("Index: %d, SuppliedWeapon: %s, SupplyWeapons Length: %d"),
+		Index,
+		*SuppliedWeapon.ToString(),
+		SupplyWeapons.Num()
+	);
+	
+	return TPair<bool, FName>(true, SuppliedWeapon);
+}
+
 // Called to bind functionality to input
 void AZCPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
@@ -267,6 +311,7 @@ void AZCPlayerCharacter::BeginPlay()
 	Super::BeginPlay();
 	GetCharacterMovement()->RotationRate = FRotator(0.0f, RotateRateY, 0.0f);
 	Weapons.Reset();
+	SupplyWeapons.Reset();
 }
 
 void AZCPlayerCharacter::Move(const FInputActionValue& Value)
@@ -338,6 +383,10 @@ void AZCPlayerCharacter::FireWeapon()
 				WeaponCurrentAmmo[CurrentWeaponName].Key,
 				WeaponCurrentAmmo[CurrentWeaponName].Value
 			);
+			for (FName Weapon : SupplyWeapons) {
+				if (Weapon == CurrentWeaponName) return;
+			}
+			SupplyWeapons.Add(CurrentWeaponName);
 		}
 	}
 	else {
@@ -417,6 +466,17 @@ void AZCPlayerCharacter::TogglePause()
 		false
 	);
 	PC->bShowMouseCursor = true;
+}
+
+int32 AZCPlayerCharacter::QueryAmmoCapacity(FName& Name)
+{
+	AZCGameMode* GameMode = Cast<AZCGameMode>(
+		UGameplayStatics::GetGameMode(this)
+	);
+	checkf(IsValid(GameMode), TEXT("Invalid Game Mode!"));
+
+	return (GameMode->GetPlayerProgressionComponent()->GetWeaponStates())[Name].MagazineSize;
+		
 }
 
 void AZCPlayerCharacter::ApplyNewWeapon()

@@ -37,6 +37,12 @@ public:
 	void HandleRestartLevel();
 
 	UFUNCTION(BlueprintCallable)
+	bool HandlePickUpHealthCrate();
+
+	UFUNCTION(BlueprintCallable)
+	bool HandlePickUpAmmoCrate();
+
+	UFUNCTION(BlueprintCallable)
 	void HandleReturnMainMenu();
 
 	void UnlockWeapon();

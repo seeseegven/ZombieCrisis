@@ -174,6 +174,52 @@ void AZCGameMode::HandleRestartLevel()
 	UGameplayStatics::OpenLevel(this, FName(LevelName), true);
 }
 
+bool AZCGameMode::HandlePickUpHealthCrate()
+{
+	NoticeItem = CreateWidget<UUserWidget>(
+		GetWorld(),
+		NoticeItemClass
+	);
+	if (!IsValid(NoticeItem)) return false;
+
+	AZCPlayerCharacter* Player = Cast<AZCPlayerCharacter>(
+		UGameplayStatics::GetPlayerCharacter(this, 0)
+	);
+	if (!IsValid(Player)) return false;
+
+	if (!Player->ApplyHealthCrate()) return false;
+	BP_SetSupplyHint(
+		NSLOCTEXT("Zombie Crisis", "HealthSupply", "生命补给"),
+		NSLOCTEXT("Zombie Crisis", "Player", "玩家"),
+		NSLOCTEXT("Zombie Crisis", "Picked Up Health Crate", "已拾取医疗箱")
+	);
+	return true;
+}
+
+bool AZCGameMode::HandlePickUpAmmoCrate()
+{
+	NoticeItem = CreateWidget<UUserWidget>(
+		GetWorld(),
+		NoticeItemClass
+	);
+	if (!IsValid(NoticeItem)) return false;
+
+	AZCPlayerCharacter* Player = Cast<AZCPlayerCharacter>(
+		UGameplayStatics::GetPlayerCharacter(this, 0)
+	);
+	if (!IsValid(Player)) return false;
+	
+	auto ApplyResult = Player->ApplyAmmoCrate();
+	if (!ApplyResult.Key) return false;
+	
+	BP_SetSupplyHint(
+		NSLOCTEXT("Zombie Crisis", "Ammo Supply", "弹药补给"),
+		FText::FromName(ApplyResult.Value),
+		NSLOCTEXT("Zombie Crisis", "Picked Up Ammo Crate", "已拾取弹药箱")
+	);
+	return true;
+}
+
 void AZCGameMode::HandleReturnMainMenu()
 {
 	UWidgetBlueprintLibrary::SetInputMode_UIOnlyEx(
