@@ -12,6 +12,8 @@
 
 class AZCZombieSpawner;
 class UZCPlayerProgressionComponent;
+class UVerticalBox;
+class UBorder;
 enum class EZCPlayerUpgradeType : uint8;
 
 UCLASS()
@@ -38,6 +40,8 @@ public:
 	void HandleReturnMainMenu();
 
 	void UnlockWeapon();
+	// Type 是本次奖励类型；WeaponName 是实际强化的武器行名，其他奖励传 NAME_None。
+	void ApplyHintUI(EZCPlayerUpgradeType Type, const FName& WeaponName);
 
 	// 按升级类型选择下一把适用武器并循环推进该类型索引；无适用项返回 NAME_None。
 	FName GetNextUpgradeWeapon(EZCPlayerUpgradeType Type);
@@ -57,6 +61,25 @@ public:
 protected:
 	void InitializePlaceArray();
 
+	UFUNCTION(BlueprintImplementableEvent)
+	void BP_SetSupplyHint(const FText& Type, const FText& Target, const FText& Result);
+
+	UPROPERTY(EditDefaultsOnly)
+	TSubclassOf<UUserWidget> GameNoticeClass;
+
+	UPROPERTY(BlueprintReadOnly)
+	TObjectPtr<UUserWidget> GameNotice = nullptr;
+
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
+	TObjectPtr<UVerticalBox> VerticalBox_NoticeList;
+
+	UPROPERTY(EditDefaultsOnly)
+	TSubclassOf<UUserWidget> NoticeItemClass;
+
+	// 蓝图收到提示事件后，从这里读取本次刚创建的 Item。
+	UPROPERTY(BlueprintReadOnly, Category = "ZC|UI")
+	TObjectPtr<UUserWidget> NoticeItem = nullptr;
+
 	UPROPERTY(EditDefaultsOnly, Category = "Score")
 	int32 ZombieKilledScore = 100;
 
@@ -65,6 +88,7 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category = "ZC|Weapon")
 	TArray<FName> Weapons;//全局配置的武器，升级什么的都用该数组和对应指针。不存具体数据，单纯作为索引
+	FName CurrentWeapon;
 
 	int32 CurrentAliveZombie = 0;//场上还剩余的僵尸，全死完进入下一波
 	int32 Wave = 0;//当前波次

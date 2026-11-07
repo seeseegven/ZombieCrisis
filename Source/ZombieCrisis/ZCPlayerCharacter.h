@@ -78,7 +78,7 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "ZC|UI")
 	TSubclassOf<UUserWidget> PauseMenuWidgetClass;
 
-	UPROPERTY(EditDefaultsOnly, Category = "ZC|Input")
+	UPROPERTY()
 	TObjectPtr<UUserWidget> PauseMenuWidget = nullptr;
 
 	UFUNCTION(BlueprintCallable)

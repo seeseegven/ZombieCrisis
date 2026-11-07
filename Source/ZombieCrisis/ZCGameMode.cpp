@@ -10,6 +10,9 @@
 #include "ZCZombieSpawner.h"
 #include "ZCPlayerProgressionComponent.h"
 #include "ZCPlayerCharacter.h"
+#include "Blueprint/UserWidget.h"
+#include "Components/VerticalBox.h"
+#include "Components/Border.h"
 
 AZCGameMode::AZCGameMode()
 {
@@ -96,8 +99,23 @@ void AZCGameMode::StartPlay()
 		IsValid(PlayerProgression),
 		TEXT("Invalid Component!")
 	);
-	PlayerProgression->ApplyNewLevelRewards();
+
 	ZombieSpawners.Reset();
+
+	checkf(
+		IsValid(GameNoticeClass),
+		TEXT("Invalid Class!")
+	);
+	GameNotice = CreateWidget<UUserWidget>(
+		GetWorld(),
+		GameNoticeClass
+	);
+
+	if (IsValid(GameNotice)) {
+		GameNotice->AddToViewport();
+	}
+
+	PlayerProgression->ApplyNewLevelRewards();
 
 	MinX = -3429.f;
 	MinY = -2170.f;
@@ -178,9 +196,80 @@ void AZCGameMode::UnlockWeapon()
 	if (IsValid(Player)) {
 		if (UnlockIndex < Weapons.Num()) {
 			Player->AddNewWeapon(Weapons[UnlockIndex]);
+			CurrentWeapon = Weapons[UnlockIndex];
 			UnlockIndex++;
 		}
 	}
+}
+
+void AZCGameMode::ApplyHintUI(EZCPlayerUpgradeType Type, const FName& WeaponName)
+{
+	if (Type == EZCPlayerUpgradeType::None || !IsValid(NoticeItemClass)) return;
+
+	FText HintType = NSLOCTEXT("Zombie Crisis", "WeaponUpgradeHint", "武器强化");
+	FText Target;
+	FText Result;
+	FName TargetWeapon = WeaponName;
+
+	// Type 选出提示标题和结果；武器强化沿用组件本次实际选中的武器。
+	switch (Type)
+	{
+	case EZCPlayerUpgradeType::Unlock:
+		HintType = NSLOCTEXT("Zombie Crisis", "WeaponUnlockHint", "武器解锁");
+		TargetWeapon = CurrentWeapon;
+		Result = NSLOCTEXT("Zombie Crisis", "UnlockNewWeapon", "解锁新武器");
+		break;
+	case EZCPlayerUpgradeType::MaxHealthUp:
+		HintType = NSLOCTEXT("Zombie Crisis", "PlayerUpgradeHint", "玩家强化");
+		Target = NSLOCTEXT("Zombie Crisis", "ProgressionPlayerTarget", "玩家");
+		Result = NSLOCTEXT("Zombie Crisis", "MaxHealthUp", "生命上限提升");
+		break;
+	case EZCPlayerUpgradeType::DamageMultiplier:
+		Result = NSLOCTEXT("Zombie Crisis", "DamageUpgrade", "伤害提升");
+		break;
+	case EZCPlayerUpgradeType::FireRateMultiplier:
+		Result = NSLOCTEXT("Zombie Crisis", "FireRateUpgrade", "射速提升");
+		break;
+	case EZCPlayerUpgradeType::AmmoMultiplier:
+		Result = NSLOCTEXT("Zombie Crisis", "AmmoCapacityUpgrade", "弹容量提升");
+		break;
+	case EZCPlayerUpgradeType::RangeMultiplier:
+		Result = NSLOCTEXT("Zombie Crisis", "RangeUpgrade", "射程提升");
+		break;
+	case EZCPlayerUpgradeType::SpreadMultiplier:
+		Result = NSLOCTEXT("Zombie Crisis", "SpreadUpgrade", "散射范围调整");
+		break;
+	case EZCPlayerUpgradeType::ExplosionRadiusMultiplier:
+		Result = NSLOCTEXT("Zombie Crisis", "ExplosionRadiusUpgrade", "爆炸半径提升");
+		break;
+	default:
+		return;
+	}
+
+	if (Target.IsEmpty())
+	{
+		if (TargetWeapon.IsNone()) return;
+
+		// 优先显示武器表中的显示名；没有配置显示名时使用武器行名。
+		Target = FText::FromName(TargetWeapon);
+		if (IsValid(PlayerProgression))
+		{
+			const FZCWeaponComputedStats* Computed = PlayerProgression->GetWeaponStates().Find(TargetWeapon);
+			if (Computed && !Computed->DisplayName.IsEmpty())
+			{
+				Target = Computed->DisplayName;
+			}
+		}
+	}
+
+	NoticeItem = CreateWidget<UUserWidget>(
+		GetWorld(),
+		NoticeItemClass
+	);
+	if (!IsValid(NoticeItem)) return;
+
+	// 先保存新实例，再调用蓝图事件。蓝图用 NoticeItem 设置这一条提示的三个文本。
+	BP_SetSupplyHint(HintType, Target, Result);
 }
 
 /**

@@ -4,6 +4,7 @@
 #include "ZCPlayerProgressionComponent.h"
 #include "Engine/DataTable.h"
 #include "ZCGameMode.h"
+#include "Internationalization/Text.h"
 
 // Sets default values for this component's properties
 UZCPlayerProgressionComponent::UZCPlayerProgressionComponent()
@@ -150,6 +151,8 @@ void UZCPlayerProgressionComponent::ApplyNewLevelRewards()
 	if (!Reward) return;
 
 	auto Type = Reward->UpgradeType;
+	FText Result, Target;
+	FName UpgradedWeaponName = NAME_None;
 	AZCGameMode* GameMode = Cast<AZCGameMode>(GetOwner());
 	checkf(IsValid(GameMode), TEXT("Invalid GameMode Parent!"));
 	switch (Type)
@@ -158,9 +161,12 @@ void UZCPlayerProgressionComponent::ApplyNewLevelRewards()
 		break;
 	case EZCPlayerUpgradeType::MaxHealthUp:
 		GameMode->UpgradePlayerMaxHealth(Reward->Value);
+		Target = NSLOCTEXT("Zombie Crisis", "ProgressionPlayerTarget", "玩家");
+		Result = NSLOCTEXT("Zombie Crisis", "MaxHealthUp", "生命上限提升");
 		break;
 	case EZCPlayerUpgradeType::Unlock: {
 		GameMode->UnlockWeapon();
+		Result = NSLOCTEXT("Zombie Crisis", "UnlockNewWeapon", "解锁新武器");
 		break;
 	}
 	case EZCPlayerUpgradeType::DamageMultiplier:
@@ -174,24 +180,38 @@ void UZCPlayerProgressionComponent::ApplyNewLevelRewards()
 		const FName WeaponName = GameMode->GetNextUpgradeWeapon(Type);
 		FZCWeaponComputedStats* Computed = WeaponStates.Find(WeaponName);
 		if (!Computed) break;
+		UpgradedWeaponName = WeaponName;
+		Target = Computed->DisplayName.IsEmpty() ? FText::FromName(WeaponName) : Computed->DisplayName;
 
 		// Value 是本次乘数；循环回同一武器时，在已经强化的数值上继续相乘。
 		switch (Type)
 		{
-		case EZCPlayerUpgradeType::DamageMultiplier: Computed->Damage *= Reward->Value; break;
-		case EZCPlayerUpgradeType::FireRateMultiplier: Computed->FireRate *= Reward->Value; break;
+		case EZCPlayerUpgradeType::DamageMultiplier:
+			Computed->Damage *= Reward->Value;
+			Result = NSLOCTEXT("Zombie Crisis", "DamageUpgrade", "伤害提升");
+			break;
+		case EZCPlayerUpgradeType::FireRateMultiplier:
+			Computed->FireRate *= Reward->Value;
+			Result = NSLOCTEXT("Zombie Crisis", "FireRateUpgrade", "射速提升");
+			break;
 		case EZCPlayerUpgradeType::AmmoMultiplier:
 			// 数量仍是整数；UE RoundToInt 将倍率计算后的结果四舍五入。
 			Computed->MagazineSize = FMath::RoundToInt(Computed->MagazineSize * Reward->Value);
+			Result = NSLOCTEXT("Zombie Crisis", "AmmoCapacityUpgrade", "弹容量提升");
 			break;
-		case EZCPlayerUpgradeType::RangeMultiplier: Computed->Range *= Reward->Value; break;
+		case EZCPlayerUpgradeType::RangeMultiplier:
+			Computed->Range *= Reward->Value;
+			Result = NSLOCTEXT("Zombie Crisis", "RangeUpgrade", "射程提升");
+			break;
 		case EZCPlayerUpgradeType::SpreadMultiplier:
 			Computed->SpreadDegrees *= Reward->Value;
 			// 同比例调整起始偏角，保持原来弹道排列的相对形状。
 			Computed->StartDegreeOffset *= Reward->Value;
+			Result = NSLOCTEXT("Zombie Crisis", "SpreadUpgrade", "散射范围调整");
 			break;
 		case EZCPlayerUpgradeType::ExplosionRadiusMultiplier:
 			Computed->ExplosionRadius *= Reward->Value;
+			Result = NSLOCTEXT("Zombie Crisis", "ExplosionRadiusUpgrade", "爆炸半径提升");
 			break;
 		default: break;
 		}
@@ -203,6 +223,7 @@ void UZCPlayerProgressionComponent::ApplyNewLevelRewards()
 	default:
 		break;
 	}
+	GameMode->ApplyHintUI(Type, UpgradedWeaponName);
 }
 
 const TMap<FName, FZCWeaponComputedStats>& UZCPlayerProgressionComponent::GetWeaponStates() const

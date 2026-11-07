@@ -19,6 +19,7 @@ public:
 
 	bool ManagePlacement(FName NameIn);
 	void HandleWeaponElimination();
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;

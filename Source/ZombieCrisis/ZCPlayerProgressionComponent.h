@@ -8,6 +8,16 @@
 #include "ZCPlayerProgressionComponent.generated.h"
 
 class UDataTable;
+
+// 根据本次等级奖励的分支得出的提示类别，仅供 C++ 使用。
+enum class EZCProgressionNoticeType : uint8
+{
+	None,
+	WeaponUnlock,
+	WeaponUpgrade,
+	PlayerUpgrade,
+};
+
 //                   在zombie crisis分类下可以找到，蓝图内可以添加组件
 UCLASS( ClassGroup=(ZombieCrisis), meta=(BlueprintSpawnableComponent) )
 class ZOMBIECRISIS_API UZCPlayerProgressionComponent : public UActorComponent
