@@ -48,6 +48,13 @@ void AZCZombieCharacter::HandleElimination()
 	ScoreUI->StartFlight(ScreenLocation);
 }
 
+void AZCZombieCharacter::OnKnockbackFinished()
+{
+	if (!bIsDead) return;
+
+	DeathAnimationComponent->PlayDeathAnimation();
+}
+
 bool AZCZombieCharacter::IsDead()
 {
 	return CurrentHealth <= 0;
@@ -76,6 +83,14 @@ float AZCZombieCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
 		//MaxHealth
 	//);
 
+	UZCManageKnockback* Knockback = FindComponentByClass<UZCManageKnockback>();
+	AActor* Attacker = DamageCauser->GetOwner();
+	if (!IsValid(Attacker)) Attacker = DamageCauser;
+	if (IsValid(Knockback)) {
+		Knockback->StartKnockback(Attacker->GetActorForwardVector(), UZCManageKnockback::GetDamageKnockbackSpeed(DamageCauser), 1.f);
+	}
+	BP_PlayHitReactionAnimation();
+
 	UE_LOG(
 		LogTemp,
 		Display,
@@ -101,16 +116,12 @@ float AZCZombieCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
 		AZCGameMode* ZCGameMode = Cast<AZCGameMode>(UGameplayStatics::GetGameMode(this));
 		if (IsValid(ZCGameMode)) ZCGameMode->HandleEnemyKilled(this, EventInstigator);
 		HandleElimination();
-		DeathAnimationComponent->PlayDeathAnimation();
-	}
-	else {
-		AActor* Attacker = DamageCauser->GetOwner();
-		if (!IsValid(Attacker)) Attacker = DamageCauser;
-		if (UZCManageKnockback* Knockback = FindComponentByClass<UZCManageKnockback>()) {
-			Knockback->StartKnockback(Attacker->GetActorForwardVector(), KnockbackVelocity, 0.5f);
+		// 速度为 0 或击退未启动时，没有结束通知，直接进入倒地流程。
+		if (!IsValid(Knockback) || !Knockback->GetKnockbackStatus()) {
+			OnKnockbackFinished();
 		}
-		BP_PlayHitReactionAnimation();
 	}
+
 	return ActualDamage;
 }
 

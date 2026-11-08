@@ -19,6 +19,8 @@ public:
 	// Sets default values for this character's properties
 	AZCZombieCharacter();
 	void HandleElimination();
+	void OnKnockbackFinished();
+	float GetAttackKnockbackSpeed() const { return AttackKnockbackSpeed; }
 protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "BasicSettings|HP")
 	float MaxHealth = 100.f;
@@ -29,8 +31,9 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "ZC|Death")
 	TObjectPtr<UZCDeathAnimationComponent> DeathAnimationComponent;
 
-	UPROPERTY(EditDefaultsOnly, Category = "ZC|Speed")
-	float KnockbackVelocity = 300.f;
+	// 近战命中时施加给对方的初始击退速度，单位 cm/s。
+	UPROPERTY(EditDefaultsOnly, Category = "ZC|Attack", meta = (ClampMin = "0.0"))
+	float AttackKnockbackSpeed = 300.f;
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

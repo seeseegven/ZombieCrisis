@@ -72,6 +72,7 @@ float AZCWeaponBombAndWall::TakeDamage(float DamageAmount, const FDamageEvent& D
  */
 void AZCWeaponBombAndWall::UpdateProperty(const FZCWeaponComputedStats& Value)
 {
+	Super::UpdateProperty(Value);
 	// 同步基类已有的通用属性，不重复声明同名成员。
 	ShotInterval = FMath::Max(0.02f, 1.0f / Value.FireRate);
 	WeaponCapacity = Value.MagazineSize;

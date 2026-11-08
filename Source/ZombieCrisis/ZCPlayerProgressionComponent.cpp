@@ -72,6 +72,7 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 		Computed.WeaponType = Definition->WeaponType;
 		Computed.UseMode = Definition->UseMode;
 		Computed.FireRate = Definition->BaseFireRate;
+		Computed.KnockbackSpeed = Definition->BaseKnockbackSpeed;
 		Computed.bUseAmmo = Definition->bUseAmmo;
 
 		// 是否消耗数量由显式开关决定，不能把数量零当成无限弹药。

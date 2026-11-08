@@ -16,6 +16,7 @@ class ZOMBIECRISIS_API AZCZombieBossFireBall : public AActor
 public:	
 	// Sets default values for this actor's properties
 	AZCZombieBossFireBall();
+	float GetKnockbackSpeed() const { return KnockbackSpeed; }
 
 protected:
 	// Called when the game starts or when spawned
@@ -29,6 +30,10 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "TimeSettings")
 	float FlyingSpeed;
+
+	// 火球命中时施加给对方的初始击退速度，单位 cm/s。
+	UPROPERTY(EditDefaultsOnly, Category = "ZC|Damage", meta = (ClampMin = "0.0"))
+	float KnockbackSpeed = 300.f;
 
 	UFUNCTION(BlueprintCallable)
 	void HandleOverlap(AActor* OtherActor);

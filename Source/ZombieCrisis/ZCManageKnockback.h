@@ -21,11 +21,18 @@ public:
 
 	void StartKnockback(const FVector& Direction, float BackSpeed, float BackDuration);
 	void StopKnockback();
+	static float GetDamageKnockbackSpeed(const AActor* DamageCauser);
+	UFUNCTION(BlueprintPure, Category = "ZC|Knockback")
 	bool GetKnockbackStatus() const;
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
+	virtual void TickComponent(
+		float DeltaTime,
+		ELevelTick TickType,
+		FActorComponentTickFunction* ThisTickFunction
+	) override;
 private:
 	UFUNCTION()
 	void HandleCapsuleHit(
@@ -40,4 +47,5 @@ private:
 	float KnockbackSpeed = 300.f;
 	FVector KnockbackDirection = FVector::ZeroVector;
 	FTimerHandle KnockbackTimerHandle;
+	bool bSkipFirstSpeedCheck = false;
 };

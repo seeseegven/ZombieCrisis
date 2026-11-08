@@ -127,6 +127,7 @@ bool AZCWeaponGun::WeaponApply(FName NameIn)
 
 void AZCWeaponGun::UpdateProperty(const FZCWeaponComputedStats& Value)
 {
+	Super::UpdateProperty(Value);
 	WeaponDamage = Value.Damage;
 	ShotInterval = FMath::Max(0.02f, 1.0 / Value.FireRate);
 	WeaponCapacity = Value.MagazineSize;

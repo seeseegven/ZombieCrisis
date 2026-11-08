@@ -8,14 +8,34 @@
 #include "GameFramework/CharacterMovementComponent.h" // UCharacterMovementComponent
 #include "TimerManager.h"                              // SetTimer、ClearTimer
 #include "AIController.h"
+#include "ZCZombieCharacter.h"
+#include "ZCPlayerCharacter.h"
+#include "ZCWeaponBasic.h"
+#include "ZCZombieBossFireBall.h"
+
+// 读取这次伤害来源配置的初始速度，单位 cm/s。未知来源仅处理伤害。
+float UZCManageKnockback::GetDamageKnockbackSpeed(const AActor* DamageCauser)
+{
+	if (!IsValid(DamageCauser)) return 0.f;
+	if (const AZCWeaponBasic* Weapon = Cast<AZCWeaponBasic>(DamageCauser)) {
+		return Weapon->GetKnockbackSpeed();
+	}
+	if (const AZCZombieBossFireBall* FireBall = Cast<AZCZombieBossFireBall>(DamageCauser)) {
+		return FireBall->GetKnockbackSpeed();
+	}
+	if (const AZCZombieCharacter* Zombie = Cast<AZCZombieCharacter>(DamageCauser)) {
+		return Zombie->GetAttackKnockbackSpeed();
+	}
+	return 0.f;
+}
 
 // Sets default values for this component's properties
 UZCManageKnockback::UZCManageKnockback()
 {
 	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
 	// off to improve performance if you don't need them.
-	PrimaryComponentTick.bCanEverTick = false;
-
+	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.bStartWithTickEnabled = false;
 	// ...
 }
 
@@ -38,7 +58,9 @@ void UZCManageKnockback::StartKnockback(const FVector& Direction, float BackSpee
 	}
 
 	Owner->SetActorRotation((- KnockbackDirection).Rotation());
+	bSkipFirstSpeedCheck = true;
 	Owner->LaunchCharacter(KnockbackDirection * BackSpeed, true, true);
+	SetComponentTickEnabled(true);
 
 	World->GetTimerManager().SetTimer(
 		KnockbackTimerHandle,
@@ -54,6 +76,7 @@ void UZCManageKnockback::StopKnockback()
 	if (!bKnockbackActive) return;
 
 	bKnockbackActive = false;
+	SetComponentTickEnabled(false);
 
 	UWorld* World = GetWorld();
 	if (IsValid(World)) {
@@ -67,6 +90,13 @@ void UZCManageKnockback::StopKnockback()
 
 	Movement->ClearAccumulatedForces();
 	Movement->StopMovementKeepPathing();
+
+	if (AZCZombieCharacter* Zombie = Cast<AZCZombieCharacter>(Owner)) {
+		Zombie->OnKnockbackFinished();
+	}
+	else if (AZCPlayerCharacter* Player = Cast<AZCPlayerCharacter>(Owner)) {
+		Player->OnKnockbackFinished();
+	}
 }
 
 bool UZCManageKnockback::GetKnockbackStatus() const
@@ -91,6 +121,28 @@ void UZCManageKnockback::BeginPlay()
 		this,
 		&UZCManageKnockback::HandleCapsuleHit
 	);
+
+	AddTickPrerequisiteComponent(Owner->GetCharacterMovement());
+}
+
+void UZCManageKnockback::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+{
+	Super::TickComponent(
+		DeltaTime,
+		TickType,
+		ThisTickFunction
+	);
+
+	if (bSkipFirstSpeedCheck) {
+		bSkipFirstSpeedCheck = false;
+		return;
+	}
+	AActor* Owner = GetOwner();
+	if (!IsValid(Owner)) return;
+	double Velocity = Owner->GetVelocity().Size2D();
+	if (Velocity < 500.f) {
+		StopKnockback();
+	}
 }
 
 void UZCManageKnockback::HandleCapsuleHit(

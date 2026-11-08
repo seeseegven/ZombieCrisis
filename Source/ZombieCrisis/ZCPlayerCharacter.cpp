@@ -250,6 +250,20 @@ float AZCPlayerCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
 	BloodPercent = CurrentHealth / MaxHealth;
 	OnHealthChanged.Broadcast(BloodPercent);
 
+	UZCManageKnockback* Knockback = FindComponentByClass<UZCManageKnockback>();
+	if (IsValid(Knockback)) {
+		GetWorldTimerManager().SetTimer(
+			HitReactionTimerHandle,
+			0.35f,
+			false
+		);
+		BP_PlayHitReactionAnimation();
+		const float KnockbackSpeed = UZCManageKnockback::GetDamageKnockbackSpeed(DamageCauser);
+		if (KnockbackSpeed > 0.f) {
+			Knockback->StartKnockback(DamageCauser->GetActorForwardVector(), KnockbackSpeed, 0.15f);
+		}
+	}
+
 	UE_LOG(
 		LogTemp,
 		Display,
@@ -275,22 +289,11 @@ float AZCPlayerCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
 		)) {
 			GameMode->HandlePlayerDied();
 		}
-		DeathAnimationComponent->PlayDeathAnimation();
-	}
-	else {
-		if (UZCManageKnockback* Knockback = FindComponentByClass<UZCManageKnockback>()) {
-			GetWorldTimerManager().SetTimer(
-				HitReactionTimerHandle,
-				0.35f,
-				false
-			);
-			BP_PlayHitReactionAnimation();
-			Knockback->StartKnockback(
-				DamageCauser->GetActorForwardVector(),
-				KnockbackVelocity,
-				0.15f
-			);
+		// 击退未启动时不会收到结束通知，仍要正常倒地。
+		if (!IsValid(Knockback) || !Knockback->GetKnockbackStatus()) {
+			OnKnockbackFinished();
 		}
+
 	}
 	return ActualDamage;
 
@@ -466,6 +469,11 @@ void AZCPlayerCharacter::TogglePause()
 		false
 	);
 	PC->bShowMouseCursor = true;
+}
+
+void AZCPlayerCharacter::OnKnockbackFinished() {
+	if (!bIsDead) return;
+	DeathAnimationComponent->PlayDeathAnimation();
 }
 
 int32 AZCPlayerCharacter::QueryAmmoCapacity(FName& Name)

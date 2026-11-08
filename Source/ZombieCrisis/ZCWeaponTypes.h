@@ -105,6 +105,10 @@ struct FZCWeaponDefinitionRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weapon", meta = (ClampMin = "0.0"))
 	float BaseDamage = 10.0f;
 
+	// 命中时施加的初始击退速度，单位 cm/s。0 表示不击退。
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weapon", meta = (ClampMin = "0.0"))
+	float BaseKnockbackSpeed = 1600.f;
+
 	/** 每秒可发射的次数。 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Weapon", meta = (ClampMin = "0.0"))
 	float BaseFireRate = 4.0f;
@@ -222,6 +226,9 @@ struct FZCWeaponComputedStats
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon")
 	float Damage = 0.0f;
+
+	// 传给实际造成伤害的武器实例，供受击角色读取。
+	float KnockbackSpeed = 0.f;
 
 	// 每秒允许使用的次数，供开火、投掷和放置逻辑计算冷却。
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon")

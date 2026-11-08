@@ -42,6 +42,8 @@ public:
 	// Sets default values for this character's properties
 	AZCPlayerCharacter();
 
+	void OnKnockbackFinished();
+
 	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnHealthChangedSignature OnHealthChanged;
 
@@ -111,9 +113,6 @@ protected:
 	) override;
 	UPROPERTY(EditDefaultsOnly, Category = "ZC|Speed")
 	float RotateRateY = 180.f;
-
-	UPROPERTY(EditDefaultsOnly, Category = "ZC|Speed")
-	float KnockbackVelocity = 300.f;
 
 	UFUNCTION(BlueprintImplementableEvent, Category = "ZC|Weapon")
 	void BP_ApplyNewWeaponVisual(TSubclassOf<AActor> VisualClass,

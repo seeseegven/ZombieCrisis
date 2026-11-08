@@ -17,10 +17,12 @@ class ZOMBIECRISIS_API AZCWeaponBasic : public AActor
 public:	
 	// Sets default values for this actor's properties
 	AZCWeaponBasic();
-	virtual void UpdateProperty(const FZCWeaponComputedStats& Value) {};
+	virtual void UpdateProperty(const FZCWeaponComputedStats& Value);
+	float GetKnockbackSpeed() const { return KnockbackSpeed; }
 	virtual bool WeaponApply(FName NameIn) { return false; };
 protected:
 	// Called when the game starts or when spawned
+	float KnockbackSpeed = 0.f;
 	float ShotInterval;
 	int32 WeaponCapacity;
 	float NextPistolFireTime = 0.0f;

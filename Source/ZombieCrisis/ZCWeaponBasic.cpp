@@ -2,6 +2,12 @@
 
 
 #include "ZCWeaponBasic.h"
+#include "ZCWeaponTypes.h"
+
+void AZCWeaponBasic::UpdateProperty(const FZCWeaponComputedStats& Value)
+{
+	KnockbackSpeed = Value.KnockbackSpeed;
+}
 
 // Sets default values
 AZCWeaponBasic::AZCWeaponBasic()
