@@ -45,6 +45,9 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void HandleReturnMainMenu();
 
+	UFUNCTION(BlueprintCallable)
+	void SetCanPlaceSupplyStates(FVector Position);
+
 	void UnlockWeapon();
 	// Type 是本次奖励类型；WeaponName 是实际强化的武器行名，其他奖励传 NAME_None。
 	void ApplyHintUI(EZCPlayerUpgradeType Type, const FName& WeaponName);
@@ -62,8 +65,10 @@ public:
 	TPair<int32, int32> GetRowAndCol(float X, float Y);
 	bool CheckCanPlace(int32 X, int32 Y);
 	bool CheckPosIsValid(float PosX, float PosY);
+	void SpawnSupplyCrate();
 	void SetCanPlaceStatus(int32 X, int32 Y);
 	FVector GetGridPosition(int32 X, int32 Y);
+
 protected:
 	void InitializePlaceArray();
 
@@ -109,9 +114,14 @@ protected:
 	float MaxY = 600.f;
 	float Length = 200.f;
 
-	TArray<TArray<bool>> CanPlace;
+	TArray<TArray<bool>> CanPlaceWeapon;//武器生成判定
+	TArray<TArray<bool>> CanPlaceSupply;//补给箱
 
 private:
+	bool RandomSpawn();
+	void SpecifiedSpawn();
+	FIntRect GetSupplySpawnRect() const;
+
 	int32 UnlockIndex = 0;
 	int32 DamageMuliplierIndex = 0;
 	int32 FireRateIndex = 0;
@@ -124,4 +134,6 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "ZC|Progression")
 	TObjectPtr<UZCPlayerProgressionComponent> PlayerProgression = nullptr;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Crate")
+	TArray<TSubclassOf<AActor>> CrateCandidate;
 };

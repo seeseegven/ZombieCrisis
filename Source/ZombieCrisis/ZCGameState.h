@@ -25,8 +25,6 @@ public:
 protected:
 	UPROPERTY(BlueprintAssignable, Category = "Score")
 	FOnScoreChangedSignature OnScoreChange;
-
-	
 	
 private:
 	int32 CurrentScore = 0;

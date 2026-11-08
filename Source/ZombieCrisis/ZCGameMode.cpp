@@ -234,6 +234,12 @@ void AZCGameMode::HandleReturnMainMenu()
 	);
 }
 
+void AZCGameMode::SetCanPlaceSupplyStates(FVector Position)
+{
+	TPair<int32, int32> Index = GetRowAndCol(Position.X, Position.Y);
+	CanPlaceSupply[Index.Key][Index.Value] = true;
+}
+
 void AZCGameMode::UnlockWeapon()
 {
 	AZCPlayerCharacter* Player = Cast<AZCPlayerCharacter>(
@@ -423,8 +429,8 @@ TPair<int32, int32> AZCGameMode::GetRowAndCol(float X, float Y)
 
 bool AZCGameMode::CheckCanPlace(int32 X, int32 Y)
 {
-	if (!CanPlace.IsValidIndex(X) || !CanPlace[X].IsValidIndex(Y)) return false;
-	return CanPlace[X][Y];
+	if (!CanPlaceWeapon.IsValidIndex(X) || !CanPlaceWeapon[X].IsValidIndex(Y)) return false;
+	return CanPlaceWeapon[X][Y];
 }
 
 bool AZCGameMode::CheckPosIsValid(float PosX, float PosY)
@@ -433,9 +439,72 @@ bool AZCGameMode::CheckPosIsValid(float PosX, float PosY)
 	return true;
 }
 
+FIntRect AZCGameMode::GetSupplySpawnRect() const
+{
+	if (CanPlaceSupply.IsEmpty() || CanPlaceSupply[0].IsEmpty()) return FIntRect(0, 0, 0, 0);
+
+	// 下限向上取整，上限向下取整，确保格子中心在补给区内。
+	constexpr float SupplyMinX = -2429.f;
+	constexpr float SupplyMaxX = 2429.f;
+	constexpr float SupplyMinY = -1370.f;
+	constexpr float SupplyMaxY = 1430.f;
+	const int32 FirstX = FMath::Max(0, FMath::CeilToInt((SupplyMinX - MinX) / Length));
+	const int32 FirstY = FMath::Max(0, FMath::CeilToInt((SupplyMinY - MinY) / Length));
+	// FIntRect 的 Max 用作不包含的上界，所以最后一个可用下标加 1。
+	const int32 EndX = FMath::Min(CanPlaceSupply.Num(), FMath::FloorToInt((SupplyMaxX - MinX) / Length) + 1);
+	const int32 EndY = FMath::Min(CanPlaceSupply[0].Num(), FMath::FloorToInt((SupplyMaxY - MinY) / Length) + 1);
+	return FIntRect(FirstX, FirstY, EndX, EndY);
+}
+
+void AZCGameMode::SpawnSupplyCrate()
+{
+	// 随机尝试最多五次，生成成功后立即结束，避免同一次触发生成两箱。
+	for (int32 Attempt = 0; Attempt < 5; ++Attempt) {
+		if (RandomSpawn()) return;
+	}
+
+	// 五次随机选格都失败后，在同一补给区内逐格寻找可生成位置。
+	SpecifiedSpawn();
+}
+
+bool AZCGameMode::RandomSpawn()
+{
+	if (CrateCandidate.IsEmpty()) return false;
+
+	const FIntRect Range = GetSupplySpawnRect();
+	if (Range.Width() <= 0 || Range.Height() <= 0) return false;
+
+	int32 Index = FMath::RandRange(0, CrateCandidate.Num() - 1);
+	TPair<int32, int32> SpawnIndex(
+		FMath::RandRange(Range.Min.X, Range.Max.X - 1),
+		FMath::RandRange(Range.Min.Y, Range.Max.Y - 1)
+	);
+	if (!CanPlaceSupply[SpawnIndex.Key][SpawnIndex.Value]) return false;
+
+	FTransform SpawnTransform{};
+	SpawnTransform.SetLocation(
+		FVector(
+			GetGridPosition(SpawnIndex.Key, SpawnIndex.Value)
+		)
+	);
+	FActorSpawnParameters SpawnParams{};
+	SpawnParams.SpawnCollisionHandlingOverride =
+		ESpawnActorCollisionHandlingMethod::DontSpawnIfColliding;
+
+	AActor* Crate = GetWorld()->SpawnActor<AActor>(
+		CrateCandidate[Index],
+		SpawnTransform,
+		SpawnParams
+	);
+	if (!IsValid(Crate)) return false;
+
+	CanPlaceSupply[SpawnIndex.Key][SpawnIndex.Value] = false;
+	return true;
+}
+
 void AZCGameMode::SetCanPlaceStatus(int32 X, int32 Y)
 {
-	CanPlace[X][Y] = !CanPlace[X][Y];
+	CanPlaceWeapon[X][Y] = !CanPlaceWeapon[X][Y];
 }
 
 FVector AZCGameMode::GetGridPosition(int32 X, int32 Y)
@@ -447,12 +516,40 @@ FVector AZCGameMode::GetGridPosition(int32 X, int32 Y)
 	);
 }
 
+void AZCGameMode::SpecifiedSpawn()
+{
+	if (CrateCandidate.IsEmpty()) return;
+
+	const FIntRect Range = GetSupplySpawnRect();
+	for (int32 i = Range.Min.X; i < Range.Max.X; i++) {
+		for (int32 j = Range.Min.Y; j < Range.Max.Y; j++) {
+			if (CanPlaceSupply[i][j]) {
+				int32 Index = FMath::RandRange(0, CrateCandidate.Num() - 1);
+				FTransform SpawnTransform{};
+				SpawnTransform.SetLocation(FVector(GetGridPosition(i, j)));
+				AActor* Crate = GetWorld()->SpawnActor<AActor>(
+					CrateCandidate[Index],
+					SpawnTransform
+				);
+				if (IsValid(Crate)) {
+					CanPlaceSupply[i][j] = false;
+					return;
+				}
+			}
+		}
+	}
+}
+
 void AZCGameMode::InitializePlaceArray()
 {
 	const int32 RowCount = static_cast<int32>((MaxX - MinX) / Length + 1);
 	const int32 ColCount = static_cast<int32>((MaxY - MinY) / Length + 1);
-	CanPlace.SetNum(RowCount);
-	for (TArray<bool>& Row : CanPlace) {
+	CanPlaceWeapon.SetNum(RowCount);
+	CanPlaceSupply.SetNum(RowCount);
+	for (TArray<bool>& Row : CanPlaceWeapon) {
+		Row.Init(true, ColCount);
+	}
+	for (TArray<bool>& Row : CanPlaceSupply) {
 		Row.Init(true, ColCount);
 	}
 
@@ -475,7 +572,8 @@ void AZCGameMode::InitializePlaceArray()
 				CheckBox
 			);
 
-			CanPlace[X][Y] = !bBlocked;
+			CanPlaceWeapon[X][Y] = !bBlocked;
+			CanPlaceSupply[X][Y] = !bBlocked;
 
 			DrawDebugBox(
 				World,

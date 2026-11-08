@@ -105,7 +105,7 @@ bool AZCPlayerCharacter::ApplyHealthCrate()
 {
 	if (CurrentHealth == MaxHealth) return false;
 
-	CurrentHealth += MaxHealth * 0.5;
+	CurrentHealth = FMath::Min(MaxHealth, CurrentHealth + MaxHealth * 0.5);
 	BloodPercent = CurrentHealth / MaxHealth;
 	OnHealthChanged.Broadcast(BloodPercent);
 

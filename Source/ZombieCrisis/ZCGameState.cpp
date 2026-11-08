@@ -2,6 +2,8 @@
 
 
 #include "ZCGameState.h"
+#include "ZCGameMode.h"
+#include "Kismet/GameplayStatics.h"
 
 int32 AZCGameState::GetCurrentScore() const
 {
@@ -14,4 +16,9 @@ void AZCGameState::AddScore(int32 Amount)
 
     CurrentScore += Amount;
     OnScoreChange.Broadcast(CurrentScore);
+
+    AZCGameMode* GameMode = Cast<AZCGameMode>(UGameplayStatics::GetGameMode(this));
+    if (!IsValid(GameMode)) return;
+
+    GameMode->SpawnSupplyCrate();
 }

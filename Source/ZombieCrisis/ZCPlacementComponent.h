@@ -25,9 +25,6 @@ protected:
 	virtual void BeginPlay() override;
 
 	bool SpawnEntity(FName NameIn);
-	
-	UPROPERTY(EditInstanceOnly)
-	TObjectPtr<ATargetPoint> TestPoint = nullptr;
 
 	FVector PlacePosition;
 	int32 SpawnIndexX, SpawnIndexY;
