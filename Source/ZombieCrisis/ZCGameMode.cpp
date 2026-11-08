@@ -597,8 +597,9 @@ int32 AZCGameMode::ManageSpawningCount()
 void AZCGameMode::SpawningEachWave()
 {
 	for (AZCZombieSpawner* Spawner : ZombieSpawners) {
-		CurrentAliveZombie += ManageSpawningCount();
-		Spawner->StartSpawning(ManageSpawningCount());
+		//CurrentAliveZombie += ManageSpawningCount();
+		CurrentAliveZombie += 7;
+		Spawner->StartSpawning(5, 2);//测试用具体数值，后续用函数算ManageSpawningCount()
 		UE_LOG(
 			LogTemp,
 			Display,

@@ -7,6 +7,25 @@
 #include "Engine/World.h"
 #include "Components/CapsuleComponent.h"
 
+namespace
+{
+void LogSpawnQueue(
+	const AZCZombieSpawner* Spawner,
+	const TCHAR* Stage,
+	int32 RemainingTotal,
+	const UClass* NextClass,
+	const TMap<TSubclassOf<AZCZombieCharacter>, int32>& RemainingByClass)
+{
+	UE_LOG(LogTemp, Display, TEXT("[Spawner %s] %s | RemainingTotal=%d | NextSpawn=%s"),
+		*GetNameSafe(Spawner), Stage, RemainingTotal, *GetNameSafe(NextClass));
+
+	for (const auto& Pair : RemainingByClass) {
+		UE_LOG(LogTemp, Display, TEXT("[Spawner %s] Class=%s | Remaining=%d"),
+			*GetNameSafe(Spawner), *GetNameSafe(Pair.Key.Get()), Pair.Value);
+	}
+}
+}
+
 // Sets default values
 AZCZombieSpawner::AZCZombieSpawner()
 {
@@ -33,11 +52,27 @@ AZCZombieSpawner::AZCZombieSpawner()
 	ReleaseTrigger->SetCanEverAffectNavigation(false);
 }
 
-void AZCZombieSpawner::StartSpawning(int32 NewCount)
+void AZCZombieSpawner::StartSpawning(int32 ZombieCount, int32 BossCount)
 {
 	StopSpawning();
 
-	Count = FMath::Max(0, NewCount);
+	CurrentZombieClass.Reset();
+	CurrentToBeSpawn.Reset();
+	if (ZombieClass.IsEmpty()) return;
+
+	if (ZombieCount > 0) {
+		CurrentZombieClass.Add(ZombieClass[0]);
+		CurrentToBeSpawn.Add(ZombieClass[0], ZombieCount);
+	}
+	if (BossCount > 0) {
+		CurrentZombieClass.Add(ZombieClass[1]);
+		CurrentToBeSpawn.Add(ZombieClass[1], BossCount);
+	}
+	int32 Index = FMath::RandRange(0, CurrentZombieClass.Num() - 1);
+	NextSpawnClass = CurrentZombieClass[Index];
+
+	Count = FMath::Max(0, ZombieCount + BossCount);
+	LogSpawnQueue(this, TEXT("Start"), Count, NextSpawnClass.Get(), CurrentToBeSpawn);
 	if (Count > 0) {
 		UE_LOG(
 			LogTemp,
@@ -63,7 +98,9 @@ void AZCZombieSpawner::BeginPlay()
 {
 	Super::BeginPlay();
 
-	AZCZombieCharacter* ZombieDefaults = ZombieClass.GetDefaultObject();
+	AZCZombieCharacter* ZombieDefaults = ZombieClass.IsValidIndex(0)
+		? ZombieClass[0].GetDefaultObject()
+		: nullptr;
 	if (IsValid(ZombieDefaults)) {
 		UCapsuleComponent* CapsuleComp = ZombieDefaults->GetCapsuleComponent();
 		if (IsValid(CapsuleComp)) {
@@ -81,7 +118,6 @@ void AZCZombieSpawner::BeginPlay()
 		&AZCZombieSpawner::HandleReleaseTriggerOverlap
 	);
 
-	//SpawnZombie();
 }
 
 void AZCZombieSpawner::SpawnZombie()
@@ -89,7 +125,7 @@ void AZCZombieSpawner::SpawnZombie()
 	if (Count <= 0 || IsValid(WaitingZombie)) return;
 
 	UWorld* World = GetWorld();
-	if (!IsValid(World) || !IsValid(ZombieClass) || !IsValid(SpawnPoint)) {
+	if (!IsValid(World) || !IsValid(SpawnPoint)) {
 		UE_LOG(
 			LogTemp,
 			Error,
@@ -108,7 +144,7 @@ void AZCZombieSpawner::SpawnZombie()
 	SpawnLocation += SpawnPoint->GetRightVector() * FMath::FRandRange(-BornOffset, BornOffset);
 
 	AZCZombieCharacter* SpawnedZombie = World->SpawnActor<AZCZombieCharacter>(
-		ZombieClass.Get(),
+		NextSpawnClass.Get(),
 		SpawnLocation,
 		SpawnRotation,
 		SpawnParameters
@@ -132,7 +168,16 @@ void AZCZombieSpawner::SpawnZombie()
 
 	WaitingZombie = SpawnedZombie;
 	--Count;
-
+	CurrentToBeSpawn[NextSpawnClass]--;
+	if (CurrentToBeSpawn[NextSpawnClass] == 0) {
+		CurrentZombieClass.Remove(NextSpawnClass);
+	}
+	if (!CurrentZombieClass.IsEmpty()) {
+		int32 Index = FMath::RandRange(0, CurrentZombieClass.Num() - 1);
+		NextSpawnClass = CurrentZombieClass[Index];
+	}
+	LogSpawnQueue(this, TEXT("AfterSpawn"), Count,
+		CurrentZombieClass.IsEmpty() ? nullptr : NextSpawnClass.Get(), CurrentToBeSpawn);
 	UE_LOG(
 		LogTemp,
 		Display,

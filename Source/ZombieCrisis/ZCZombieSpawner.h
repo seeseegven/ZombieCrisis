@@ -18,7 +18,7 @@ public:
 	// Sets default values for this actor's properties
 	AZCZombieSpawner();
 
-	void StartSpawning(int32 NewCount);
+	void StartSpawning(int32 ZombieCount, int32 BossCount);
 	void StopSpawning();
 
 protected:
@@ -48,7 +48,12 @@ protected:
 	int32 Count = 3;
 
 	UPROPERTY(EditDefaultsOnly)
-	TSubclassOf<AZCZombieCharacter> ZombieClass;
+	TArray<TSubclassOf<AZCZombieCharacter>> ZombieClass;
+
+	TArray<TSubclassOf<AZCZombieCharacter>> CurrentZombieClass;
+
+	UPROPERTY()
+	TSubclassOf<AZCZombieCharacter> NextSpawnClass;
 
 	UPROPERTY()
 	TObjectPtr<AZCZombieCharacter> WaitingZombie = nullptr;
@@ -56,4 +61,5 @@ protected:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 	FTimerHandle SpawnTimerHandle;
+	TMap<TSubclassOf<AZCZombieCharacter>, int32> CurrentToBeSpawn;
 };
