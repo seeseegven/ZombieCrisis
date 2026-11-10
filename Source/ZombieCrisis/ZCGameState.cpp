@@ -20,5 +20,6 @@ void AZCGameState::AddScore(int32 Amount)
     AZCGameMode* GameMode = Cast<AZCGameMode>(UGameplayStatics::GetGameMode(this));
     if (!IsValid(GameMode)) return;
 
+    if (CurrentScore)
     GameMode->SpawnSupplyCrate();
 }

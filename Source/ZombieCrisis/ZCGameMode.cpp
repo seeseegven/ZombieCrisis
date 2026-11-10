@@ -100,7 +100,8 @@ void AZCGameMode::StartPlay()
 		TEXT("Invalid Component!")
 	);
 
-	ZombieSpawners.Reset();
+	MainZombieSpawners.Reset();
+	SideZombieSpawners.Reset();
 
 	checkf(
 		IsValid(GameNoticeClass),
@@ -133,8 +134,11 @@ void AZCGameMode::StartPlay()
 	
 	for (AActor* Spawner : SpawnersInMap) {
 		AZCZombieSpawner* CheckedSpawner = Cast<AZCZombieSpawner>(Spawner);
-		if (IsValid(CheckedSpawner)) {
-			ZombieSpawners.Add(CheckedSpawner);
+		if (IsValid(CheckedSpawner)&&CheckedSpawner->ActorHasTag(FName(TEXT("SpawnMain")))) {
+			MainZombieSpawners.Add(CheckedSpawner);
+		}
+		else if (IsValid(CheckedSpawner) && CheckedSpawner->ActorHasTag(FName(TEXT("SpawnSide")))) {
+			SideZombieSpawners.Add(CheckedSpawner);
 		}
 	}
 
@@ -516,6 +520,22 @@ FVector AZCGameMode::GetGridPosition(int32 X, int32 Y)
 	);
 }
 
+void AZCGameMode::SpawnBossOnSide()
+{
+	if (SideZombieSpawners.IsEmpty()) return;
+
+	int32 ExtraBoss = (Wave - 3) / 3;
+	int32 SpawnerNum = SideZombieSpawners.Num();
+	CurrentAliveZombie += ExtraBoss;
+	int32 BaseAmount = ExtraBoss / SpawnerNum;
+	int32 RemainAmount = ExtraBoss % SpawnerNum;
+	for (int32 i = 0; i < SpawnerNum; i++) {
+		int32 AllocatedAmount = BaseAmount + (i < RemainAmount ? 1 : 0);
+		SideZombieSpawners[i]->StartSpawning(0, AllocatedAmount);
+	}
+}
+
+
 void AZCGameMode::SpecifiedSpawn()
 {
 	if (CrateCandidate.IsEmpty()) return;
@@ -589,17 +609,19 @@ void AZCGameMode::InitializePlaceArray()
 	}
 }
 
-int32 AZCGameMode::ManageSpawningCount()
+TPair<int32, int32> AZCGameMode::ManageSpawningCount()
 {
-	return Wave;
+	return TPair<int32, int32>{6, 1};
 }
 
 void AZCGameMode::SpawningEachWave()
 {
-	for (AZCZombieSpawner* Spawner : ZombieSpawners) {
-		//CurrentAliveZombie += ManageSpawningCount();
-		CurrentAliveZombie += 7;
-		Spawner->StartSpawning(5, 2);//测试用具体数值，后续用函数算ManageSpawningCount()
+	for (AZCZombieSpawner* Spawner : MainZombieSpawners) {
+		TPair<int32, int32> TotalCount = ManageSpawningCount();
+		CurrentAliveZombie += TotalCount.Key + TotalCount.Value;
+		//CurrentAliveZombie += 3;
+		Spawner->StartSpawning(TotalCount.Key, TotalCount.Value);
+		//测试用具体数值，后续用函数算ManageSpawningCount()
 		UE_LOG(
 			LogTemp,
 			Display,

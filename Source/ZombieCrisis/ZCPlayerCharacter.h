@@ -7,6 +7,8 @@
 #include "Engine/TimerHandle.h"
 #include "ZCPlayerCharacter.generated.h"
 
+class USoundBase;
+
 class UInputAction;
 class UInputMappingContext;
 class UZCDeathAnimationComponent;
@@ -77,6 +79,10 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "ZC|Input")
 	TObjectPtr<UInputAction> ChangeWeaponAction;
 
+	// 玩家主动成功切到另一把武器时播放。
+	UPROPERTY(EditDefaultsOnly, Category = "Weapon|Audio")
+	TObjectPtr<USoundBase> WeaponSwitchSound = nullptr;
+
 	UPROPERTY(EditDefaultsOnly, Category = "ZC|Input")
 	TObjectPtr<UInputAction> PauseGameAction;
 
@@ -134,7 +140,7 @@ private:
 	void FireWeapon();
 	void ChangeWeapons(const FInputActionValue & Value);
 	void TogglePause();
-	void ApplyNewWeapon();
+	bool ApplyNewWeapon();
 	bool IsDead();
 	void ChangeWeaponProperty(const FZCWeaponComputedStats& Values);
 	bool bIsDead = false;

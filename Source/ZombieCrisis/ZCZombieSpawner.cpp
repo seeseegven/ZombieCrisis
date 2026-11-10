@@ -72,6 +72,7 @@ void AZCZombieSpawner::StartSpawning(int32 ZombieCount, int32 BossCount)
 	NextSpawnClass = CurrentZombieClass[Index];
 
 	Count = FMath::Max(0, ZombieCount + BossCount);
+	CurrentCount = Count;
 	LogSpawnQueue(this, TEXT("Start"), Count, NextSpawnClass.Get(), CurrentToBeSpawn);
 	if (Count > 0) {
 		UE_LOG(
@@ -167,7 +168,7 @@ void AZCZombieSpawner::SpawnZombie()
 	}
 
 	WaitingZombie = SpawnedZombie;
-	--Count;
+	--CurrentCount;
 	CurrentToBeSpawn[NextSpawnClass]--;
 	if (CurrentToBeSpawn[NextSpawnClass] == 0) {
 		CurrentZombieClass.Remove(NextSpawnClass);
@@ -176,7 +177,7 @@ void AZCZombieSpawner::SpawnZombie()
 		int32 Index = FMath::RandRange(0, CurrentZombieClass.Num() - 1);
 		NextSpawnClass = CurrentZombieClass[Index];
 	}
-	LogSpawnQueue(this, TEXT("AfterSpawn"), Count,
+	LogSpawnQueue(this, TEXT("AfterSpawn"), CurrentCount,
 		CurrentZombieClass.IsEmpty() ? nullptr : NextSpawnClass.Get(), CurrentToBeSpawn);
 	UE_LOG(
 		LogTemp,
@@ -201,7 +202,7 @@ void AZCZombieSpawner::HandleReleaseTriggerOverlap(UPrimitiveComponent* Overlapp
 	if (OtherComponent != WaitingZombie->GetCapsuleComponent()) return;
 
 	WaitingZombie = nullptr;
-	if (Count > 0) {
+	if (CurrentCount > 0) {
 		GetWorldTimerManager().SetTimer(
 			SpawnTimerHandle,
 			this,

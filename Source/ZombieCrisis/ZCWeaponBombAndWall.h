@@ -36,6 +36,10 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "FX")
 	TObjectPtr<UNiagaraSystem> BoomNiagara = nullptr;
 
+	// 放置时从最终配置复制，实体爆炸时使用。
+	UPROPERTY()
+	TObjectPtr<USoundBase> ExplosionSound = nullptr;
+
 	// 每个实例保存自己的属性；已经放下的实体不会共享后续强化的数据。
 	float WeaponDamage = 0.0f; // 本实体触发作用时造成的伤害。
 	float ExplosionRadius = 0.0f; // 爆炸伤害半径，单位为厘米。

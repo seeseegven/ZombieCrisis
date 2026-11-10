@@ -90,6 +90,10 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 			Computed.bCanPassFalseWall = Definition->bCanPassFalseWall;
 			Computed.MuzzleFlashSystem = Definition->MuzzleFlashSystem;
 			Computed.WeaponEffectSystem = Definition->WeaponEffectSystem;
+			// 初始化武器配置时，保留定义表中为该武器指定的开火声音。
+			Computed.FireSound = Definition->FireSound;
+			Computed.PlacementSound = Definition->PlacementSound;
+			Computed.ExplosionSound = Definition->ExplosionSound;
 
 			// 单弹道不使用起始偏角和弹道间隔；多弹道才复制这两个参数。
 			if (Computed.TraceCount >= 2)

@@ -5,6 +5,7 @@
 #include "Engine/TargetPoint.h"
 #include "ZCGameMode.h"
 #include "Kismet/GameplayStatics.h"
+#include "Sound/SoundBase.h"
 #include "GameFramework/Character.h"
 #include "ZCWeaponBombAndWall.h"
 #include "ZCPlayerProgressionComponent.h"
@@ -71,6 +72,11 @@ bool UZCPlacementComponent::SpawnEntity(FName NameIn)
 		GameMode->SetCanPlaceStatus(SpawnIndexX, SpawnIndexY);
 		SpawnedActor->SetBasicProperty(*States);
 		//先占用再初始化触发方式，确保不会销毁后设为false的问题
+		// 只有实体成功生成并完成格子登记，才从落点播放放置声。
+		if (IsValid(States->PlacementSound))
+		{
+			UGameplayStatics::PlaySoundAtLocation(this, States->PlacementSound, SpawnTransform.GetLocation());
+		}
 	}
 	return true;
 }

@@ -7,6 +7,7 @@
 #include "ZCWeaponTypes.generated.h"
 
 class UNiagaraSystem;
+class USoundBase;
 
 //武器类型
 UENUM()
@@ -140,6 +141,18 @@ struct FZCWeaponDefinitionRow : public FTableRowBase
 
 	UPROPERTY(EditAnywhere, Category = "Weapon|FX")
 	TObjectPtr<UNiagaraSystem> WeaponEffectSystem = nullptr;
+
+	// 这把枪成功开火时播放的声音，在武器定义表中按行配置。
+	UPROPERTY(EditAnywhere, Category = "Weapon|Audio")
+	TObjectPtr<USoundBase> FireSound = nullptr;
+
+	// 放置实体成功生成后，在落点播放。
+	UPROPERTY(EditAnywhere, Category = "Weapon|Audio")
+	TObjectPtr<USoundBase> PlacementSound = nullptr;
+
+	// 已放置的实体爆炸时播放。未配置时不播放。
+	UPROPERTY(EditAnywhere, Category = "Weapon|Audio")
+	TObjectPtr<USoundBase> ExplosionSound = nullptr;
 
 	// 旧武器行默认仍属于枪械。
 	UPROPERTY(EditAnywhere, Category = "Weapon|Common")
@@ -280,6 +293,16 @@ struct FZCWeaponComputedStats
 
 	UPROPERTY(VisibleAnywhere, Category = "Weapon|FX")
 	TObjectPtr<UNiagaraSystem> WeaponEffectSystem = nullptr;
+
+	// 从武器定义复制的声音资源，供枪械实例应用当前配置时读取。
+	UPROPERTY()
+	TObjectPtr<USoundBase> FireSound = nullptr;
+
+	UPROPERTY()
+	TObjectPtr<USoundBase> PlacementSound = nullptr;
+
+	UPROPERTY()
+	TObjectPtr<USoundBase> ExplosionSound = nullptr;
 
 	// 使用后实际留在世界中的实体类，仅爆炸物和假墙使用。
 	UPROPERTY(VisibleAnywhere, Category = "Weapon|Placement")

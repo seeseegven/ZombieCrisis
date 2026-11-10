@@ -44,8 +44,8 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "Spawn")
 	TObjectPtr<UBoxComponent> ReleaseTrigger;
 
-	UPROPERTY(EditInstanceOnly, Category = "Spawn", meta = (ClampMin = "0"))
-	int32 Count = 3;
+	int32 Count;
+	int32 CurrentCount;
 
 	UPROPERTY(EditDefaultsOnly)
 	TArray<TSubclassOf<AZCZombieCharacter>> ZombieClass;

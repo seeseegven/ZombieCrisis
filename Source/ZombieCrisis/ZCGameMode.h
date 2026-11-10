@@ -68,7 +68,7 @@ public:
 	void SpawnSupplyCrate();
 	void SetCanPlaceStatus(int32 X, int32 Y);
 	FVector GetGridPosition(int32 X, int32 Y);
-
+	void SpawnBossOnSide();
 protected:
 	void InitializePlaceArray();
 
@@ -95,7 +95,10 @@ protected:
 	int32 ZombieKilledScore = 100;
 
 	UPROPERTY()
-	TArray<TObjectPtr<AZCZombieSpawner>> ZombieSpawners;
+	TArray<TObjectPtr<AZCZombieSpawner>> MainZombieSpawners;
+
+	UPROPERTY()
+	TArray<TObjectPtr<AZCZombieSpawner>> SideZombieSpawners;
 
 	UPROPERTY(EditAnywhere, Category = "ZC|Weapon")
 	TArray<FName> Weapons;//全局配置的武器，升级什么的都用该数组和对应指针。不存具体数据，单纯作为索引
@@ -103,7 +106,7 @@ protected:
 
 	int32 CurrentAliveZombie = 0;//场上还剩余的僵尸，全死完进入下一波
 	int32 Wave = 0;//当前波次
-	int32 ManageSpawningCount();//管理每波每个生成点产生的僵尸数量
+	TPair<int32, int32> ManageSpawningCount();//管理每波每个生成点产生的僵尸数量
 	FTimerHandle WaveTimerHandle;//波次之前间隔的计时器
 
 	void SpawningEachWave();

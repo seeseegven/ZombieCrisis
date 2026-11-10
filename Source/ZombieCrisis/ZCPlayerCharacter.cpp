@@ -15,6 +15,7 @@
 #include "Engine/World.h"//获取游戏时间和执行射线检测
 #include "GameFramework/DamageType.h"//ue基础伤害类型
 #include "Kismet/GameplayStatics.h"//applyPointDamage
+#include "Sound/SoundBase.h"
 #include "Logging/LogMacros.h"
 #include "ZCWeaponTypes.h"
 #include "Engine/DataTable.h"
@@ -416,6 +417,7 @@ void AZCPlayerCharacter::ChangeWeapons(const FInputActionValue& Value)
 	const float Axis = Value.Get<float>();
 
 	int32 Direction = Axis > 0 ? 1 : -1;
+	const int32 PreviousWeaponIndex = CurrentWeaponIndex;
 
 	CurrentWeaponIndex = (CurrentWeaponIndex + Direction + Weapons.Num()) 
 										% Weapons.Num();
@@ -427,7 +429,12 @@ void AZCPlayerCharacter::ChangeWeapons(const FInputActionValue& Value)
 		Direction,
 		CurrentWeaponIndex+1
 	);
-	ApplyNewWeapon();
+	// 开局与解锁也会调用 ApplyNewWeapon，只有主动切换入口负责发声。
+	const bool bChangedWeapon = CurrentWeaponIndex != PreviousWeaponIndex;
+	if (ApplyNewWeapon() && bChangedWeapon && IsValid(WeaponSwitchSound))
+	{
+		UGameplayStatics::PlaySoundAtLocation(this, WeaponSwitchSound, GetActorLocation());
+	}
 }
 
 void AZCPlayerCharacter::TogglePause()
@@ -487,11 +494,12 @@ int32 AZCPlayerCharacter::QueryAmmoCapacity(FName& Name)
 		
 }
 
-void AZCPlayerCharacter::ApplyNewWeapon()
+// 应用当前索引的武器，返回本次是否成功生成并装备。
+bool AZCPlayerCharacter::ApplyNewWeapon()
 {
 	if (!Weapons.IsValidIndex(CurrentWeaponIndex)) {
 		UE_LOG(LogTemp, Warning, TEXT("Update Fail"));
-		return;
+		return false;
 	}
 
 	FName CurrentWeaponName = Weapons[CurrentWeaponIndex];
@@ -511,7 +519,7 @@ void AZCPlayerCharacter::ApplyNewWeapon()
 			TEXT("武器行%s查找配置错误"),
 			*(CurrentWeaponName.ToString())
 		);
-		return;
+		return false;
 	}
 	
 	if (!WeaponCurrentAmmo.Contains(CurrentWeaponName)) {
@@ -527,7 +535,7 @@ void AZCPlayerCharacter::ApplyNewWeapon()
 		Row->VisualRelativeTransform,
 		SpawnParams
 	);
-	if (!IsValid(NewWeapon)) return;
+	if (!IsValid(NewWeapon)) return false;
 	if (IsValid(CurrentWeapon)) {
 		CurrentWeapon->Destroy();
 	}
@@ -539,4 +547,5 @@ void AZCPlayerCharacter::ApplyNewWeapon()
 		WeaponCurrentAmmo[CurrentWeaponName].Key,
 		WeaponCurrentAmmo[CurrentWeaponName].Value
 	);
+	return true;
 }

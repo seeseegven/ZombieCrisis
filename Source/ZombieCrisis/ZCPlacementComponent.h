@@ -17,6 +17,7 @@ public:
 	// Sets default values for this component's properties
 	UZCPlacementComponent();
 
+	UFUNCTION(BlueprintCallable)
 	bool ManagePlacement(FName NameIn);
 	void HandleWeaponElimination();
 

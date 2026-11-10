@@ -4,6 +4,7 @@
 #include "ZCWeaponGun.h"
 #include "ZCWeaponTypes.h"
 #include "Kismet/GameplayStatics.h"
+#include "Sound/SoundBase.h"
 #include "Components/SceneComponent.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraComponent.h"
@@ -110,18 +111,10 @@ bool AZCWeaponGun::WeaponApply(FName NameIn)
 			);
 		}
 	}
-	/*
-	DrawDebugLine(
-		World,
-		TraceStart,
-		TraceEnd,
-		DebugColor,
-		false,
-		1.0f,
-		0,
-		1.f
-	);
-	*/
+	
+	if (IsValid(FireSound)) {
+		UGameplayStatics::PlaySoundAtLocation(this, FireSound, TraceStart);
+	}
 	return true;
 }
 
@@ -137,6 +130,8 @@ void AZCWeaponGun::UpdateProperty(const FZCWeaponComputedStats& Value)
 	// 因此强化刷新不会额外获得一次立即开火机会。
 	MuzzleFlashSystem = Value.MuzzleFlashSystem;
 	WeaponEffectSystem = Value.WeaponEffectSystem;
+	// 同步当前武器的开火声音；未配置的武器保留空引用。
+	FireSound = Value.FireSound;
 	TraceCount = Value.TraceCount;
 	StartDegreeOffset = Value.StartDegreeOffset;
 	bUseAmmo = Value.bUseAmmo;
