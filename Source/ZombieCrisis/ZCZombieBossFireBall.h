@@ -45,6 +45,8 @@ protected:
 	FVector FlyingDirection;
 	FVector StartPosition;
 	bool bBeginRecoil = false;
+	bool bHasExploded = false;
+	void Explode(AActor* DamageTarget = nullptr);
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;

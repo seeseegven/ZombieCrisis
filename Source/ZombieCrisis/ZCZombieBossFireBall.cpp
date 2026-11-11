@@ -4,10 +4,16 @@
 #include "ZCZombieBossFireBall.h"
 #include "ZCZombieBossCharacter.h"
 #include "ZCPlayerCharacter.h"
+#include "Components/PrimitiveComponent.h"
 #include "GameFramework/DamageType.h"
 #include "Kismet/GameplayStatics.h"
 #include "NiagaraFunctionLibrary.h"
 #include "NiagaraComponent.h"
+
+namespace
+{
+	constexpr ECollisionChannel FireBallChannel = ECC_GameTraceChannel4;
+}
 
 // Sets default values
 AZCZombieBossFireBall::AZCZombieBossFireBall()
@@ -21,6 +27,10 @@ AZCZombieBossFireBall::AZCZombieBossFireBall()
 void AZCZombieBossFireBall::BeginPlay()
 {
 	Super::BeginPlay();
+	if (UPrimitiveComponent* Collision = Cast<UPrimitiveComponent>(GetRootComponent())) {
+		Collision->SetCollisionObjectType(FireBallChannel);
+		Collision->SetCollisionResponseToChannel(FireBallChannel, ECR_Ignore);
+	}
 
 	AZCZombieBossCharacter* FireBallOwner = Cast<AZCZombieBossCharacter>(Owner);
 	if (!IsValid(FireBallOwner)) return;
@@ -30,15 +40,17 @@ void AZCZombieBossFireBall::BeginPlay()
 
 void AZCZombieBossFireBall::HandleOverlap(AActor* OtherActor)
 {
-	if (!IsValid(OtherActor)) return;
-	UGameplayStatics::ApplyDamage(
-		OtherActor,
-		20.f,
-		nullptr,
-		this,
-		UDamageType::StaticClass()
-	);
+	if (!IsValid(OtherActor) || OtherActor->IsA<AZCZombieBossFireBall>()) return;
+	Explode(OtherActor);
+}
 
+void AZCZombieBossFireBall::Explode(AActor* DamageTarget)
+{
+	if (bHasExploded) return;
+	bHasExploded = true;
+	if (IsValid(DamageTarget)) {
+		UGameplayStatics::ApplyDamage(DamageTarget, 20.f, nullptr, this, UDamageType::StaticClass());
+	}
 	if (IsValid(BoomSystem)) {
 		UNiagaraFunctionLibrary::SpawnSystemAtLocation(
 			this,
@@ -75,7 +87,11 @@ void AZCZombieBossFireBall::Tick(float DeltaTime)
 
 		FVector EndPosition = StartPosition + FlyingDirection * FlyingDuration * FlyingSpeed;
 		FVector CurrentPosition = FMath::Lerp(StartPosition, EndPosition, Alpha);
-		SetActorLocation(CurrentPosition, true);
+		FHitResult Hit;
+		SetActorLocation(CurrentPosition, true, &Hit);
+		if (Hit.bBlockingHit) {
+			Explode();
+		}
 	}
 	else {
 		SetActorScale3D(FVector(ElapsedTime / ScaleDuration + 1));
