@@ -522,9 +522,11 @@ FVector AZCGameMode::GetGridPosition(int32 X, int32 Y)
 
 void AZCGameMode::SpawnBossOnSide()
 {
+	if (bHasSpawnedSideBoss) return;
 	if (SideZombieSpawners.IsEmpty()) return;
 
-	int32 ExtraBoss = (Wave - 3) / 3;
+	bHasSpawnedSideBoss = true;
+	int32 ExtraBoss = (Wave + 2) / 2;
 	int32 SpawnerNum = SideZombieSpawners.Num();
 	CurrentAliveZombie += ExtraBoss;
 	int32 BaseAmount = ExtraBoss / SpawnerNum;
@@ -611,11 +613,14 @@ void AZCGameMode::InitializePlaceArray()
 
 TPair<int32, int32> AZCGameMode::ManageSpawningCount()
 {
-	return TPair<int32, int32>{6, 1};
+	int32 ZombieCount = 8 + (Wave - 1) + (int32)(4 * (FMath::Sqrt(Wave * 1.f) - 1));
+	int32 BossCount = Wave <= 2 ? 0 : (2 + (int32)(1.5 * FMath::Sqrt(Wave - 3.f)));
+	return TPair<int32, int32>{ZombieCount, BossCount};
 }
 
 void AZCGameMode::SpawningEachWave()
 {
+	bHasSpawnedSideBoss = false;
 	for (AZCZombieSpawner* Spawner : MainZombieSpawners) {
 		TPair<int32, int32> TotalCount = ManageSpawningCount();
 		CurrentAliveZombie += TotalCount.Key + TotalCount.Value;

@@ -6,6 +6,8 @@
 #include "ZCZombieCharacter.h"
 #include "Engine/World.h"
 #include "Components/CapsuleComponent.h"
+#include "ZCGameMode.h"
+#include "Kismet\GameplayStatics.h"
 
 namespace
 {
@@ -54,7 +56,6 @@ AZCZombieSpawner::AZCZombieSpawner()
 
 void AZCZombieSpawner::StartSpawning(int32 ZombieCount, int32 BossCount)
 {
-	StopSpawning();
 
 	CurrentZombieClass.Reset();
 	CurrentToBeSpawn.Reset();
@@ -68,9 +69,13 @@ void AZCZombieSpawner::StartSpawning(int32 ZombieCount, int32 BossCount)
 		CurrentZombieClass.Add(ZombieClass[1]);
 		CurrentToBeSpawn.Add(ZombieClass[1], BossCount);
 	}
+	if (CurrentZombieClass.IsEmpty()) return;
+
+	StopSpawning();//能进行下一波生成才停止这波生成
+
 	int32 Index = FMath::RandRange(0, CurrentZombieClass.Num() - 1);
 	NextSpawnClass = CurrentZombieClass[Index];
-
+	//为空没判断，导致下标越界。
 	Count = FMath::Max(0, ZombieCount + BossCount);
 	CurrentCount = Count;
 	LogSpawnQueue(this, TEXT("Start"), Count, NextSpawnClass.Get(), CurrentToBeSpawn);
@@ -88,7 +93,7 @@ void AZCZombieSpawner::StartSpawning(int32 ZombieCount, int32 BossCount)
 
 void AZCZombieSpawner::StopSpawning()
 {
-	Count = 0;
+	CurrentCount = Count = 0;
 
 	GetWorldTimerManager().ClearTimer(SpawnTimerHandle);
 	WaitingZombie = nullptr;
@@ -123,7 +128,7 @@ void AZCZombieSpawner::BeginPlay()
 
 void AZCZombieSpawner::SpawnZombie()
 {
-	if (Count <= 0 || IsValid(WaitingZombie)) return;
+	if (CurrentCount <= 0 || IsValid(WaitingZombie)) return;
 
 	UWorld* World = GetWorld();
 	if (!IsValid(World) || !IsValid(SpawnPoint)) {
@@ -169,6 +174,12 @@ void AZCZombieSpawner::SpawnZombie()
 
 	WaitingZombie = SpawnedZombie;
 	--CurrentCount;
+	if (CurrentCount * 2 <= Count) {
+		AZCGameMode* GameMode = Cast<AZCGameMode>(UGameplayStatics::GetGameMode(this));
+		if (IsValid(GameMode)) {
+			GameMode->SpawnBossOnSide();
+		}
+	}
 	CurrentToBeSpawn[NextSpawnClass]--;
 	if (CurrentToBeSpawn[NextSpawnClass] == 0) {
 		CurrentZombieClass.Remove(NextSpawnClass);
@@ -207,7 +218,7 @@ void AZCZombieSpawner::HandleReleaseTriggerOverlap(UPrimitiveComponent* Overlapp
 			SpawnTimerHandle,
 			this,
 			&AZCZombieSpawner::SpawnZombie,
-			0.2f,
+			0.5f,
 			false
 		);
 	}

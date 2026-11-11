@@ -121,6 +121,8 @@ protected:
 	TArray<TArray<bool>> CanPlaceSupply;//补给箱
 
 private:
+	bool bHasSpawnedSideBoss;
+
 	bool RandomSpawn();
 	void SpecifiedSpawn();
 	FIntRect GetSupplySpawnRect() const;
