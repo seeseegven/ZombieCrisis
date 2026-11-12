@@ -6,9 +6,21 @@
 #include "GameFramework/PlayerController.h"
 #include "ZCMenuPlayerController.generated.h"
 
-/**
- * 
- */
+USTRUCT(BlueprintType)
+struct FZCMap
+{
+	GENERATED_BODY();
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	FText DisplayName;//显示给玩家看的名字
+
+	UPROPERTY(EditDefaultsOnly)
+	TSoftObjectPtr<UWorld> Level;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TObjectPtr<UTexture2D> PreviewImage;
+};
+
 UCLASS()
 class ZOMBIECRISIS_API AZCMenuPlayerController : public APlayerController
 {
@@ -19,8 +31,20 @@ public:
 
 	UFUNCTION(BlueprintCallable)
 	void ExitGame();
+
+	UFUNCTION(BlueprintCallable)
+	void ChangeLevel(int32 Direction);
+
+	UFUNCTION(BlueprintPure)
+	const FZCMap GetCurrentMap() const;
 protected:
+	UPROPERTY(EditDefaultsOnly, Category = "MapSettings")
+	TArray<FZCMap> Maps;
+
+	int32 CurrentMapIndex = 0;
+
 	virtual void BeginPlay() override;
+	
 private:
 	UPROPERTY(EditDefaultsOnly)
 	TSubclassOf<UUserWidget> MainMenuWidgetClass;
