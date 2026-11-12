@@ -12,6 +12,11 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(
 	CurrentScore
 );
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(
+	FOnComboKillChangedSignature,
+	int32,
+	ComboKill
+);
 /**
  * 
  */
@@ -25,7 +30,12 @@ public:
 protected:
 	UPROPERTY(BlueprintAssignable, Category = "Score")
 	FOnScoreChangedSignature OnScoreChange;
-	
+
+	UPROPERTY(BlueprintAssignable)
+	FOnComboKillChangedSignature OnComboKillChanged;
+	void SubtractComboKill();
 private:
 	int32 CurrentScore = 0;
+	int32 ComboKill = 0;
+	FTimerHandle ComboKillSetterHandle;
 };

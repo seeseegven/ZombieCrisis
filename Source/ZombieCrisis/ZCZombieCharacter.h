@@ -20,6 +20,10 @@ public:
 	AZCZombieCharacter();
 	void HandleElimination();
 	void OnKnockbackFinished();
+
+	// 死亡组件在读取倒地起始旋转前调用，蓝图负责将僵尸的各部位恢复到初始姿势。
+	UFUNCTION(BlueprintImplementableEvent, Category = "Animation")
+	void BP_ResetPoseBeforeDeath();
 	float GetAttackKnockbackSpeed() const { return AttackKnockbackSpeed; }
 protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "BasicSettings|HP")

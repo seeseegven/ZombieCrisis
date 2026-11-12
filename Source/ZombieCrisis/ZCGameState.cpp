@@ -10,16 +10,43 @@ int32 AZCGameState::GetCurrentScore() const
     return CurrentScore;
 }
 
+void AZCGameState::SubtractComboKill()
+{
+    if (ComboKill <= 0) return;
+
+    ComboKill--;
+    OnComboKillChanged.Broadcast(ComboKill);
+    GetWorldTimerManager().SetTimer(
+        ComboKillSetterHandle,
+        this,
+        &AZCGameState::SubtractComboKill,
+        2.f,
+        false
+    );
+}
+
 void AZCGameState::AddScore(int32 Amount)
 {
-    if (Amount < 0) return;
-
-    CurrentScore += Amount;
-    OnScoreChange.Broadcast(CurrentScore);
-
     AZCGameMode* GameMode = Cast<AZCGameMode>(UGameplayStatics::GetGameMode(this));
     if (!IsValid(GameMode)) return;
 
-    if (CurrentScore)
-    GameMode->SpawnSupplyCrate();
+    ComboKill++;
+    GetWorldTimerManager().SetTimer(
+        ComboKillSetterHandle,
+        this,
+        &AZCGameState::SubtractComboKill,
+        2.f,
+        false
+    );
+
+    const int32 PreviousScore = CurrentScore;
+    CurrentScore += Amount + (ComboKill - 1) * 20;
+    OnScoreChange.Broadcast(CurrentScore);
+    OnComboKillChanged.Broadcast(ComboKill);
+
+    constexpr int32 ScorePerCrate = 1000;
+    if (CurrentScore / ScorePerCrate > PreviousScore / ScorePerCrate) {
+        GameMode->SpawnSupplyCrate();
+    }
+    
 }

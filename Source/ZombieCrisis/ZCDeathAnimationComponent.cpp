@@ -8,6 +8,7 @@
 #include "TimerManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "ZCPlayerCharacter.h"
+#include "ZCZombieCharacter.h"
 
 UZCDeathAnimationComponent::UZCDeathAnimationComponent()
 {
@@ -33,6 +34,10 @@ void UZCDeathAnimationComponent::PlayDeathAnimation()
 	}
 
 	bIsPlaying = true;
+	if (AZCZombieCharacter* Zombie = Cast<AZCZombieCharacter>(Owner)) {
+		// 先同步恢复僵尸姿势，再记录倒地动画的起始旋转。
+		Zombie->BP_ResetPoseBeforeDeath();
+	}
 	DisableOwnerGameplay();
 
 	VisualRoot = FindVisualRoot();
