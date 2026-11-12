@@ -123,8 +123,8 @@ protected:
 private:
 	bool bHasSpawnedSideBoss;
 
-	bool RandomSpawn();
-	void SpecifiedSpawn();
+	bool RandomSpawn(const FIntRect& Range);
+	void SpecifiedSpawn(const FIntRect& Range);
 	FIntRect GetSupplySpawnRect() const;
 
 	int32 UnlockIndex = 0;

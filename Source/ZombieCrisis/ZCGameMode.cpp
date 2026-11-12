@@ -448,35 +448,43 @@ FIntRect AZCGameMode::GetSupplySpawnRect() const
 	if (CanPlaceSupply.IsEmpty() || CanPlaceSupply[0].IsEmpty()) return FIntRect(0, 0, 0, 0);
 
 	// 下限向上取整，上限向下取整，确保格子中心在补给区内。
-	constexpr float SupplyMinX = -2429.f;
-	constexpr float SupplyMaxX = 2429.f;
-	constexpr float SupplyMinY = -1370.f;
-	constexpr float SupplyMaxY = 1430.f;
-	const int32 FirstX = FMath::Max(0, FMath::CeilToInt((SupplyMinX - MinX) / Length));
-	const int32 FirstY = FMath::Max(0, FMath::CeilToInt((SupplyMinY - MinY) / Length));
+	FVector SupplyMin(-2429.f, -1370.f, 0.f);
+	FVector SupplyMax(2429.f, 1430.f, 0.f);
+	// 地图可用无碰撞的范围 Actor 单独限制补给，武器仍按原有格子规则放置。
+	TArray<AActor*> SupplyAreas;
+	UGameplayStatics::GetAllActorsWithTag(this, FName(TEXT("ZC_SupplyArea")), SupplyAreas);
+	if (!SupplyAreas.IsEmpty() && IsValid(SupplyAreas[0])) {
+		FVector Center;
+		FVector Extent;
+		SupplyAreas[0]->GetActorBounds(false, Center, Extent);
+		SupplyMin = Center - Extent;
+		SupplyMax = Center + Extent;
+	}
+	const int32 FirstX = FMath::Max(0, FMath::CeilToInt32((SupplyMin.X - MinX) / Length));
+	const int32 FirstY = FMath::Max(0, FMath::CeilToInt32((SupplyMin.Y - MinY) / Length));
 	// FIntRect 的 Max 用作不包含的上界，所以最后一个可用下标加 1。
-	const int32 EndX = FMath::Min(CanPlaceSupply.Num(), FMath::FloorToInt((SupplyMaxX - MinX) / Length) + 1);
-	const int32 EndY = FMath::Min(CanPlaceSupply[0].Num(), FMath::FloorToInt((SupplyMaxY - MinY) / Length) + 1);
+	const int32 EndX = FMath::Min(CanPlaceSupply.Num(), FMath::FloorToInt32((SupplyMax.X - MinX) / Length) + 1);
+	const int32 EndY = FMath::Min(CanPlaceSupply[0].Num(), FMath::FloorToInt32((SupplyMax.Y - MinY) / Length) + 1);
 	return FIntRect(FirstX, FirstY, EndX, EndY);
 }
 
 void AZCGameMode::SpawnSupplyCrate()
 {
+	const FIntRect Range = GetSupplySpawnRect();
+	if (Range.Width() <= 0 || Range.Height() <= 0) return;
+
 	// 随机尝试最多五次，生成成功后立即结束，避免同一次触发生成两箱。
 	for (int32 Attempt = 0; Attempt < 5; ++Attempt) {
-		if (RandomSpawn()) return;
+		if (RandomSpawn(Range)) return;
 	}
 
 	// 五次随机选格都失败后，在同一补给区内逐格寻找可生成位置。
-	SpecifiedSpawn();
+	SpecifiedSpawn(Range);
 }
 
-bool AZCGameMode::RandomSpawn()
+bool AZCGameMode::RandomSpawn(const FIntRect& Range)
 {
 	if (CrateCandidate.IsEmpty()) return false;
-
-	const FIntRect Range = GetSupplySpawnRect();
-	if (Range.Width() <= 0 || Range.Height() <= 0) return false;
 
 	int32 Index = FMath::RandRange(0, CrateCandidate.Num() - 1);
 	TPair<int32, int32> SpawnIndex(
@@ -538,11 +546,10 @@ void AZCGameMode::SpawnBossOnSide()
 }
 
 
-void AZCGameMode::SpecifiedSpawn()
+void AZCGameMode::SpecifiedSpawn(const FIntRect& Range)
 {
 	if (CrateCandidate.IsEmpty()) return;
 
-	const FIntRect Range = GetSupplySpawnRect();
 	for (int32 i = Range.Min.X; i < Range.Max.X; i++) {
 		for (int32 j = Range.Min.Y; j < Range.Max.Y; j++) {
 			if (CanPlaceSupply[i][j]) {
