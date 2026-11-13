@@ -603,7 +603,7 @@ void AZCGameMode::InitializePlaceArray()
 
 			CanPlaceWeapon[X][Y] = !bBlocked;
 			CanPlaceSupply[X][Y] = !bBlocked;
-
+			/*
 			DrawDebugBox(
 				World,
 				CheckCenter,
@@ -614,6 +614,7 @@ void AZCGameMode::InitializePlaceArray()
 				0,
 				2.0f
 			);
+			*/
 		}
 	}
 }
