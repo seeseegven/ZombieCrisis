@@ -48,6 +48,12 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void SetCanPlaceSupplyStates(FVector Position);
 
+	UFUNCTION(BlueprintCallable)
+	void SetBattleSound(float Value);
+
+	UFUNCTION(BlueprintCallable)
+	const float GetBattleSound() const;
+
 	void UnlockWeapon();
 	// Type 是本次奖励类型；WeaponName 是实际强化的武器行名，其他奖励传 NAME_None。
 	void ApplyHintUI(EZCPlayerUpgradeType Type, const FName& WeaponName);
@@ -141,4 +147,6 @@ private:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Crate")
 	TArray<TSubclassOf<AActor>> CrateCandidate;
+
+	float BattleSound = 1.f;
 };

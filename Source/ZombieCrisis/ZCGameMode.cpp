@@ -116,6 +116,8 @@ void AZCGameMode::StartPlay()
 		GameNotice->AddToViewport();
 	}
 
+	BattleSound = 1.f;
+
 	PlayerProgression->ApplyNewLevelRewards();
 
 	MinX = -3429.f;
@@ -242,6 +244,16 @@ void AZCGameMode::SetCanPlaceSupplyStates(FVector Position)
 {
 	TPair<int32, int32> Index = GetRowAndCol(Position.X, Position.Y);
 	CanPlaceSupply[Index.Key][Index.Value] = true;
+}
+
+void AZCGameMode::SetBattleSound(float Value)
+{
+	BattleSound = Value;
+}
+
+const float AZCGameMode::GetBattleSound() const
+{
+	return BattleSound;
 }
 
 void AZCGameMode::UnlockWeapon()
