@@ -874,3 +874,9 @@ msgctxt "Zombie Crisis,DisplayShotgun"
 msgid "霰弹枪"
 msgstr "霰弹枪"
 
+
+#. Key: SelectionControls
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SelectionControls.Text
+msgctxt "ZombieCrisisMenu,SelectionControls"
+msgid "WASD 移动  ·  空格 开火  ·  < / > 切换武器"
+msgstr "WASD 移动  ·  空格 开火  ·  < / > 切换武器"
