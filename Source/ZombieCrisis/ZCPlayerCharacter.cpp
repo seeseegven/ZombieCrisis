@@ -82,7 +82,7 @@ void AZCPlayerCharacter::RefreshWeaponProperties(const FName& WeaponName, bool b
 	if (const TPair<bool, int32>* Ammo = WeaponCurrentAmmo.Find(WeaponName))
 	{
 		// 在库存更新后广播，保证当前武器的弹药界面显示最新值。
-		OnWeaponChanged.Broadcast(FText::FromName(WeaponName), Ammo->Key, Ammo->Value);
+		OnWeaponChanged.Broadcast(Progression->GetWeaponDisplayName(WeaponName), Ammo->Key, Ammo->Value);
 	}
 }
 
@@ -128,7 +128,7 @@ TPair<bool, FName> AZCPlayerCharacter::ApplyAmmoCrate()
 	WeaponCurrentAmmo[SuppliedWeapon].Value = QueryAmmoCapacity(SuppliedWeapon);
 	if (Weapons[CurrentWeaponIndex] == SuppliedWeapon) {
 		OnWeaponChanged.Broadcast(
-			FText::FromName(SuppliedWeapon),
+			GetWeaponDisplayName(SuppliedWeapon),
 			true,
 			WeaponCurrentAmmo[SuppliedWeapon].Value
 		);
@@ -383,7 +383,7 @@ void AZCPlayerCharacter::FireWeapon()
 		if (CurrentWeapon->WeaponApply(Weapons[CurrentWeaponIndex])) {
 			WeaponCurrentAmmo[CurrentWeaponName].Value--;
 			OnWeaponChanged.Broadcast(
-				FText::FromName(Weapons[CurrentWeaponIndex]),
+				GetWeaponDisplayName(CurrentWeaponName),
 				WeaponCurrentAmmo[CurrentWeaponName].Key,
 				WeaponCurrentAmmo[CurrentWeaponName].Value
 			);
@@ -543,9 +543,16 @@ bool AZCPlayerCharacter::ApplyNewWeapon()
 	ChangeWeaponProperty(*Row);
 	BP_ApplyNewWeaponVisual(Row->VisualClass, Row->VisualRelativeTransform);
 	OnWeaponChanged.Broadcast(
-		FText::FromName(Weapons[CurrentWeaponIndex]),
+		GetWeaponDisplayName(CurrentWeaponName),
 		WeaponCurrentAmmo[CurrentWeaponName].Key,
 		WeaponCurrentAmmo[CurrentWeaponName].Value
 	);
 	return true;
+}
+
+FText AZCPlayerCharacter::GetWeaponDisplayName(FName WeaponName) const
+{
+	const AZCGameMode* GameMode = Cast<AZCGameMode>(UGameplayStatics::GetGameMode(this));
+	const UZCPlayerProgressionComponent* Progression = GameMode ? GameMode->GetPlayerProgressionComponent() : nullptr;
+	return Progression ? Progression->GetWeaponDisplayName(WeaponName) : FText::FromName(WeaponName);
 }

@@ -7,6 +7,7 @@
 #include "Kismet/KismetSystemLibrary.h"
 #include "ZCGameMode.h"
 #include "Blueprint/WidgetBlueprintLibrary.h"
+#include "Kismet/KismetInternationalizationLibrary.h"
 
 
 void AZCMenuPlayerController::StartGame()
@@ -32,6 +33,17 @@ const FZCMap AZCMenuPlayerController::GetCurrentMap() const {
 void AZCMenuPlayerController::ExitGame()
 {
 	UKismetSystemLibrary::QuitGame(this, this, EQuitPreference::Quit, false);
+}
+
+bool AZCMenuPlayerController::ApplyMenuLanguage(const FString& LanguageCode)
+{
+	if (LanguageCode != TEXT("zh-Hans") && LanguageCode != TEXT("en")) {
+		return false;
+	}
+
+	return UKismetInternationalizationLibrary::SetCurrentLanguage(
+		LanguageCode
+	);
 }
 
 void AZCMenuPlayerController::ChangeLevel(int32 Direction)

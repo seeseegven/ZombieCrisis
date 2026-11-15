@@ -143,6 +143,7 @@ private:
 	bool ApplyNewWeapon();
 	bool IsDead();
 	void ChangeWeaponProperty(const FZCWeaponComputedStats& Values);
+	FText GetWeaponDisplayName(FName WeaponName) const;
 	bool bIsDead = false;
 	float NextPistolFireTime = 0.0f;
 	int32 CurrentWeaponIndex = 0;//当前武器索引，可以找到fname

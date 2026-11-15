@@ -33,6 +33,9 @@ public:
 	void ExitGame();
 
 	UFUNCTION(BlueprintCallable)
+	bool ApplyMenuLanguage(const FString& LanguageCode);
+
+	UFUNCTION(BlueprintCallable)
 	void ChangeLevel(int32 Direction);
 
 	UFUNCTION(BlueprintPure)

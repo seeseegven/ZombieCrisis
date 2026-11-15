@@ -220,7 +220,7 @@ bool AZCGameMode::HandlePickUpAmmoCrate()
 	
 	BP_SetSupplyHint(
 		NSLOCTEXT("Zombie Crisis", "Ammo Supply", "弹药补给"),
-		FText::FromName(ApplyResult.Value),
+		PlayerProgression->GetWeaponDisplayName(ApplyResult.Value),
 		NSLOCTEXT("Zombie Crisis", "Picked Up Ammo Crate", "已拾取弹药箱")
 	);
 	return true;

@@ -40,6 +40,8 @@ public:
 	void ApplyNewLevelRewards();
 
 	const TMap<FName, FZCWeaponComputedStats>& GetWeaponStates() const;
+	// 按内部武器行名查询界面使用的本地化名称。
+	FText GetWeaponDisplayName(FName WeaponName) const;
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;

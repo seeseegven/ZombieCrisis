@@ -1,0 +1,876 @@
+﻿# Game Chinese (Simplified) translation.
+# Fill out your copyright notice in the Description page of Project Settings.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Game\n"
+"POT-Creation-Date: 2026-11-14 14:46\n"
+"PO-Revision-Date: 2026-11-14 14:46\n"
+"Language-Team: \n"
+"Language: zh-Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. Key:	657203614EF194FCD0476D8DEBCAC8D4
+#. SourceLocation:	/Game/ZombieCrisis/Core/BP_ZC_MenuPlayerController.Default__BP_ZC_MenuPlayerController_C.Maps(0).Maps.DisplayName
+#: /Game/ZombieCrisis/Core/BP_ZC_MenuPlayerController.Default__BP_ZC_MenuPlayerController_C.Maps(0).Maps.DisplayName
+msgctxt ",657203614EF194FCD0476D8DEBCAC8D4"
+msgid "废弃工厂"
+msgstr "废弃工厂"
+
+#. Key:	D2A2D4714B0F597CCBFEC39646D37B4A
+#. SourceLocation:	/Game/ZombieCrisis/Core/BP_ZC_MenuPlayerController.Default__BP_ZC_MenuPlayerController_C.Maps(1).Maps.DisplayName
+#: /Game/ZombieCrisis/Core/BP_ZC_MenuPlayerController.Default__BP_ZC_MenuPlayerController_C.Maps(1).Maps.DisplayName
+msgctxt ",D2A2D4714B0F597CCBFEC39646D37B4A"
+msgid "雾桥站"
+msgstr "雾桥站"
+
+#. Key:	1_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.1.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.1.Description
+msgctxt "DT_ZC_LevelRewards,1_Description"
+msgid "解锁手枪"
+msgstr "解锁手枪"
+
+#. Key:	10_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.10.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.10.Description
+msgctxt "DT_ZC_LevelRewards,10_Description"
+msgid "本级无额外奖励"
+msgstr "本级无额外奖励"
+
+#. Key:	11_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.11.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.11.Description
+msgctxt "DT_ZC_LevelRewards,11_Description"
+msgid "手枪"
+msgstr "手枪"
+
+#. Key:	12_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.12.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.12.Description
+msgctxt "DT_ZC_LevelRewards,12_Description"
+msgid "冲锋枪"
+msgstr "冲锋枪"
+
+#. Key:	13_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.13.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.13.Description
+msgctxt "DT_ZC_LevelRewards,13_Description"
+msgid "本级无额外奖励"
+msgstr "本级无额外奖励"
+
+#. Key:	14_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.14.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.14.Description
+msgctxt "DT_ZC_LevelRewards,14_Description"
+msgid "霰弹枪"
+msgstr "霰弹枪"
+
+#. Key:	15_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.15.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.15.Description
+msgctxt "DT_ZC_LevelRewards,15_Description"
+msgid "手枪"
+msgstr "手枪"
+
+#. Key:	16_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.16.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.16.Description
+msgctxt "DT_ZC_LevelRewards,16_Description"
+msgid "本级无额外奖励"
+msgstr "本级无额外奖励"
+
+#. Key:	17_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.17.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.17.Description
+msgctxt "DT_ZC_LevelRewards,17_Description"
+msgid "冲锋枪"
+msgstr "冲锋枪"
+
+#. Key:	18_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.18.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.18.Description
+msgctxt "DT_ZC_LevelRewards,18_Description"
+msgid "霰弹枪"
+msgstr "霰弹枪"
+
+#. Key:	19_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.19.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.19.Description
+msgctxt "DT_ZC_LevelRewards,19_Description"
+msgid "本级无额外奖励"
+msgstr "本级无额外奖励"
+
+#. Key:	2_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.2.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.2.Description
+msgctxt "DT_ZC_LevelRewards,2_Description"
+msgid "解锁冲锋枪"
+msgstr "解锁冲锋枪"
+
+#. Key:	20_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.20.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.20.Description
+msgctxt "DT_ZC_LevelRewards,20_Description"
+msgid "生命上限提升至150"
+msgstr "生命上限提升至150"
+
+#. Key:	21_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.21.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.21.Description
+msgctxt "DT_ZC_LevelRewards,21_Description"
+msgid "冲锋枪"
+msgstr "冲锋枪"
+
+#. Key:	22_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.22.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.22.Description
+msgctxt "DT_ZC_LevelRewards,22_Description"
+msgid "本级无额外奖励"
+msgstr "本级无额外奖励"
+
+#. Key:	23_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.23.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.23.Description
+msgctxt "DT_ZC_LevelRewards,23_Description"
+msgid "霰弹枪"
+msgstr "霰弹枪"
+
+#. Key:	24_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.24.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.24.Description
+msgctxt "DT_ZC_LevelRewards,24_Description"
+msgid "油桶"
+msgstr "油桶"
+
+#. Key:	25_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.25.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.25.Description
+msgctxt "DT_ZC_LevelRewards,25_Description"
+msgid "本级无额外奖励"
+msgstr "本级无额外奖励"
+
+#. Key:	26_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.26.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.26.Description
+msgctxt "DT_ZC_LevelRewards,26_Description"
+msgid "霰弹枪"
+msgstr "霰弹枪"
+
+#. Key:	27_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.27.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.27.Description
+msgctxt "DT_ZC_LevelRewards,27_Description"
+msgid "油桶"
+msgstr "油桶"
+
+#. Key:	3_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.3.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.3.Description
+msgctxt "DT_ZC_LevelRewards,3_Description"
+msgid "解锁霰弹枪"
+msgstr "解锁霰弹枪"
+
+#. Key:	4_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.4.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.4.Description
+msgctxt "DT_ZC_LevelRewards,4_Description"
+msgid "解锁油桶"
+msgstr "解锁油桶"
+
+#. Key:	5_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.5.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.5.Description
+msgctxt "DT_ZC_LevelRewards,5_Description"
+msgid "解锁假墙"
+msgstr "解锁假墙"
+
+#. Key:	6_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.6.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.6.Description
+msgctxt "DT_ZC_LevelRewards,6_Description"
+msgid "解锁定时炸弹"
+msgstr "解锁定时炸弹"
+
+#. Key:	7_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.7.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.7.Description
+msgctxt "DT_ZC_LevelRewards,7_Description"
+msgid "解锁地雷"
+msgstr "解锁地雷"
+
+#. Key:	8_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.8.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.8.Description
+msgctxt "DT_ZC_LevelRewards,8_Description"
+msgid "本级无额外奖励"
+msgstr "本级无额外奖励"
+
+#. Key:	9_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.9.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards.DT_ZC_LevelRewards.9.Description
+msgctxt "DT_ZC_LevelRewards,9_Description"
+msgid "生命上限提升至125"
+msgstr "生命上限提升至125"
+
+#. Key:	1_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.1.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.1.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,1_Description"
+msgid "解锁手枪；由 GameMode.Weapons 顺序决定。切换后检查名称和使用行为。"
+msgstr "解锁手枪；由 GameMode.Weapons 顺序决定。切换后检查名称和使用行为。"
+
+#. Key:	10_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.10.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.10.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,10_Description"
+msgid "冲锋枪：每秒使用次数 8 → 16；本次乘数 2。使用间隔为每秒次数的倒数；刷新已有武器应保留正在进行的冷却。"
+msgstr "冲锋枪：每秒使用次数 8 → 16；本次乘数 2。使用间隔为每秒次数的倒数；刷新已有武器应保留正在进行的冷却。"
+
+#. Key:	11_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.11.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.11.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,11_Description"
+msgid "霰弹枪：每秒使用次数 4 → 8；本次乘数 2。使用间隔为每秒次数的倒数；刷新已有武器应保留正在进行的冷却。"
+msgstr "霰弹枪：每秒使用次数 4 → 8；本次乘数 2。使用间隔为每秒次数的倒数；刷新已有武器应保留正在进行的冷却。"
+
+#. Key:	12_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.12.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.12.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,12_Description"
+msgid "油桶：每秒使用次数 1 → 2；本次乘数 2。使用间隔为每秒次数的倒数；刷新已有武器应保留正在进行的冷却。"
+msgstr "油桶：每秒使用次数 1 → 2；本次乘数 2。使用间隔为每秒次数的倒数；刷新已有武器应保留正在进行的冷却。"
+
+#. Key:	13_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.13.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.13.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,13_Description"
+msgid "冲锋枪：配置弹量 120 → 240；本次乘数 2。跳过不耗弹手枪；对应武器剩余数量应补满至新配置，非当前武器也要更新。"
+msgstr "冲锋枪：配置弹量 120 → 240；本次乘数 2。跳过不耗弹手枪；对应武器剩余数量应补满至新配置，非当前武器也要更新。"
+
+#. Key:	14_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.14.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.14.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,14_Description"
+msgid "霰弹枪：配置弹量 60 → 120；本次乘数 2。跳过不耗弹手枪；对应武器剩余数量应补满至新配置，非当前武器也要更新。"
+msgstr "霰弹枪：配置弹量 60 → 120；本次乘数 2。跳过不耗弹手枪；对应武器剩余数量应补满至新配置，非当前武器也要更新。"
+
+#. Key:	15_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.15.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.15.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,15_Description"
+msgid "油桶：配置弹量 10 → 20；本次乘数 2。跳过不耗弹手枪；对应武器剩余数量应补满至新配置，非当前武器也要更新。"
+msgstr "油桶：配置弹量 10 → 20；本次乘数 2。跳过不耗弹手枪；对应武器剩余数量应补满至新配置，非当前武器也要更新。"
+
+#. Key:	16_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.16.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.16.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,16_Description"
+msgid "手枪：射程(cm) 1500 → 2250；本次乘数 1.5。"
+msgstr "手枪：射程(cm) 1500 → 2250；本次乘数 1.5。"
+
+#. Key:	17_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.17.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.17.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,17_Description"
+msgid "冲锋枪：射程(cm) 1500 → 2250；本次乘数 1.5。"
+msgstr "冲锋枪：射程(cm) 1500 → 2250；本次乘数 1.5。"
+
+#. Key:	18_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.18.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.18.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,18_Description"
+msgid "霰弹枪：射程(cm) 1500 → 2250；本次乘数 1.5。"
+msgstr "霰弹枪：射程(cm) 1500 → 2250；本次乘数 1.5。"
+
+#. Key:	19_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.19.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.19.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,19_Description"
+msgid "霰弹枪：弹道间隔角度 6 → 3；本次乘数 0.5。起始偏角同时 3 → 1.5。"
+msgstr "霰弹枪：弹道间隔角度 6 → 3；本次乘数 0.5。起始偏角同时 3 → 1.5。"
+
+#. Key:	2_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.2.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.2.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,2_Description"
+msgid "解锁冲锋枪；由 GameMode.Weapons 顺序决定。切换后检查名称和使用行为。"
+msgstr "解锁冲锋枪；由 GameMode.Weapons 顺序决定。切换后检查名称和使用行为。"
+
+#. Key:	20_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.20.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.20.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,20_Description"
+msgid "油桶：爆炸半径(cm) 300 → 450；本次乘数 1.5。检查爆炸伤害范围；不等同于特效大小或触发范围。"
+msgstr "油桶：爆炸半径(cm) 300 → 450；本次乘数 1.5。检查爆炸伤害范围；不等同于特效大小或触发范围。"
+
+#. Key:	21_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.21.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.21.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,21_Description"
+msgid "生命上限设为150；当前生命增加(150-旧上限)*0.6。例如40/100应成为70/150；测试前先受伤。"
+msgstr "生命上限设为150；当前生命增加(150-旧上限)*0.6。例如40/100应成为70/150；测试前先受伤。"
+
+#. Key:	22_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.22.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.22.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,22_Description"
+msgid "空奖励：仅等级推进；武器、弹药和生命状态不应改变。"
+msgstr "空奖励：仅等级推进；武器、弹药和生命状态不应改变。"
+
+#. Key:	23_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.23.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.23.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,23_Description"
+msgid "循环叠乘：手枪：伤害 100 → 200；本次乘数 2。"
+msgstr "循环叠乘：手枪：伤害 100 → 200；本次乘数 2。"
+
+#. Key:	24_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.24.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.24.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,24_Description"
+msgid "循环叠乘：手枪：每秒使用次数 8 → 16；本次乘数 2。使用间隔为每秒次数的倒数；刷新已有武器应保留正在进行的冷却。"
+msgstr "循环叠乘：手枪：每秒使用次数 8 → 16；本次乘数 2。使用间隔为每秒次数的倒数；刷新已有武器应保留正在进行的冷却。"
+
+#. Key:	25_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.25.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.25.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,25_Description"
+msgid "循环叠乘：冲锋枪：配置弹量 240 → 480；本次乘数 2。跳过不耗弹手枪；对应武器剩余数量应补满至新配置，非当前武器也要更新。"
+msgstr "循环叠乘：冲锋枪：配置弹量 240 → 480；本次乘数 2。跳过不耗弹手枪；对应武器剩余数量应补满至新配置，非当前武器也要更新。"
+
+#. Key:	26_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.26.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.26.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,26_Description"
+msgid "循环叠乘：手枪：射程(cm) 2250 → 3375；本次乘数 1.5。"
+msgstr "循环叠乘：手枪：射程(cm) 2250 → 3375；本次乘数 1.5。"
+
+#. Key:	27_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.27.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.27.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,27_Description"
+msgid "循环叠乘：霰弹枪：弹道间隔角度 3 → 1.5；本次乘数 0.5。起始偏角同时 1.5 → 0.75。"
+msgstr "循环叠乘：霰弹枪：弹道间隔角度 3 → 1.5；本次乘数 0.5。起始偏角同时 1.5 → 0.75。"
+
+#. Key:	28_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.28.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.28.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,28_Description"
+msgid "循环叠乘：油桶：爆炸半径(cm) 450 → 675；本次乘数 1.5。检查爆炸伤害范围；不等同于特效大小或触发范围。"
+msgstr "循环叠乘：油桶：爆炸半径(cm) 450 → 675；本次乘数 1.5。检查爆炸伤害范围；不等同于特效大小或触发范围。"
+
+#. Key:	3_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.3.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.3.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,3_Description"
+msgid "解锁霰弹枪；由 GameMode.Weapons 顺序决定。切换后检查名称和使用行为。"
+msgstr "解锁霰弹枪；由 GameMode.Weapons 顺序决定。切换后检查名称和使用行为。"
+
+#. Key:	4_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.4.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.4.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,4_Description"
+msgid "解锁油桶；由 GameMode.Weapons 顺序决定。切换后检查名称和使用行为。"
+msgstr "解锁油桶；由 GameMode.Weapons 顺序决定。切换后检查名称和使用行为。"
+
+#. Key:	5_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.5.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.5.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,5_Description"
+msgid "手枪：伤害 50 → 100；本次乘数 2。"
+msgstr "手枪：伤害 50 → 100；本次乘数 2。"
+
+#. Key:	6_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.6.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.6.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,6_Description"
+msgid "冲锋枪：伤害 25 → 50；本次乘数 2。"
+msgstr "冲锋枪：伤害 25 → 50；本次乘数 2。"
+
+#. Key:	7_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.7.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.7.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,7_Description"
+msgid "霰弹枪：伤害 25 → 50；本次乘数 2。"
+msgstr "霰弹枪：伤害 25 → 50；本次乘数 2。"
+
+#. Key:	8_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.8.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.8.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,8_Description"
+msgid "油桶：伤害 25 → 50；本次乘数 2。"
+msgstr "油桶：伤害 25 → 50；本次乘数 2。"
+
+#. Key:	9_Description
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.9.Description
+#: /Game/ZombieCrisis/Data/DT_ZC_LevelRewards_UpgradeTest.DT_ZC_LevelRewards_UpgradeTest.9.Description
+msgctxt "DT_ZC_LevelRewards_UpgradeTest,9_Description"
+msgid "手枪：每秒使用次数 4 → 8；本次乘数 2。使用间隔为每秒次数的倒数；刷新已有武器应保留正在进行的冷却。"
+msgstr "手枪：每秒使用次数 4 → 8；本次乘数 2。使用间隔为每秒次数的倒数；刷新已有武器应保留正在进行的冷却。"
+
+#. Key:	Barrel_DisplayName
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_Weapons.DT_ZC_Weapons.Barrel.DisplayName
+#: /Game/ZombieCrisis/Data/DT_ZC_Weapons.DT_ZC_Weapons.Barrel.DisplayName
+msgctxt "DT_ZC_Weapons,Barrel_DisplayName"
+msgid "油桶"
+msgstr "油桶"
+
+#. Key:	Mine_DisplayName
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_Weapons.DT_ZC_Weapons.Mine.DisplayName
+#: /Game/ZombieCrisis/Data/DT_ZC_Weapons.DT_ZC_Weapons.Mine.DisplayName
+msgctxt "DT_ZC_Weapons,Mine_DisplayName"
+msgid "地雷"
+msgstr "地雷"
+
+#. Key:	TimedBomb_DisplayName
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_Weapons.DT_ZC_Weapons.TimedBomb.DisplayName
+#: /Game/ZombieCrisis/Data/DT_ZC_Weapons.DT_ZC_Weapons.TimedBomb.DisplayName
+msgctxt "DT_ZC_Weapons,TimedBomb_DisplayName"
+msgid "定时炸弹"
+msgstr "定时炸弹"
+
+#. Key:	Wall_DisplayName
+#. SourceLocation:	/Game/ZombieCrisis/Data/DT_ZC_Weapons.DT_ZC_Weapons.Wall.DisplayName
+#: /Game/ZombieCrisis/Data/DT_ZC_Weapons.DT_ZC_Weapons.Wall.DisplayName
+msgctxt "DT_ZC_Weapons,Wall_DisplayName"
+msgid "假墙"
+msgstr "假墙"
+
+#. Key:	74B7BB58409A13848888EB8D46EED291
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_GameNotice.WBP_GameNotice_C:UpdateWaveNotice [Script Bytecode]
+#: /Game/ZombieCrisis/UI/Widgets/WBP_GameNotice.WBP_GameNotice_C:UpdateWaveNotice [Script Bytecode]
+msgctxt ",74B7BB58409A13848888EB8D46EED291"
+msgid "第 {Count} 波尸潮"
+msgstr "第 {Count} 波尸潮"
+
+#. Key:	C5E2C9924CAB6246844BC0962CF151AC
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_GameNotice.WBP_GameNotice_C:WidgetTree.Text_Notice.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_GameNotice.WBP_GameNotice_C:WidgetTree.Text_Notice.Text
+msgctxt ",C5E2C9924CAB6246844BC0962CF151AC"
+msgid "第 1 波尸潮"
+msgstr "第 1 波尸潮"
+
+#. Key:	D972C015409CB8C77D9323B1E426F497
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_GameNoticeItem.WBP_GameNoticeItem_C:WidgetTree.Text_NoticeDetail.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_GameNoticeItem.WBP_GameNoticeItem_C:WidgetTree.Text_NoticeDetail.Text
+msgctxt ",D972C015409CB8C77D9323B1E426F497"
+msgid "伤害提升"
+msgstr "伤害提升"
+
+#. Key:	BE590B9643D66650D30679BC74D54DF8
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_GameNoticeItem.WBP_GameNoticeItem_C:WidgetTree.Text_NoticeTarget.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_GameNoticeItem.WBP_GameNoticeItem_C:WidgetTree.Text_NoticeTarget.Text
+msgctxt ",BE590B9643D66650D30679BC74D54DF8"
+msgid "手枪"
+msgstr "手枪"
+
+#. Key:	8142AB1445CB7B76542D13AC3F2A0AA8
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_GameNoticeItem.WBP_GameNoticeItem_C:WidgetTree.Text_NoticeTitle.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_GameNoticeItem.WBP_GameNoticeItem_C:WidgetTree.Text_NoticeTitle.Text
+msgctxt ",8142AB1445CB7B76542D13AC3F2A0AA8"
+msgid "武器强化"
+msgstr "武器强化"
+
+#. Key:	6D0571564D5568749EAD629DCE07EFD1
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_GameOver.WBP_GameOver_C:SetFinalScore [Script Bytecode]
+#: /Game/ZombieCrisis/UI/Widgets/WBP_GameOver.WBP_GameOver_C:SetFinalScore [Script Bytecode]
+msgctxt ",6D0571564D5568749EAD629DCE07EFD1"
+msgid "本局分数：{Score}"
+msgstr "本局分数：{Score}"
+
+#. Key:	82E1D7AB47FF1A0FAB0F0DA62D31EB52
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_GameOver.WBP_GameOver_C:WidgetTree.Text_FinalScore.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_GameOver.WBP_GameOver_C:WidgetTree.Text_FinalScore.Text
+msgctxt ",82E1D7AB47FF1A0FAB0F0DA62D31EB52"
+msgid "本局分数"
+msgstr "本局分数"
+
+#. Key:	18BE1C8E4E3B6CF8D2AE6E8465659519
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_GameOver.WBP_GameOver_C:WidgetTree.Text_MainMenu.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_GameOver.WBP_GameOver_C:WidgetTree.Text_MainMenu.Text
+msgctxt ",18BE1C8E4E3B6CF8D2AE6E8465659519"
+msgid "返回主菜单"
+msgstr "返回主菜单"
+
+#. Key:	DA85D1D6424B95B9FF7979B0ECFF669C
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_GameOver.WBP_GameOver_C:WidgetTree.Text_Restart.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_GameOver.WBP_GameOver_C:WidgetTree.Text_Restart.Text
+msgctxt ",DA85D1D6424B95B9FF7979B0ECFF669C"
+msgid "重新开始"
+msgstr "重新开始"
+
+#. Key:	7D8272B74E5BD34CFD3BD9A61211395D
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_GameOver.WBP_GameOver_C:WidgetTree.Text_Title.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_GameOver.WBP_GameOver_C:WidgetTree.Text_Title.Text
+msgctxt ",7D8272B74E5BD34CFD3BD9A61211395D"
+msgid "游戏结束"
+msgstr "游戏结束"
+
+#. Key:	4B59DC564141213596B4178D2B9CC7DF
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.BtnClose.ToolTipText
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.BtnClose.ToolTipText
+msgctxt ",4B59DC564141213596B4178D2B9CC7DF"
+msgid "关闭设置"
+msgstr "关闭设置"
+
+#. Key:	467CB1D7466FE824559725A3C83A1F60
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Slider_MusicVolume.ToolTipText
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Slider_MusicVolume.ToolTipText
+msgctxt ",467CB1D7466FE824559725A3C83A1F60"
+msgid "总音量"
+msgstr "总音量"
+
+#. Key:	DE39C438457D6C2693652FBBE9F03C3D
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_CharacterHeading.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_CharacterHeading.Text
+msgctxt ",DE39C438457D6C2693652FBBE9F03C3D"
+msgid "角色预览"
+msgstr "角色预览"
+
+#. Key:	BA1F771F411CDF15BC45309C991CFE1F
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_CharacterName.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_CharacterName.Text
+msgctxt ",BA1F771F411CDF15BC45309C991CFE1F"
+msgid "幸存者"
+msgstr "幸存者"
+
+#. Key:	76D4E2774215A54417A04D95CABB5760
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_EnterBattle.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_EnterBattle.Text
+msgctxt ",76D4E2774215A54417A04D95CABB5760"
+msgid "进入战斗"
+msgstr "进入战斗"
+
+#. Key:	11C40B774C6639CBE946A0A87991E151
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_Language.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_Language.Text
+msgctxt ",11C40B774C6639CBE946A0A87991E151"
+msgid "语言"
+msgstr "语言"
+
+#. Key:	1F507C9041F96BE7D432BDBC681C64A6
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_LanguageEn.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_LanguageEn.Text
+msgctxt ",1F507C9041F96BE7D432BDBC681C64A6"
+msgid "English"
+msgstr "English"
+
+#. Key:	ACDB92E7441A41C899BD0B83ACF63606
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_LanguageZh.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_LanguageZh.Text
+msgctxt ",ACDB92E7441A41C899BD0B83ACF63606"
+msgid "简体中文"
+msgstr "简体中文"
+
+#. Key:	E538C7934BE600CD94C686B0040DDBBB
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_MapA.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_MapA.Text
+msgctxt ",E538C7934BE600CD94C686B0040DDBBB"
+msgid "◀"
+msgstr "◀"
+
+#. Key:	2EB5B2EA4145D2B42DA03998C8901A64
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_MapB.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_MapB.Text
+msgctxt ",2EB5B2EA4145D2B42DA03998C8901A64"
+msgid "▶"
+msgstr "▶"
+
+#. Key:	E1D93E3E4C1D5437DA68A89364D2BFB9
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_MapHeading.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_MapHeading.Text
+msgctxt ",E1D93E3E4C1D5437DA68A89364D2BFB9"
+msgid "地图预览"
+msgstr "地图预览"
+
+#. Key:	0473ABCB471880B02B98F98D8C6FC104
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_MapName.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_MapName.Text
+msgctxt ",0473ABCB471880B02B98F98D8C6FC104"
+msgid "工业仓区"
+msgstr "工业仓区"
+
+#. Key:	307AAC284EE6169512BEA69510A56B67
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_MusicVolume.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_MusicVolume.Text
+msgctxt ",307AAC284EE6169512BEA69510A56B67"
+msgid "总音量"
+msgstr "总音量"
+
+#. Key:	D64969CF4EE0A5231303DCB94B8E8515
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_Quit.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_Quit.Text
+msgctxt ",D64969CF4EE0A5231303DCB94B8E8515"
+msgid "退出游戏"
+msgstr "退出游戏"
+
+#. Key:	D87B6C6E4AF7873374530DBA152C95F9
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SelectionBack.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SelectionBack.Text
+msgctxt ",D87B6C6E4AF7873374530DBA152C95F9"
+msgid "返回"
+msgstr "返回"
+
+#. Key:	A76744274AAA29A4FA6A5892B162899C
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SelectionIntro.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SelectionIntro.Text
+msgctxt ",A76744274AAA29A4FA6A5892B162899C"
+msgid "选择战斗地图"
+msgstr "选择战斗地图"
+
+#. Key:	145219F24445AD2F01243FAAFF59E737
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SelectionTitle.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SelectionTitle.Text
+msgctxt ",145219F24445AD2F01243FAAFF59E737"
+msgid "出战准备"
+msgstr "出战准备"
+
+#. Key:	97AB8A2D434C347596C4E39322118DE2
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_Settings.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_Settings.Text
+msgctxt ",97AB8A2D434C347596C4E39322118DE2"
+msgid "设置"
+msgstr "设置"
+
+#. Key:	5679BAE94E551EE39AC044A65F625743
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SettingsClose.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SettingsClose.Text
+msgctxt ",5679BAE94E551EE39AC044A65F625743"
+msgid "×"
+msgstr "×"
+
+#. Key:	0956F80148C88DBEE4817D8363AF8948
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SettingsTip_1.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SettingsTip_1.Text
+msgctxt ",0956F80148C88DBEE4817D8363AF8948"
+msgid "设置功能暂未实现"
+msgstr "设置功能暂未实现"
+
+#. Key:	94F9AE804D2D7321D7D608AE10BF5D21
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SettingsTitle.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_SettingsTitle.Text
+msgctxt ",94F9AE804D2D7321D7D608AE10BF5D21"
+msgid "设置"
+msgstr "设置"
+
+#. Key:	5ABF9F8B4279261815ED068145932F10
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_Start.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_Start.Text
+msgctxt ",5ABF9F8B4279261815ED068145932F10"
+msgid "开始游戏"
+msgstr "开始游戏"
+
+#. Key:	606711F64E4524766728B39594C593F7
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_Title.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_MainMenu.WBP_MainMenu_C:WidgetTree.Text_Title.Text
+msgctxt ",606711F64E4524766728B39594C593F7"
+msgid "僵尸危机"
+msgstr "僵尸危机"
+
+#. Key:	53FF6492488231443F8B7A9129933ECB
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_PauseMenu.WBP_PauseMenu_C:WidgetTree.Slider_SFXVolume.ToolTipText
+#: /Game/ZombieCrisis/UI/Widgets/WBP_PauseMenu.WBP_PauseMenu_C:WidgetTree.Slider_SFXVolume.ToolTipText
+msgctxt ",53FF6492488231443F8B7A9129933ECB"
+msgid "游戏音效"
+msgstr "游戏音效"
+
+#. Key:	AB078A334CDD08D57661CDA2963CEF33
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_PauseMenu.WBP_PauseMenu_C:WidgetTree.Text_MainMenu.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_PauseMenu.WBP_PauseMenu_C:WidgetTree.Text_MainMenu.Text
+msgctxt ",AB078A334CDD08D57661CDA2963CEF33"
+msgid "返回主菜单"
+msgstr "返回主菜单"
+
+#. Key:	6AA3560F4F843E72C710D08AE6A04ED3
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_PauseMenu.WBP_PauseMenu_C:WidgetTree.Text_Settings.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_PauseMenu.WBP_PauseMenu_C:WidgetTree.Text_Settings.Text
+msgctxt ",6AA3560F4F843E72C710D08AE6A04ED3"
+msgid "设置"
+msgstr "设置"
+
+#. Key:	0DFFD6684FAAE34A84EDD4871B7F6876
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_PauseMenu.WBP_PauseMenu_C:WidgetTree.Text_SettingsTip.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_PauseMenu.WBP_PauseMenu_C:WidgetTree.Text_SettingsTip.Text
+msgctxt ",0DFFD6684FAAE34A84EDD4871B7F6876"
+msgid "游戏音效"
+msgstr "游戏音效"
+
+#. Key:	5BA6D14A475584C5E6D74F8B584AB70B
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_PauseMenu.WBP_PauseMenu_C:WidgetTree.Text_Title.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_PauseMenu.WBP_PauseMenu_C:WidgetTree.Text_Title.Text
+msgctxt ",5BA6D14A475584C5E6D74F8B584AB70B"
+msgid "游戏暂停"
+msgstr "游戏暂停"
+
+#. Key:	D8B7C32C46C450BA4B335C87741F337F
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_PlayerUI.WBP_PlayerUI_C:SetWeaponName [Script Bytecode]
+#: /Game/ZombieCrisis/UI/Widgets/WBP_PlayerUI.WBP_PlayerUI_C:SetWeaponName [Script Bytecode]
+msgctxt ",D8B7C32C46C450BA4B335C87741F337F"
+msgid "{CurrentWeapon}:{CurrentAmmo}"
+msgstr "{CurrentWeapon}:{CurrentAmmo}"
+
+#. Key:	B3269F4D452454C4EA82328006B61E6E
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_PlayerUI.WBP_PlayerUI_C:WidgetTree.TXT_WeaponName.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_PlayerUI.WBP_PlayerUI_C:WidgetTree.TXT_WeaponName.Text
+msgctxt ",B3269F4D452454C4EA82328006B61E6E"
+msgid "pistol"
+msgstr "pistol"
+
+#. Key:	6DD788C74A622F6296D1B18AEDF0FA53
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_Score.WBP_Score_C:WidgetTree.CurrentScore.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_Score.WBP_Score_C:WidgetTree.CurrentScore.Text
+msgctxt ",6DD788C74A622F6296D1B18AEDF0FA53"
+msgid "0"
+msgstr "0"
+
+#. Key:	043BAA5342B6A2BF740C858EF95C8C21
+#. SourceLocation:	/Game/ZombieCrisis/UI/Widgets/WBP_ZombieKilledScore.WBP_ZombieKilledScore_C:WidgetTree.ScoreText.Text
+#: /Game/ZombieCrisis/UI/Widgets/WBP_ZombieKilledScore.WBP_ZombieKilledScore_C:WidgetTree.ScoreText.Text
+msgctxt ",043BAA5342B6A2BF740C858EF95C8C21"
+msgid "+100"
+msgstr "+100"
+
+#. Key:	HealthSupply
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(198)
+#: Source/ZombieCrisis/ZCGameMode.cpp(198)
+msgctxt "Zombie Crisis,HealthSupply"
+msgid "生命补给"
+msgstr "生命补给"
+
+#. Key:	Player
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(199)
+#: Source/ZombieCrisis/ZCGameMode.cpp(199)
+msgctxt "Zombie Crisis,Player"
+msgid "玩家"
+msgstr "玩家"
+
+#. Key:	Picked Up Health Crate
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(200)
+#: Source/ZombieCrisis/ZCGameMode.cpp(200)
+msgctxt "Zombie Crisis,Picked Up Health Crate"
+msgid "已拾取医疗箱"
+msgstr "已拾取医疗箱"
+
+#. Key:	Ammo Supply
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(222)
+#: Source/ZombieCrisis/ZCGameMode.cpp(222)
+msgctxt "Zombie Crisis,Ammo Supply"
+msgid "弹药补给"
+msgstr "弹药补给"
+
+#. Key:	Picked Up Ammo Crate
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(224)
+#: Source/ZombieCrisis/ZCGameMode.cpp(224)
+msgctxt "Zombie Crisis,Picked Up Ammo Crate"
+msgid "已拾取弹药箱"
+msgstr "已拾取弹药箱"
+
+#. Key:	WeaponUpgradeHint
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(277)
+#: Source/ZombieCrisis/ZCGameMode.cpp(277)
+msgctxt "Zombie Crisis,WeaponUpgradeHint"
+msgid "武器强化"
+msgstr "武器强化"
+
+#. Key:	WeaponUnlockHint
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(286)
+#: Source/ZombieCrisis/ZCGameMode.cpp(286)
+msgctxt "Zombie Crisis,WeaponUnlockHint"
+msgid "武器解锁"
+msgstr "武器解锁"
+
+#. Key:	UnlockNewWeapon
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(288)
+#: Source/ZombieCrisis/ZCGameMode.cpp(288)
+msgctxt "Zombie Crisis,UnlockNewWeapon"
+msgid "解锁新武器"
+msgstr "解锁新武器"
+
+#. Key:	PlayerUpgradeHint
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(291)
+#: Source/ZombieCrisis/ZCGameMode.cpp(291)
+msgctxt "Zombie Crisis,PlayerUpgradeHint"
+msgid "玩家强化"
+msgstr "玩家强化"
+
+#. Key:	ProgressionPlayerTarget
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(292)
+#: Source/ZombieCrisis/ZCGameMode.cpp(292)
+msgctxt "Zombie Crisis,ProgressionPlayerTarget"
+msgid "玩家"
+msgstr "玩家"
+
+#. Key:	MaxHealthUp
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(293)
+#: Source/ZombieCrisis/ZCGameMode.cpp(293)
+msgctxt "Zombie Crisis,MaxHealthUp"
+msgid "生命上限提升"
+msgstr "生命上限提升"
+
+#. Key:	DamageUpgrade
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(296)
+#: Source/ZombieCrisis/ZCGameMode.cpp(296)
+msgctxt "Zombie Crisis,DamageUpgrade"
+msgid "伤害提升"
+msgstr "伤害提升"
+
+#. Key:	FireRateUpgrade
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(299)
+#: Source/ZombieCrisis/ZCGameMode.cpp(299)
+msgctxt "Zombie Crisis,FireRateUpgrade"
+msgid "射速提升"
+msgstr "射速提升"
+
+#. Key:	AmmoCapacityUpgrade
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(302)
+#: Source/ZombieCrisis/ZCGameMode.cpp(302)
+msgctxt "Zombie Crisis,AmmoCapacityUpgrade"
+msgid "弹容量提升"
+msgstr "弹容量提升"
+
+#. Key:	RangeUpgrade
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(305)
+#: Source/ZombieCrisis/ZCGameMode.cpp(305)
+msgctxt "Zombie Crisis,RangeUpgrade"
+msgid "射程提升"
+msgstr "射程提升"
+
+#. Key:	SpreadUpgrade
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(308)
+#: Source/ZombieCrisis/ZCGameMode.cpp(308)
+msgctxt "Zombie Crisis,SpreadUpgrade"
+msgid "散射范围调整"
+msgstr "散射范围调整"
+
+#. Key:	ExplosionRadiusUpgrade
+#. SourceLocation:	Source/ZombieCrisis/ZCGameMode.cpp(311)
+#: Source/ZombieCrisis/ZCGameMode.cpp(311)
+msgctxt "Zombie Crisis,ExplosionRadiusUpgrade"
+msgid "爆炸半径提升"
+msgstr "爆炸半径提升"
+
+#. Key:	DisplayPistol
+#. SourceLocation:	Source/ZombieCrisis/ZCPlayerProgressionComponent.cpp(244)
+#: Source/ZombieCrisis/ZCPlayerProgressionComponent.cpp(244)
+msgctxt "Zombie Crisis,DisplayPistol"
+msgid "手枪"
+msgstr "手枪"
+
+#. Key:	DisplaySubmachineGun
+#. SourceLocation:	Source/ZombieCrisis/ZCPlayerProgressionComponent.cpp(248)
+#: Source/ZombieCrisis/ZCPlayerProgressionComponent.cpp(248)
+msgctxt "Zombie Crisis,DisplaySubmachineGun"
+msgid "冲锋枪"
+msgstr "冲锋枪"
+
+#. Key:	DisplayShotgun
+#. SourceLocation:	Source/ZombieCrisis/ZCPlayerProgressionComponent.cpp(252)
+#: Source/ZombieCrisis/ZCPlayerProgressionComponent.cpp(252)
+msgctxt "Zombie Crisis,DisplayShotgun"
+msgid "霰弹枪"
+msgstr "霰弹枪"
+

@@ -186,7 +186,7 @@ void UZCPlayerProgressionComponent::ApplyNewLevelRewards()
 		FZCWeaponComputedStats* Computed = WeaponStates.Find(WeaponName);
 		if (!Computed) break;
 		UpgradedWeaponName = WeaponName;
-		Target = Computed->DisplayName.IsEmpty() ? FText::FromName(WeaponName) : Computed->DisplayName;
+		Target = GetWeaponDisplayName(WeaponName);
 
 		// Value 是本次乘数；循环回同一武器时，在已经强化的数值上继续相乘。
 		switch (Type)
@@ -229,6 +229,29 @@ void UZCPlayerProgressionComponent::ApplyNewLevelRewards()
 		break;
 	}
 	GameMode->ApplyHintUI(Type, UpgradedWeaponName);
+}
+
+FText UZCPlayerProgressionComponent::GetWeaponDisplayName(FName WeaponName) const
+{
+	const FZCWeaponComputedStats* Weapon = WeaponStates.Find(WeaponName);
+	if (Weapon && !Weapon->DisplayName.IsEmpty())
+	{
+		return Weapon->DisplayName;
+	}
+	// 旧枪械行的显示名为空，按原行名选择可翻译的界面文字。
+	if (WeaponName == TEXT("Pistol"))
+	{
+		return NSLOCTEXT("Zombie Crisis", "DisplayPistol", "手枪");
+	}
+	if (WeaponName == TEXT("SubmachineGun"))
+	{
+		return NSLOCTEXT("Zombie Crisis", "DisplaySubmachineGun", "冲锋枪");
+	}
+	if (WeaponName == TEXT("ShotGun"))
+	{
+		return NSLOCTEXT("Zombie Crisis", "DisplayShotgun", "霰弹枪");
+	}
+	return FText::FromName(WeaponName);
 }
 
 const TMap<FName, FZCWeaponComputedStats>& UZCPlayerProgressionComponent::GetWeaponStates() const
