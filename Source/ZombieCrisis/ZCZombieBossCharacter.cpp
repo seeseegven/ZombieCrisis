@@ -28,6 +28,19 @@ void AZCZombieBossCharacter::SpawnFireBall()
 	UWorld* World = GetWorld();
 	if (!IsValid(World)) return;
 
+	const double NowTime = World->GetTimeSeconds();
+	const double RemainingTime = NextFireTime - NowTime;
+	if (RemainingTime > 0.0) {
+		GetWorldTimerManager().SetTimer(
+			AttackTimerHandle,
+			this,
+			&AZCZombieBossCharacter::SpawnFireBall,
+			static_cast<float>(RemainingTime),
+			false
+		);
+		return;
+	}
+
 	FActorSpawnParameters SpawnParas{};
 	SpawnParas.Owner = this;
 
@@ -42,6 +55,12 @@ void AZCZombieBossCharacter::SpawnFireBall()
 		SpawnTransform,
 		SpawnParas
 	);
+
+	if (IsValid(FireBall)) {
+		NextFireTime = NowTime + 1.0 / FireRate;
+		//同帧执行，所以用原来的时间或者重新读都无伤大雅
+	}
+
 	GetWorldTimerManager().SetTimer(
 		AttackTimerHandle,
 		this,
@@ -104,32 +123,7 @@ void AZCZombieBossCharacter::StartAttack(AActor* NewTarget)
 	//if (bIsAttacking) return;
 	//bIsAttacking = true;
 
-	BP_PlayAttackAnimation();
-}
-
-void AZCZombieBossCharacter::AttackFinished()
-{
-
-	bIsAttacking = false;
-	bIsAnimationStarted = false;
-	if (!bIsTargetInAttackRange || !IsValid(AttackTarget)) {
-		AttackTarget = nullptr;
-		return;
-	}
-
-	FVector Direction = (AttackTarget->GetActorLocation() - this->GetActorLocation()).GetSafeNormal2D();
-	if (FVector::DotProduct(
-			Direction, 
-			GetActorForwardVector().GetSafeNormal2D()
-		) < FMath::Cos(FMath::DegreesToRadians(5.f))) {
-		BP_LowerAttackAnimation();
-		return;
-	}
-
-	GetWorldTimerManager().SetTimerForNextTick(
-		this,
-		&AZCZombieBossCharacter::SpawnFireBall
-	);
+	BP_PlayAttackAnimation();//蓝图中会执行一次spawnfireball函数。
 }
 
 

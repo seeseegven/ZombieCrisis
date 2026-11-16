@@ -18,8 +18,6 @@ class ZOMBIECRISIS_API AZCZombieBossCharacter : public AZCZombieCharacter
 public:
 	FVector GetFireBallStartLocation() const;
 
-	virtual void AttackFinished() override;
-
 	// 通知蓝图播放后坐力，无参数、无返回值。
 	UFUNCTION(BlueprintImplementableEvent)
 	void BP_PlayFireRecoil();
@@ -55,4 +53,6 @@ protected:
 	FTransform SpawnTransform = FTransform::Identity;
 
 	FTimerHandle AttackTimerHandle;
+
+	double NextFireTime = 0.0;
 };

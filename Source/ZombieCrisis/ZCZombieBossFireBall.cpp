@@ -40,7 +40,10 @@ void AZCZombieBossFireBall::BeginPlay()
 
 void AZCZombieBossFireBall::HandleOverlap(AActor* OtherActor)
 {
-	if (!IsValid(OtherActor) || OtherActor->IsA<AZCZombieBossFireBall>()) return;
+	if (!IsValid(OtherActor) 
+		|| OtherActor->IsA<AZCZombieBossFireBall>()
+		|| IsValid(GetOwner()) && OtherActor == GetOwner()
+		) return;
 	Explode(OtherActor);
 }
 
@@ -90,7 +93,7 @@ void AZCZombieBossFireBall::Tick(float DeltaTime)
 		FHitResult Hit;
 		SetActorLocation(CurrentPosition, true, &Hit);
 		if (Hit.bBlockingHit) {
-			Explode();
+			Explode();//为了撞墙时能爆炸，无伤害。
 		}
 	}
 	else {

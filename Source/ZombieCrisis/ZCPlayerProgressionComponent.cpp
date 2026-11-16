@@ -74,6 +74,10 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 		Computed.FireRate = Definition->BaseFireRate;
 		Computed.KnockbackSpeed = Definition->BaseKnockbackSpeed;
 		Computed.bUseAmmo = Definition->bUseAmmo;
+		// 先复制通用音效引用，再按武器类型复制玩法属性。
+		Computed.FireSound = Definition->FireSound;
+		Computed.PlacementSound = Definition->PlacementSound;
+		Computed.ExplosionSound = Definition->ExplosionSound;
 
 		// 是否消耗数量由显式开关决定，不能把数量零当成无限弹药。
 		if (Computed.bUseAmmo)
@@ -90,10 +94,6 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 			Computed.bCanPassFalseWall = Definition->bCanPassFalseWall;
 			Computed.MuzzleFlashSystem = Definition->MuzzleFlashSystem;
 			Computed.WeaponEffectSystem = Definition->WeaponEffectSystem;
-			// 初始化武器配置时，保留定义表中为该武器指定的开火声音。
-			Computed.FireSound = Definition->FireSound;
-			Computed.PlacementSound = Definition->PlacementSound;
-			Computed.ExplosionSound = Definition->ExplosionSound;
 
 			// 单弹道不使用起始偏角和弹道间隔；多弹道才复制这两个参数。
 			if (Computed.TraceCount >= 2)
