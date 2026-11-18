@@ -10,6 +10,7 @@
 #include "ZCWeaponBombAndWall.h"
 #include "ZCPlayerProgressionComponent.h"
 #include "ZCWeaponTypes.h"
+#include "ZCCharacterSpatialSubsystem.h"
 
 // Sets default values for this component's properties
 UZCPlacementComponent::UZCPlacementComponent()
@@ -77,6 +78,9 @@ bool UZCPlacementComponent::SpawnEntity(FName NameIn)
 		{
 			UGameplayStatics::PlaySoundAtLocation(this, States->PlacementSound, SpawnTransform.GetLocation());
 		}
+		if (UZCCharacterSpatialSubsystem* Spatial = World->GetSubsystem<UZCCharacterSpatialSubsystem>()) {
+			Spatial->UpdateActorPosition(SpawnedActor);
+		}
 	}
 	return true;
 }
@@ -126,6 +130,9 @@ void UZCPlacementComponent::HandleWeaponElimination()
 	if (!IsValid(GetOwner())) return;
 
 	GameMode->SetCanPlaceStatus(SpawnIndexX, SpawnIndexY);
+	if (UZCCharacterSpatialSubsystem* Spatial = GetWorld()->GetSubsystem<UZCCharacterSpatialSubsystem>()) {
+		Spatial->RemoveActor(GetOwner());
+	}
 	GetOwner()->Destroy();
 }
 

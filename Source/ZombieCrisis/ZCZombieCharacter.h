@@ -41,6 +41,7 @@ protected:
 
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	bool IsDead();
 	virtual float TakeDamage(
 		float DamageAmount,
@@ -68,6 +69,11 @@ protected:
 
 	UFUNCTION(BlueprintImplementableEvent)
 	void BP_PlayHitReactionAnimation();
+
+	UFUNCTION()
+	void HandleSpatialMovementUpdated(
+		float DeltaSeconds, FVector OldLocation, FVector OldVelocity
+	);
 
 	UPROPERTY()
 	TObjectPtr<AActor> AttackTarget = nullptr;

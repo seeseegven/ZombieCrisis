@@ -12,6 +12,7 @@
 #include "Blueprint/WidgetLayoutLibrary.h"
 #include "GameFramework/PlayerController.h"
 #include "ZCManageKnockback.h"
+#include "ZCCharacterSpatialSubsystem.h"
 
 // Sets default values
 AZCZombieCharacter::AZCZombieCharacter()
@@ -88,7 +89,7 @@ float AZCZombieCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
 	if (!IsValid(Attacker)) Attacker = DamageCauser;
 	if (IsValid(Knockback)) {
 		Knockback->StartKnockback(Attacker->GetActorForwardVector(), UZCManageKnockback::GetDamageKnockbackSpeed(DamageCauser), 1.f);
-	}
+	}//火球的attacker是boss，zombie是自己。
 	BP_PlayHitReactionAnimation();
 
 	UE_LOG(
@@ -193,10 +194,42 @@ void AZCZombieCharacter::RestartAttackIfStillInRange()
 
 	StartAttack(AttackTarget);
 }
+
+void AZCZombieCharacter::HandleSpatialMovementUpdated(float DeltaSeconds, FVector OldLocation, FVector OldVelocity)
+{
+	if (UZCCharacterSpatialSubsystem* Spatial =
+		GetWorld()->GetSubsystem<UZCCharacterSpatialSubsystem>()) {
+		Spatial->UpdateActorPosition(this);
+	}
+}
+
 // Called when the game starts or when spawned
 void AZCZombieCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	CurrentHealth = MaxHealth;
+
+	if (UZCCharacterSpatialSubsystem* Spatial = GetWorld()->GetSubsystem<UZCCharacterSpatialSubsystem>()) {
+		Spatial->UpdateActorPosition(this);
+	}
+
+	OnCharacterMovementUpdated.AddDynamic(
+		this,
+		&AZCZombieCharacter::HandleSpatialMovementUpdated
+	);
+}
+
+void AZCZombieCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	OnCharacterMovementUpdated.RemoveDynamic(
+		this,
+		&AZCZombieCharacter::HandleSpatialMovementUpdated
+	);
+
+	if (UZCCharacterSpatialSubsystem* Spatial = GetWorld()->GetSubsystem<UZCCharacterSpatialSubsystem>()) {
+		Spatial->RemoveActor(this);
+	}
+
+	Super::EndPlay(EndPlayReason);
 }
 

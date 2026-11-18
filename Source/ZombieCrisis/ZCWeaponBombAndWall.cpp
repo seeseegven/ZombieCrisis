@@ -9,6 +9,7 @@
 #include "Sound/SoundBase.h"
 #include "Components/BoxComponent.h"
 #include "ZCZombieCharacter.h"
+#include "ZCCharacterSpatialSubsystem.h"
 
 void AZCWeaponBombAndWall::SetBasicProperty(const FZCWeaponComputedStats& States)
 {
@@ -115,6 +116,11 @@ void AZCWeaponBombAndWall::NotifyActorBeginOverlap(AActor* OtherActor)
 
 	if (TriggerType != EZCExplosiveTriggerType::Overlap) return;
 	if (!IsValid(OtherActor)) return;
+
+	const FVector OtherPosition = OtherActor->GetActorLocation();
+	const FVector ThisPosition = GetActorLocation();
+	if (FVector::Dist2D(OtherPosition, ThisPosition) > ExplosionRadius) return;
+
 	if (!OtherActor->IsA<AZCZombieCharacter>()) return;
 
 	Explosion();
@@ -126,18 +132,28 @@ void AZCWeaponBombAndWall::Explosion()
 	if (!IsValid(BoomNiagara)) return;
 	
 	if (bCanDamage && WeaponDamage > 0.f && ExplosionRadius > 0.f) {
-		UGameplayStatics::ApplyRadialDamage(
-			this,
-			WeaponDamage,
-			GetActorLocation(),
-			ExplosionRadius,
-			UDamageType::StaticClass(),
-			{},
-			this,
-			nullptr,
-			true,
-			ECC_MAX
-		);
+		if (UZCCharacterSpatialSubsystem* Spatial = GetWorld()->GetSubsystem<UZCCharacterSpatialSubsystem>()) {
+			FVector Origin = GetActorLocation();
+			FVector2D Center = FVector2D(Origin);
+			FVector2D Extent(ExplosionRadius, ExplosionRadius);
+			
+			TArray<TWeakObjectPtr<AActor>> Candidates;
+			Spatial->QueryActors(FBox2D(Center - Extent, Center + Extent), Candidates);
+
+			const double RadiusSquared = FMath::Square(static_cast<double>(ExplosionRadius));
+			for (TWeakObjectPtr<AActor>& Candidate : Candidates) {
+				if (!Candidate.IsValid()) continue;
+				if (!Candidate->CanBeDamaged()) continue;
+				if (FVector::DistSquared2D(Origin, Candidate->GetActorLocation()) > RadiusSquared)continue;
+				UGameplayStatics::ApplyDamage(
+					Candidate.Get(),
+					WeaponDamage,
+					nullptr,
+					this,
+					UDamageType::StaticClass()
+				);
+			}
+		}
 	}
 
 	UNiagaraFunctionLibrary::SpawnSystemAtLocation(
