@@ -26,6 +26,7 @@
 #include "Blueprint/WidgetBlueprintLibrary.h"
 #include "Blueprint/UserWidget.h"
 #include "ZCPlayerProgressionComponent.h"
+#include "ZCCharacterSpatialSubsystem.h"
 
 // Sets default values
 AZCPlayerCharacter::AZCPlayerCharacter()
@@ -316,6 +317,37 @@ void AZCPlayerCharacter::BeginPlay()
 	GetCharacterMovement()->RotationRate = FRotator(0.0f, RotateRateY, 0.0f);
 	Weapons.Reset();
 	SupplyWeapons.Reset();
+
+	if (UZCCharacterSpatialSubsystem* Spatial = GetWorld()->GetSubsystem<UZCCharacterSpatialSubsystem>()) {
+		Spatial->UpdateActorPosition(this);
+	}
+
+	OnCharacterMovementUpdated.AddDynamic(
+		this,
+		&AZCPlayerCharacter::HandleSpatialMovementUpdated
+	);
+}
+
+void AZCPlayerCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	OnCharacterMovementUpdated.RemoveDynamic(
+		this,
+		&AZCPlayerCharacter::HandleSpatialMovementUpdated
+	);
+
+	if (UZCCharacterSpatialSubsystem* Spatial = GetWorld()->GetSubsystem<UZCCharacterSpatialSubsystem>()) {
+		Spatial->RemoveActor(this);
+	}
+
+	Super::EndPlay(EndPlayReason);
+}
+
+void AZCPlayerCharacter::HandleSpatialMovementUpdated(float DeltaSeconds, FVector OldLocation, FVector OldVelocity)
+{
+	if (UZCCharacterSpatialSubsystem* Spatial =
+		GetWorld()->GetSubsystem<UZCCharacterSpatialSubsystem>()) {
+		Spatial->UpdateActorPosition(this);
+	}
 }
 
 void AZCPlayerCharacter::Move(const FInputActionValue& Value)

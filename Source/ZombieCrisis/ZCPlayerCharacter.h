@@ -64,6 +64,11 @@ public:
 
 	TPair<bool, FName> ApplyAmmoCrate();
 protected:
+	UFUNCTION()
+	void HandleSpatialMovementUpdated(
+		float DeltaSeconds, FVector OldLocation, FVector OldVelocity
+	);
+
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
@@ -125,6 +130,7 @@ protected:
 		const FTransform& RelativeTransform);
 
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason);
 
 	TArray<FName> Weapons;
 	TArray<FName> SupplyWeapons;//补给候选数组
