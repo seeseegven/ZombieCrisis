@@ -8,7 +8,6 @@
 #include "ZCWeaponBombAndWall.generated.h"
 
 class UZCPlacementComponent;
-class UNiagaraSystem;
 class UCameraShakeBase;
 
 /**
@@ -33,9 +32,6 @@ protected:
 	
 	UPROPERTY(VisibleAnywhere, Category = "Placement")
 	TObjectPtr<UZCPlacementComponent> PlacementComponent = nullptr;
-
-	UPROPERTY(EditDefaultsOnly, Category = "FX")
-	TObjectPtr<UNiagaraSystem> BoomNiagara = nullptr;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Explosion|Effects")
 	TSubclassOf<UCameraShakeBase> ExplosionCameraShake;

@@ -133,7 +133,6 @@ void AZCWeaponBombAndWall::NotifyActorBeginOverlap(AActor* OtherActor)
 void AZCWeaponBombAndWall::Explosion()
 {
 	//伤害，特效
-	if (!IsValid(BoomNiagara)) return;
 	
 	if (bCanDamage && WeaponDamage > 0.f && ExplosionRadius > 0.f) {
 		if (UZCCharacterSpatialSubsystem* Spatial = GetWorld()->GetSubsystem<UZCCharacterSpatialSubsystem>()) {
@@ -160,11 +159,11 @@ void AZCWeaponBombAndWall::Explosion()
 		}
 	}
 
-	UNiagaraFunctionLibrary::SpawnSystemAtLocation(
-		this,
-		BoomNiagara,
-		GetActorLocation()
-	);
+	// 表里没有填写特效时，只跳过 Niagara，后续音效、抖动和实体移除照常执行。
+	if (IsValid(WeaponEffectSystem))
+	{
+		UNiagaraFunctionLibrary::SpawnSystemAtLocation(this, WeaponEffectSystem, GetActorLocation());
+	}
 
 	if (ExplosionCameraShake) {
 		APlayerCameraManager* CameraManager = UGameplayStatics::GetPlayerCameraManager(this, 0);

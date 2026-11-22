@@ -78,6 +78,9 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 		Computed.FireSound = Definition->FireSound;
 		Computed.PlacementSound = Definition->PlacementSound;
 		Computed.ExplosionSound = Definition->ExplosionSound;
+		// 枪械弹道、爆炸物和假墙统一从定义表读取各自的 Niagara 资源。
+		Computed.WeaponEffectSystem = Definition->WeaponEffectSystem;
+		Computed.ExplosionCameraShake = Definition->ExplosionCameraShake;
 
 		// 是否消耗数量由显式开关决定，不能把数量零当成无限弹药。
 		if (Computed.bUseAmmo)
@@ -93,7 +96,6 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 			Computed.TraceCount = Definition->BaseTraceCount;
 			Computed.bCanPassFalseWall = Definition->bCanPassFalseWall;
 			Computed.MuzzleFlashSystem = Definition->MuzzleFlashSystem;
-			Computed.WeaponEffectSystem = Definition->WeaponEffectSystem;
 
 			// 单弹道不使用起始偏角和弹道间隔；多弹道才复制这两个参数。
 			if (Computed.TraceCount >= 2)
@@ -110,7 +112,6 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 			Computed.WorldActorClass = Definition->WorldActorClass;
 			// 只是复制初速度配置，不在这里执行投掷；实际是否使用由场景实体类决定。
 			Computed.ThrowVelocity = Definition->ThrowVelocity;
-			Computed.ExplosionCameraShake = Definition->ExplosionCameraShake;
 
 			switch (Computed.TriggerType)
 			{
