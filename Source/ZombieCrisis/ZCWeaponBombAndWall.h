@@ -9,6 +9,7 @@
 
 class UZCPlacementComponent;
 class UNiagaraSystem;
+class UCameraShakeBase;
 
 /**
  * 
@@ -35,6 +36,9 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, Category = "FX")
 	TObjectPtr<UNiagaraSystem> BoomNiagara = nullptr;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Explosion|Effects")
+	TSubclassOf<UCameraShakeBase> ExplosionCameraShake;
 
 	// 放置时从最终配置复制，实体爆炸时使用。
 	UPROPERTY()

@@ -154,6 +154,9 @@ struct FZCWeaponDefinitionRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, Category = "Weapon|Audio")
 	TObjectPtr<USoundBase> ExplosionSound = nullptr;
 
+	UPROPERTY(EditAnywhere, Category = "Weapon|Shake")
+	TSubclassOf<UCameraShakeBase> ExplosionCameraShake;
+
 	// 旧武器行默认仍属于枪械。
 	UPROPERTY(EditAnywhere, Category = "Weapon|Common")
 	EZCWeaponType WeaponType = EZCWeaponType::Gun;
@@ -293,6 +296,9 @@ struct FZCWeaponComputedStats
 
 	UPROPERTY(VisibleAnywhere, Category = "Weapon|FX")
 	TObjectPtr<UNiagaraSystem> WeaponEffectSystem = nullptr;
+
+	UPROPERTY()
+	TSubclassOf<UCameraShakeBase> ExplosionCameraShake = nullptr;
 
 	// 从武器定义复制的声音资源，供枪械实例应用当前配置时读取。
 	UPROPERTY()

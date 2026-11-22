@@ -110,6 +110,7 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 			Computed.WorldActorClass = Definition->WorldActorClass;
 			// 只是复制初速度配置，不在这里执行投掷；实际是否使用由场景实体类决定。
 			Computed.ThrowVelocity = Definition->ThrowVelocity;
+			Computed.ExplosionCameraShake = Definition->ExplosionCameraShake;
 
 			switch (Computed.TriggerType)
 			{

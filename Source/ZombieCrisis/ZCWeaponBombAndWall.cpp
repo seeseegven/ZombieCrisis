@@ -10,6 +10,9 @@
 #include "Components/BoxComponent.h"
 #include "ZCZombieCharacter.h"
 #include "ZCCharacterSpatialSubsystem.h"
+#include "Camera/CameraShakeBase.h"
+#include "Camera/PlayerCameraManager.h"
+#include "GameFramework/Pawn.h"
 
 void AZCWeaponBombAndWall::SetBasicProperty(const FZCWeaponComputedStats& States)
 {
@@ -81,6 +84,7 @@ void AZCWeaponBombAndWall::UpdateProperty(const FZCWeaponComputedStats& Value)
 	bUseAmmo = Value.bUseAmmo;
 	WeaponEffectSystem = Value.WeaponEffectSystem;
 	ExplosionSound = Value.ExplosionSound;
+	ExplosionCameraShake = Value.ExplosionCameraShake;
 
 	// 保存伤害和实体生命配置；刷新上限不等于恢复当前生命。
 	WeaponDamage = Value.Damage;
@@ -161,6 +165,14 @@ void AZCWeaponBombAndWall::Explosion()
 		BoomNiagara,
 		GetActorLocation()
 	);
+
+	if (ExplosionCameraShake) {
+		APlayerCameraManager* CameraManager = UGameplayStatics::GetPlayerCameraManager(this, 0);
+		//获取相机管理
+		if (IsValid(CameraManager)) {
+			CameraManager->StartCameraShake(ExplosionCameraShake);
+		}
+	}
 	// 在销毁实体之前提交位置音效，播放不需要持有实体。
 	if (IsValid(ExplosionSound))
 	{
