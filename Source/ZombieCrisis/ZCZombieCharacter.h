@@ -32,6 +32,9 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category = "ScoreWidget")
 	TSubclassOf<UUZCFloatingScore> ScoreWidgetClass;
 
+	UPROPERTY(EditDefaultsOnly, Category = "Effects")
+	TObjectPtr<UMaterialInterface> BloodDecalMaterial = nullptr;
+
 	UPROPERTY(VisibleAnywhere, Category = "ZC|Death")
 	TObjectPtr<UZCDeathAnimationComponent> DeathAnimationComponent;
 

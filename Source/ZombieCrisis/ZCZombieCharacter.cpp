@@ -13,6 +13,7 @@
 #include "GameFramework/PlayerController.h"
 #include "ZCManageKnockback.h"
 #include "ZCCharacterSpatialSubsystem.h"
+#include "ZCGroundDecal.h"
 
 // Sets default values
 AZCZombieCharacter::AZCZombieCharacter()
@@ -52,6 +53,10 @@ void AZCZombieCharacter::HandleElimination()
 void AZCZombieCharacter::OnKnockbackFinished()
 {
 	if (!bIsDead) return;
+
+	float HalfSize = FMath::RandRange(100.f, 145.f);
+	float Multiplier = FMath::RandRange(1.f, 1.5f);
+	ZCGroundDecal::Spawn(this, BloodDecalMaterial, HalfSize * Multiplier, 10.f);
 
 	DeathAnimationComponent->PlayDeathAnimation();
 }
@@ -101,6 +106,7 @@ float AZCZombieCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
 		CurrentHealth,
 		MaxHealth
 	);
+	
 	if (IsDead()) {
 		bIsDead = true;
 		bIsAttacking = false;
@@ -121,6 +127,10 @@ float AZCZombieCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
 		if (!IsValid(Knockback) || !Knockback->GetKnockbackStatus()) {
 			OnKnockbackFinished();
 		}
+	}
+	else {
+		float HalfSize = FMath::RandRange(100.f, 145.f);
+		ZCGroundDecal::Spawn(this, BloodDecalMaterial, HalfSize, 10.f);
 	}
 
 	return ActualDamage;

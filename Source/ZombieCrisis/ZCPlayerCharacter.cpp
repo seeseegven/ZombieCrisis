@@ -27,6 +27,7 @@
 #include "Blueprint/UserWidget.h"
 #include "ZCPlayerProgressionComponent.h"
 #include "ZCCharacterSpatialSubsystem.h"
+#include "ZCGroundDecal.h"
 
 // Sets default values
 AZCPlayerCharacter::AZCPlayerCharacter()
@@ -296,6 +297,10 @@ float AZCPlayerCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
 			OnKnockbackFinished();
 		}
 
+	} else {
+		// 普通受击在当前位置留血，地面半宽随机取 100～145 cm。
+		const float HalfSize = FMath::FRandRange(100.f, 145.f);
+		ZCGroundDecal::Spawn(this, BloodDecalMaterial, HalfSize, 10.f);
 	}
 	return ActualDamage;
 
@@ -512,6 +517,11 @@ void AZCPlayerCharacter::TogglePause()
 
 void AZCPlayerCharacter::OnKnockbackFinished() {
 	if (!bIsDead) return;
+	// 致死时等击退结束再把较大的血迹留在倒地位置。
+	const float HalfSize = FMath::FRandRange(100.f, 145.f);
+	const float Multiplier = FMath::FRandRange(1.f, 1.5f);
+	ZCGroundDecal::Spawn(this, BloodDecalMaterial, HalfSize * Multiplier, 10.f);
+
 	DeathAnimationComponent->PlayDeathAnimation();
 }
 

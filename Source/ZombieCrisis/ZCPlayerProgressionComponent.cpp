@@ -80,6 +80,7 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 		Computed.ExplosionSound = Definition->ExplosionSound;
 		// 枪械弹道、爆炸物和假墙统一从定义表读取各自的 Niagara 资源。
 		Computed.WeaponEffectSystem = Definition->WeaponEffectSystem;
+		Computed.GroundDecalMaterial = Definition->GroundDecalMaterial;
 		Computed.ExplosionCameraShake = Definition->ExplosionCameraShake;
 
 		// 是否消耗数量由显式开关决定，不能把数量零当成无限弹药。

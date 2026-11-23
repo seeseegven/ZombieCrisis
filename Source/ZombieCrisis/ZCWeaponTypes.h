@@ -8,6 +8,7 @@
 
 class UNiagaraSystem;
 class USoundBase;
+class UMaterialInterface;
 
 //武器类型
 UENUM()
@@ -141,6 +142,10 @@ struct FZCWeaponDefinitionRow : public FTableRowBase
 
 	UPROPERTY(EditAnywhere, Category = "Weapon|FX")
 	TObjectPtr<UNiagaraSystem> WeaponEffectSystem = nullptr;
+
+	// 落地实体爆炸或倒塌时使用的地面贴花，留空时跳过。
+	UPROPERTY(EditAnywhere, Category = "Weapon|FX")
+	TObjectPtr<UMaterialInterface> GroundDecalMaterial = nullptr;
 
 	// 这把枪成功开火时播放的声音，在武器定义表中按行配置。
 	UPROPERTY(EditAnywhere, Category = "Weapon|Audio")
@@ -299,6 +304,10 @@ struct FZCWeaponComputedStats
 
 	UPROPERTY()
 	TSubclassOf<UCameraShakeBase> ExplosionCameraShake = nullptr;
+
+	// 从武器定义复制，放置时传给落地实体。
+	UPROPERTY()
+	TObjectPtr<UMaterialInterface> GroundDecalMaterial = nullptr;
 
 	// 从武器定义复制的声音资源，供枪械实例应用当前配置时读取。
 	UPROPERTY()

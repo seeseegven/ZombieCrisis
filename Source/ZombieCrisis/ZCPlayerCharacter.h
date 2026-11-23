@@ -8,6 +8,7 @@
 #include "ZCPlayerCharacter.generated.h"
 
 class USoundBase;
+class UMaterialInterface;
 
 class UInputAction;
 class UInputMappingContext;
@@ -64,6 +65,10 @@ public:
 
 	TPair<bool, FName> ApplyAmmoCrate();
 protected:
+	// 玩家在地面留下的血迹材质，由玩家蓝图的类默认值配置。
+	UPROPERTY(EditDefaultsOnly, Category = "Effects")
+	TObjectPtr<UMaterialInterface> BloodDecalMaterial = nullptr;
+
 	UFUNCTION()
 	void HandleSpatialMovementUpdated(
 		float DeltaSeconds, FVector OldLocation, FVector OldVelocity

@@ -9,6 +9,7 @@
 
 class UZCPlacementComponent;
 class UCameraShakeBase;
+class UMaterialInterface;
 
 /**
  * 
@@ -21,6 +22,10 @@ public:
 	void SetBasicProperty(const FZCWeaponComputedStats& Stats);
 
 protected:
+	// 放置时从最终武器配置读取，爆炸或倒塌时使用。
+	UPROPERTY()
+	TObjectPtr<UMaterialInterface> GroundDecalMaterial = nullptr;
+
 	AZCWeaponBombAndWall();
 
 	virtual float TakeDamage(

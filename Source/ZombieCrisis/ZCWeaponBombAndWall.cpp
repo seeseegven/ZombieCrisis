@@ -10,6 +10,7 @@
 #include "Components/BoxComponent.h"
 #include "ZCZombieCharacter.h"
 #include "ZCCharacterSpatialSubsystem.h"
+#include "ZCGroundDecal.h"
 #include "Camera/CameraShakeBase.h"
 #include "Camera/PlayerCameraManager.h"
 #include "GameFramework/Pawn.h"
@@ -83,6 +84,7 @@ void AZCWeaponBombAndWall::UpdateProperty(const FZCWeaponComputedStats& Value)
 	WeaponCapacity = Value.MagazineSize;
 	bUseAmmo = Value.bUseAmmo;
 	WeaponEffectSystem = Value.WeaponEffectSystem;
+	GroundDecalMaterial = Value.GroundDecalMaterial;
 	ExplosionSound = Value.ExplosionSound;
 	ExplosionCameraShake = Value.ExplosionCameraShake;
 
@@ -134,7 +136,13 @@ void AZCWeaponBombAndWall::Explosion()
 {
 	//伤害，特效
 	
-	if (bCanDamage && WeaponDamage > 0.f && ExplosionRadius > 0.f) {
+	const bool bHasBlastDamage = bCanDamage && WeaponDamage > 0.f && ExplosionRadius > 0.f;
+	// 在查询目标前生成一次贴花，空炸也能留痕。假墙使用较小的投射范围和较短的寿命。
+	const float DecalHalfSize = bHasBlastDamage ? 110.f : 75.f;
+	const float DecalLifeSpan = bHasBlastDamage ? 20.f : 12.f;
+	ZCGroundDecal::Spawn(this, GroundDecalMaterial, DecalHalfSize, DecalLifeSpan);
+
+	if (bHasBlastDamage) {
 		if (UZCCharacterSpatialSubsystem* Spatial = GetWorld()->GetSubsystem<UZCCharacterSpatialSubsystem>()) {
 			FVector Origin = GetActorLocation();
 			FVector2D Center = FVector2D(Origin);
