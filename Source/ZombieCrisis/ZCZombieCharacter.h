@@ -25,6 +25,11 @@ public:
 	UFUNCTION(BlueprintImplementableEvent, Category = "Animation")
 	void BP_ResetPoseBeforeDeath();
 	float GetAttackKnockbackSpeed() const { return AttackKnockbackSpeed; }
+	// 返回当前这只僵尸是否处于攻击状态。
+	bool IsAttacking() const
+	{
+		return bIsAttacking;
+	}
 protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "BasicSettings|HP")
 	float MaxHealth = 100.f;

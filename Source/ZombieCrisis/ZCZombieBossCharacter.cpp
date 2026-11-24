@@ -99,9 +99,13 @@ void AZCZombieBossCharacter::Tick(float DeltaTime)
 
 void AZCZombieBossCharacter::StartAttack(AActor* NewTarget)
 {
+	if (!IsValid(NewTarget)) {
+		return;
+	}
+
 	AttackTarget = NewTarget;
 	//bIsTargetInAttackRange = true;
-	//bIsAttacking = true;
+	bIsAttacking = true;
 
 	AAIController* BossController = Cast<AAIController>(GetController());
 	if (IsValid(BossController)) {
@@ -113,10 +117,7 @@ void AZCZombieBossCharacter::StartAttack(AActor* NewTarget)
 		BossController->PauseMove(FAIRequestID::CurrentRequest);
 		//BossController->StopMovement();
 	}
-	if (!IsValid(NewTarget)) {
-		AttackTarget = nullptr;
-		return;
-	}
+
 	FVector Direction = NewTarget->GetActorLocation() - this->GetActorLocation();
 	SetActorRotation(Direction.Rotation());
 
@@ -131,7 +132,7 @@ void AZCZombieBossCharacter::StopAttack(AActor* LeavingTarget)
 {
 	if (LeavingTarget != AttackTarget) return;
 
-	//bIsAttacking = false;
+	bIsAttacking = false;
 	//bIsTargetInAttackRange = false;
 	AttackTarget = nullptr;
 	bIsTurning = false;

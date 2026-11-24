@@ -54,6 +54,8 @@ void AZCZombieAIController::UpdateChase()
 		UGameplayStatics::GetPlayerCharacter(this, 0)
 	);
 	if (!IsValid(Player)) return;
+	AZCZombieCharacter* Zombie = Cast<AZCZombieCharacter>(GetPawn());
+	if (IsValid(Zombie) && Zombie->IsAttacking()) return;
 
 	if (GetMoveStatus() != EPathFollowingStatus::Idle) return;
 
