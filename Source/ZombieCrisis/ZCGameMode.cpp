@@ -117,6 +117,7 @@ void AZCGameMode::StartPlay()
 	}
 
 	BattleSound = 1.f;
+	CurrentAmmoCrate = CurrentHealCrate = 0;
 
 	PlayerProgression->ApplyNewLevelRewards();
 
@@ -498,7 +499,9 @@ bool AZCGameMode::RandomSpawn(const FIntRect& Range)
 {
 	if (CrateCandidate.IsEmpty()) return false;
 
-	int32 Index = FMath::RandRange(0, CrateCandidate.Num() - 1);
+	int32 Index = CurrentAmmoCrate > 3 * CurrentHealCrate
+		? FMath::RandRange(0, CrateCandidate.Num() - 1)
+		: 0;
 	TPair<int32, int32> SpawnIndex(
 		FMath::RandRange(Range.Min.X, Range.Max.X - 1),
 		FMath::RandRange(Range.Min.Y, Range.Max.Y - 1)
@@ -521,6 +524,9 @@ bool AZCGameMode::RandomSpawn(const FIntRect& Range)
 		SpawnParams
 	);
 	if (!IsValid(Crate)) return false;
+
+	if (Index == 1) CurrentHealCrate++;
+	else if (Index == 0) CurrentAmmoCrate++;
 
 	CanPlaceSupply[SpawnIndex.Key][SpawnIndex.Value] = false;
 	return true;
@@ -565,7 +571,9 @@ void AZCGameMode::SpecifiedSpawn(const FIntRect& Range)
 	for (int32 i = Range.Min.X; i < Range.Max.X; i++) {
 		for (int32 j = Range.Min.Y; j < Range.Max.Y; j++) {
 			if (CanPlaceSupply[i][j]) {
-				int32 Index = FMath::RandRange(0, CrateCandidate.Num() - 1);
+				int32 Index = CurrentAmmoCrate > 3 * CurrentHealCrate
+					? FMath::RandRange(0, CrateCandidate.Num() - 1)
+					: 0;
 				FTransform SpawnTransform{};
 				SpawnTransform.SetLocation(FVector(GetGridPosition(i, j)));
 				AActor* Crate = GetWorld()->SpawnActor<AActor>(
@@ -573,6 +581,9 @@ void AZCGameMode::SpecifiedSpawn(const FIntRect& Range)
 					SpawnTransform
 				);
 				if (IsValid(Crate)) {
+					if (Index == 1) CurrentHealCrate++;
+					else if (Index == 0) CurrentAmmoCrate++;
+
 					CanPlaceSupply[i][j] = false;
 					return;
 				}

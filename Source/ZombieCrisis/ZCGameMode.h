@@ -149,4 +149,6 @@ private:
 	TArray<TSubclassOf<AActor>> CrateCandidate;
 
 	float BattleSound = 1.f;
+	int32 CurrentHealCrate = 0;
+	int32 CurrentAmmoCrate = 0;
 };

@@ -17,8 +17,14 @@ protected:
 	virtual void OnPossess(APawn* InPawn) override;
 	virtual void OnUnPossess() override;
 
+	UPROPERTY(EditDefaultsOnly, Category = "AI")
+	float DistanceThreshold = 5.f;
 private:
 	void UpdateChase();
+	void UpdateZeroMoveStatus();
+
+	FVector LastPosition;
 
 	FTimerHandle ChaseTimerHandle;
+	int32 ZeroMoveTimes = 0;
 };

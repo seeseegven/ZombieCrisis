@@ -23,6 +23,9 @@ void AZCZombieAIController::OnPossess(APawn* InPawn)
 		return;
 	}
 
+	ZeroMoveTimes = 0;
+	LastPosition = Zombie->GetActorLocation();
+
 	UE_LOG(
 		LogTemp,
 		Display,
@@ -57,6 +60,13 @@ void AZCZombieAIController::UpdateChase()
 	AZCZombieCharacter* Zombie = Cast<AZCZombieCharacter>(GetPawn());
 	if (IsValid(Zombie) && Zombie->IsAttacking()) return;
 
+	if (GetMoveStatus() == EPathFollowingStatus::Moving) {
+		UpdateZeroMoveStatus();
+		if (ZeroMoveTimes == 4) {
+			//寻找替换路线
+		}
+	}
+
 	if (GetMoveStatus() != EPathFollowingStatus::Idle) return;
 
 	UZCManageKnockback* Knockback = GetPawn()->FindComponentByClass<UZCManageKnockback>();
@@ -82,4 +92,18 @@ void AZCZombieAIController::UpdateChase()
 			*GetNameSafe(Player)
 		);
 	}
+}
+
+void AZCZombieAIController::UpdateZeroMoveStatus()
+{
+	AZCZombieCharacter* Zombie = Cast<AZCZombieCharacter>(GetPawn());
+	FVector CurrentPosition = Zombie->GetActorLocation();
+	if (FVector::DistSquared2D(LastPosition, CurrentPosition)
+		< FMath::Square(DistanceThreshold)) {
+		ZeroMoveTimes++;
+	}
+	else {
+		ZeroMoveTimes = 0;
+	}
+	LastPosition = CurrentPosition;
 }
