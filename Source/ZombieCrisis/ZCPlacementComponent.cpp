@@ -11,6 +11,7 @@
 #include "ZCPlayerProgressionComponent.h"
 #include "ZCWeaponTypes.h"
 #include "ZCCharacterSpatialSubsystem.h"
+#include "Components/CapsuleComponent.h"
 
 // Sets default values for this component's properties
 UZCPlacementComponent::UZCPlacementComponent()
@@ -73,6 +74,10 @@ bool UZCPlacementComponent::SpawnEntity(FName NameIn)
 		GameMode->SetCanPlaceStatus(SpawnIndexX, SpawnIndexY);
 		SpawnedActor->SetBasicProperty(*States);
 		//先占用再初始化触发方式，确保不会销毁后设为false的问题
+		if (NameIn == TEXT("Wall") || NameIn == TEXT("Barrel")) {
+			HandleCollisionPositionSet();
+		}
+
 		// 只有实体成功生成并完成格子登记，才从落点播放放置声。
 		if (IsValid(States->PlacementSound))
 		{
@@ -83,6 +88,66 @@ bool UZCPlacementComponent::SpawnEntity(FName NameIn)
 		}
 	}
 	return true;
+}
+
+void UZCPlacementComponent::HandleCollisionPositionSet()
+{
+	ACharacter* Player = UGameplayStatics::GetPlayerCharacter(this, 0);
+	UCapsuleComponent* Capsule = IsValid(Player)
+		? Player->GetCapsuleComponent()
+		: nullptr;
+	if (IsValid(Capsule)) {
+		FVector Direction = Player->GetActorForwardVector().GetSafeNormal2D();
+		if (!Direction.IsNearlyZero()) {
+			// 接近零的方向分量视为零，避免浮点误差把正向让位误判为斜向。
+			const double DirectionTolerance = 0.01;
+			int32 NewX = Direction.X > DirectionTolerance
+				? SpawnIndexX + 1
+				: Direction.X < -DirectionTolerance ? SpawnIndexX - 1 : SpawnIndexX;
+			int32 NewY = Direction.Y > DirectionTolerance
+				? SpawnIndexY + 1
+				: Direction.Y < -DirectionTolerance ? SpawnIndexY - 1 : SpawnIndexY;
+			AZCGameMode* GameMode = Cast<AZCGameMode>(
+				UGameplayStatics::GetGameMode(this)
+			);
+			if (IsValid(GameMode)) {
+				if (GameMode->CheckCanPlace(NewX, NewY)) {
+					float HalfGrid = GameMode->GetGridSize() * 0.5f;
+					float Radius = Capsule->GetScaledCapsuleRadius();
+					float HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
+					FVector TargetPosition = Player->GetActorLocation();
+					if (NewX - SpawnIndexX != 0) {
+						TargetPosition.X =
+							(NewX - SpawnIndexX) * (HalfGrid + Radius)
+							+ GameMode->GetGridPosition(SpawnIndexX, SpawnIndexY).X;
+					}
+					if (NewY - SpawnIndexY != 0){
+						TargetPosition.Y =
+							(NewY - SpawnIndexY) * (HalfGrid + Radius)
+							+ GameMode->GetGridPosition(SpawnIndexX, SpawnIndexY).Y;
+					}
+					FCollisionQueryParams QueryParams;
+					QueryParams.AddIgnoredActor(Player);
+					bool bTargetBlocked = GetWorld()->OverlapBlockingTestByChannel(
+						TargetPosition,
+						Capsule->GetComponentQuat(),
+						Capsule->GetCollisionObjectType(),
+						FCollisionShape::MakeCapsule(
+							Radius, HalfHeight),
+						QueryParams
+					);
+					if (!bTargetBlocked) {
+						Player->SetActorLocation(
+							TargetPosition,
+							false,
+							nullptr,
+							ETeleportType::TeleportPhysics
+						);
+					}
+				}
+			}
+		}
+	}
 }
 
 bool UZCPlacementComponent::ManagePlacement(FName NameIn)

@@ -75,6 +75,7 @@ public:
 	void SetCanPlaceStatus(int32 X, int32 Y);
 	FVector GetGridPosition(int32 X, int32 Y);
 	void SpawnBossOnSide();
+	float GetGridSize() const { return Length; }
 protected:
 	void InitializePlaceArray();
 

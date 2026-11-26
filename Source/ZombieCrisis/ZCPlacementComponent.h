@@ -26,6 +26,7 @@ protected:
 	virtual void BeginPlay() override;
 
 	bool SpawnEntity(FName NameIn);
+	void HandleCollisionPositionSet();
 
 	FVector PlacePosition;
 	int32 SpawnIndexX, SpawnIndexY;
