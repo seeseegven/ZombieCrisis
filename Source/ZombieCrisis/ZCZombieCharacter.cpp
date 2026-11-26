@@ -136,6 +136,19 @@ float AZCZombieCharacter::TakeDamage(float DamageAmount, const FDamageEvent& Dam
 	return ActualDamage;
 }
 
+void AZCZombieCharacter::SetPacing(bool bNewPacing)
+{
+	if (bIsPacing == bNewPacing) return;
+
+	bIsPacing = bNewPacing;
+	if (bIsPacing) {
+		BP_PlayPaceAnimation();
+	}
+	else {
+		BP_StopPaceAnimation();
+	}
+}
+
 void AZCZombieCharacter::StartAttack(AActor* NewTarget)
 {
 	if (!IsValid(NewTarget)) return;

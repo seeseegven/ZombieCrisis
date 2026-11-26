@@ -9,7 +9,7 @@ public class ZombieCrisis : ModuleRules
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 	
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore",
-		"EnhancedInput", "UMG", "Niagara", "NiagaraCore", "AIModule"});
+		"EnhancedInput", "UMG", "Niagara", "NiagaraCore", "AIModule", "NavigationSystem"});
 
 		PrivateDependencyModuleNames.AddRange(new string[] {  });
 

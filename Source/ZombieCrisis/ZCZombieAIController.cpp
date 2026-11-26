@@ -8,6 +8,7 @@
 #include "Navigation/PathFollowingComponent.h"
 #include "TimerManager.h"
 #include "ZCManageKnockback.h"
+#include "NavigationSystem.h"
 
 void AZCZombieAIController::OnPossess(APawn* InPawn)
 {
@@ -64,6 +65,10 @@ void AZCZombieAIController::UpdateChase()
 		UpdateZeroMoveStatus();
 		if (ZeroMoveTimes == 4) {
 			//寻找替换路线
+			if (IsValid(Zombie)) {
+				Zombie->SetPacing(true);
+				return;
+			}
 		}
 	}
 
@@ -72,6 +77,26 @@ void AZCZombieAIController::UpdateChase()
 	UZCManageKnockback* Knockback = GetPawn()->FindComponentByClass<UZCManageKnockback>();
 
 	if (IsValid(Knockback) && Knockback->GetKnockbackStatus()) return;
+	//取得当前关卡的ue导航系统
+	UNavigationSystemV1* NavSystem = UNavigationSystemV1::GetCurrent(GetWorld());
+	if (!IsValid(NavSystem)) return;
+	
+	FVector FeetLocation = GetPawn()->GetNavAgentLocation();//将实施脚下位置
+	FNavLocation ProjectedStart;//找到的导航点存这里
+	FVector SearchExtent(10.f, 10.f, 40.f);
+	bool bHasNearbyNavPoint = NavSystem->ProjectPointToNavigation(
+		FeetLocation,
+		ProjectedStart,
+		SearchExtent,
+		&GetPawn()->GetNavAgentPropertiesRef()
+	);
+	if (!bHasNearbyNavPoint) {
+		//僵尸附近没路，徘徊
+		if (IsValid(Zombie)) {
+			Zombie->SetPacing(true);
+			return;
+		}
+	}
 
 	EPathFollowingRequestResult::Type Result = MoveToActor(
 		Player,
@@ -104,6 +129,7 @@ void AZCZombieAIController::UpdateZeroMoveStatus()
 	}
 	else {
 		ZeroMoveTimes = 0;
+		Zombie->SetPacing(false);
 	}
 	LastPosition = CurrentPosition;
 }

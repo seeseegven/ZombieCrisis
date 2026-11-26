@@ -24,6 +24,16 @@ public:
 	// 死亡组件在读取倒地起始旋转前调用，蓝图负责将僵尸的各部位恢复到初始姿势。
 	UFUNCTION(BlueprintImplementableEvent, Category = "Animation")
 	void BP_ResetPoseBeforeDeath();
+
+	UFUNCTION(BlueprintImplementableEvent)
+	void BP_PlayPaceAnimation();//徘徊的动画
+
+	// 停止循环的徘徊动画，蓝图负责恢复寻路时的姿势。
+	UFUNCTION(BlueprintImplementableEvent)
+	void BP_StopPaceAnimation();
+
+	void SetPacing(bool bNewPacing);
+
 	float GetAttackKnockbackSpeed() const { return AttackKnockbackSpeed; }
 	// 返回当前这只僵尸是否处于攻击状态。
 	bool IsAttacking() const
@@ -92,6 +102,9 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	bool bIsAnimationStarted = false;
 	bool bIsAttacking = false;
+	// 记录是否处于徘徊表现中，避免追踪计时器重复启动同一个动画。
+	UPROPERTY(BlueprintReadOnly, Category = "Animation")
+	bool bIsPacing = false;
 	bool bIsTargetInAttackRange = false;
 	bool bIsDead = false;
 };
