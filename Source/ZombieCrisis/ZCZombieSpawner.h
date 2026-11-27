@@ -55,6 +55,8 @@ protected:
 	UPROPERTY()
 	TSubclassOf<AZCZombieCharacter> NextSpawnClass;
 
+	void ReRandomZombieWhenFail();
+
 	UPROPERTY()
 	TObjectPtr<AZCZombieCharacter> WaitingZombie = nullptr;
 
@@ -62,4 +64,5 @@ protected:
 
 	FTimerHandle SpawnTimerHandle;
 	TMap<TSubclassOf<AZCZombieCharacter>, int32> CurrentToBeSpawn;
+	int32 FailedSpawnTimes = 0;
 };

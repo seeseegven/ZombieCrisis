@@ -155,6 +155,7 @@ void AZCZombieSpawner::SpawnZombie()
 		SpawnRotation,
 		SpawnParameters
 	);
+	AZCGameMode* GameMode = Cast<AZCGameMode>(UGameplayStatics::GetGameMode(this));
 
 	if (!IsValid(SpawnedZombie)) {
 		UE_LOG(
@@ -162,6 +163,19 @@ void AZCZombieSpawner::SpawnZombie()
 			Error,
 			TEXT("Can't spawn")
 		);
+		FailedSpawnTimes++;
+		if (FailedSpawnTimes == 5) {
+			ReRandomZombieWhenFail();
+			GetWorldTimerManager().SetTimer(
+				SpawnTimerHandle,
+				this,
+				&AZCZombieSpawner::SpawnZombie,
+				2.f,
+				false
+			);
+			FailedSpawnTimes = 0;
+			return;
+		}
 		GetWorldTimerManager().SetTimer(
 			SpawnTimerHandle,
 			this,
@@ -172,10 +186,10 @@ void AZCZombieSpawner::SpawnZombie()
 		return;
 	}
 
+	FailedSpawnTimes = 0;
 	WaitingZombie = SpawnedZombie;
 	--CurrentCount;
 	if (CurrentCount * 2 <= Count) {
-		AZCGameMode* GameMode = Cast<AZCGameMode>(UGameplayStatics::GetGameMode(this));
 		if (IsValid(GameMode)) {
 			GameMode->SpawnBossOnSide();
 		}
@@ -221,6 +235,14 @@ void AZCZombieSpawner::HandleReleaseTriggerOverlap(UPrimitiveComponent* Overlapp
 			0.5f,
 			false
 		);
+	}
+}
+
+void AZCZombieSpawner::ReRandomZombieWhenFail()
+{
+	if (!CurrentZombieClass.IsEmpty()) {
+		int32 Index = FMath::RandRange(0, CurrentZombieClass.Num() - 1);
+		NextSpawnClass = CurrentZombieClass[Index];
 	}
 }
 
