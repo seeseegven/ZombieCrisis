@@ -58,6 +58,9 @@ bool AZCWeaponGun::WeaponApply(FName NameIn)
 	float EachAngle = -StartDegreeOffset;//每次偏移多少度，初值为开始的偏移角度
 	FVector LineDirection = AimDirection.RotateAngleAxis(EachAngle, FVector::UpVector);
 	for (int32 Index = 0; Index < TraceCount; Index++) {
+		// 先用本条弹道已经算好的偏角更新终点，再做命中检测。
+		// 否则第一条会误用正前方终点，后面的射线也会晚一轮。
+		TraceEnd = TraceStart + LineDirection * DamageRange;
 		FHitResult HitResult;
 		const bool bWeaponHit = World->LineTraceSingleByChannel(
 			HitResult,
@@ -84,14 +87,14 @@ bool AZCWeaponGun::WeaponApply(FName NameIn)
 			);
 
 			if (IsValid(Tracer)) {
-				TraceEnd = TraceStart + LineDirection * DamageRange;
 				FVector VisualEnd = bWeaponHit ? HitResult.ImpactPoint : TraceEnd;
 				Tracer->SetVariableVec3(FName(TEXT("User.TracerEnd")), VisualEnd);
 				Tracer->Activate(true);
-				EachAngle += BulletDegrees;
-				LineDirection = AimDirection.RotateAngleAxis(EachAngle, FVector::UpVector);
 			}
 		}
+		// 下一条弹道照常推进，不依赖 Niagara 是否配置或成功生成。
+		EachAngle += BulletDegrees;
+		LineDirection = AimDirection.RotateAngleAxis(EachAngle, FVector::UpVector);
 
 		if (bWeaponHit && HitResult.GetActor()) {
 			UE_LOG(
@@ -103,7 +106,8 @@ bool AZCWeaponGun::WeaponApply(FName NameIn)
 			UGameplayStatics::ApplyPointDamage(
 				HitResult.GetActor(),
 				WeaponDamage,
-				AimDirection,
+				// UE 点伤害的命中方向使用本条实际射线方向。
+				(TraceEnd - TraceStart).GetSafeNormal(),
 				HitResult,
 				PC,
 				this,

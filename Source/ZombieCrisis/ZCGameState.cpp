@@ -47,6 +47,8 @@ void AZCGameState::AddScore(int32 Amount)
     constexpr int32 ScorePerCrate = 1000;
     if (CurrentScore / ScorePerCrate > PreviousScore / ScorePerCrate) {
         GameMode->SpawnSupplyCrate();
+        // 与现有补给请求一一对应；落点失败不阻止成长，跨多档仍只读一行。
+        GameMode->ApplyScoreReward();
     }
     
 }

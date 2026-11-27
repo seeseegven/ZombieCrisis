@@ -5,6 +5,8 @@
 #include "Engine/DataTable.h"
 #include "ZCGameMode.h"
 #include "Internationalization/Text.h"
+#include "ZCPlayerCharacter.h"
+#include "Kismet/GameplayStatics.h"
 
 // Sets default values for this component's properties
 UZCPlayerProgressionComponent::UZCPlayerProgressionComponent()
@@ -19,6 +21,7 @@ UZCPlayerProgressionComponent::UZCPlayerProgressionComponent()
 void UZCPlayerProgressionComponent::InitializeProgression()
 {
 	PlayerLevel = 0;
+	ScoreRewardIndex = 0;
 	InitializeComputedWeapons();
 }
 
@@ -145,93 +148,127 @@ void UZCPlayerProgressionComponent::InitializeComputedWeapons()
 }
 
 
+// 清波奖励和分数奖励各自保存行进度，共用实际奖励处理。
 void UZCPlayerProgressionComponent::ApplyNewLevelRewards()
 {
-	PlayerLevel++;
-	checkf(IsValid(LevelRewards), TEXT("Invalid Rewards Table!"));
+	TryApplyNextReward(LevelRewards, PlayerLevel);
+}
 
-	const FName RowName(*FString::FromInt(PlayerLevel));
-	FZCLevelRewardRow* Reward = LevelRewards->FindRow<FZCLevelRewardRow>(
-		RowName,
-		TEXT("New Rewards applied!"),
-		false
-	);
+void UZCPlayerProgressionComponent::ApplyNewScoreRewards()
+{
+	TryApplyNextReward(ScoreRewards, ScoreRewardIndex);
+}
+
+/**
+ * 尝试领取下一行：Table 是配置表，RewardIndex 是该表已经成功领取的行数。
+ * UE FindRow 按连续数字行名读取；表尾没有下一行时直接结束，不循环。
+ * 返回值：无。先应用、后提交进度，避免无适用武器时吞掉当前奖励。
+ */
+void UZCPlayerProgressionComponent::TryApplyNextReward(UDataTable* Table, int32& RewardIndex)
+{
+	if (!IsValid(Table) || Table->GetRowStruct() != FZCLevelRewardRow::StaticStruct()) return;
+	const FName RowName(*FString::FromInt(RewardIndex + 1));
+	const FZCLevelRewardRow* Reward = Table->FindRow<FZCLevelRewardRow>(
+		RowName, TEXT("TryApplyNextReward"), false);
 	if (!Reward) return;
+	if (ApplyReward(*Reward))
+	{
+		++RewardIndex;
+		UE_LOG(LogTemp, Display, TEXT("Progression: %s row %d applied."),
+			*Table->GetName(), RewardIndex);
+	}
+	else
+	{
+		UE_LOG(LogTemp, Display, TEXT("Progression: %s row %d pending; no progress consumed."),
+			*Table->GetName(), RewardIndex + 1);
+	}
+}
 
-	auto Type = Reward->UpgradeType;
-	FText Result, Target;
-	FName UpgradedWeaponName = NAME_None;
+/**
+ * 应用两张表共用的一条奖励；Reward 来自当前表行。
+ * 返回 true 才允许调用者推进表索引。属性奖励先校验再挑目标，
+ * 因而失败时既不推进表，也不推进 GameMode 的武器强化索引。
+ */
+bool UZCPlayerProgressionComponent::ApplyReward(const FZCLevelRewardRow& Reward)
+{
 	AZCGameMode* GameMode = Cast<AZCGameMode>(GetOwner());
-	checkf(IsValid(GameMode), TEXT("Invalid GameMode Parent!"));
+	if (!IsValid(GameMode)) return false;
+	const EZCPlayerUpgradeType Type = Reward.UpgradeType;
+	FName WeaponName = NAME_None;
 	switch (Type)
 	{
 	case EZCPlayerUpgradeType::None:
+		// 明确配置的空档属于成功读取，不让表卡在 None。
+		return true;
+	case EZCPlayerUpgradeType::Unlock:
+		if (!GameMode->UnlockWeapon()) return false;
 		break;
 	case EZCPlayerUpgradeType::MaxHealthUp:
-		GameMode->UpgradePlayerMaxHealth(Reward->Value);
-		Target = NSLOCTEXT("Zombie Crisis", "ProgressionPlayerTarget", "玩家");
-		Result = NSLOCTEXT("Zombie Crisis", "MaxHealthUp", "生命上限提升");
+		if (!FMath::IsFinite(Reward.Value) || Reward.Value <= 0.f ||
+			!GameMode->UpgradePlayerMaxHealth(Reward.Value)) return false;
 		break;
-	case EZCPlayerUpgradeType::Unlock: {
-		GameMode->UnlockWeapon();
-		Result = NSLOCTEXT("Zombie Crisis", "UnlockNewWeapon", "解锁新武器");
-		break;
-	}
 	case EZCPlayerUpgradeType::DamageMultiplier:
 	case EZCPlayerUpgradeType::FireRateMultiplier:
 	case EZCPlayerUpgradeType::AmmoMultiplier:
 	case EZCPlayerUpgradeType::RangeMultiplier:
 	case EZCPlayerUpgradeType::SpreadMultiplier:
 	case EZCPlayerUpgradeType::ExplosionRadiusMultiplier:
+	case EZCPlayerUpgradeType::TraceCountAdd:
 	{
+		// 先验证奖励数值和玩家，避免选中目标并推进索引后才发现无法应用。
+		if (!FMath::IsFinite(Reward.Value) || Reward.Value <= 0.f ||
+			!IsValid(Cast<AZCPlayerCharacter>(UGameplayStatics::GetPlayerCharacter(this, 0)))) return false;
+		if (Type == EZCPlayerUpgradeType::TraceCountAdd && Reward.Value < 1.f) return false;
 		// GameMode 负责总数组和索引，组件只修改自己保存的最终属性。
-		const FName WeaponName = GameMode->GetNextUpgradeWeapon(Type);
+		WeaponName = GameMode->GetNextUpgradeWeapon(Type);
 		FZCWeaponComputedStats* Computed = WeaponStates.Find(WeaponName);
-		if (!Computed) break;
-		UpgradedWeaponName = WeaponName;
-		Target = GetWeaponDisplayName(WeaponName);
+		if (!Computed) return false;
 
 		// Value 是本次乘数；循环回同一武器时，在已经强化的数值上继续相乘。
+		// TraceCountAdd 是例外：Value 表示本次增加的条数。
 		switch (Type)
 		{
 		case EZCPlayerUpgradeType::DamageMultiplier:
-			Computed->Damage *= Reward->Value;
-			Result = NSLOCTEXT("Zombie Crisis", "DamageUpgrade", "伤害提升");
+			Computed->Damage *= Reward.Value;
 			break;
 		case EZCPlayerUpgradeType::FireRateMultiplier:
-			Computed->FireRate *= Reward->Value;
-			Result = NSLOCTEXT("Zombie Crisis", "FireRateUpgrade", "射速提升");
+			Computed->FireRate *= Reward.Value;
 			break;
 		case EZCPlayerUpgradeType::AmmoMultiplier:
-			// 数量仍是整数；UE RoundToInt 将倍率计算后的结果四舍五入。
-			Computed->MagazineSize = FMath::RoundToInt(Computed->MagazineSize * Reward->Value);
-			Result = NSLOCTEXT("Zombie Crisis", "AmmoCapacityUpgrade", "弹容量提升");
+			// 数量仍是整数；UE RoundToInt 将倍率结果四舍五入。
+			Computed->MagazineSize = FMath::RoundToInt(Computed->MagazineSize * Reward.Value);
 			break;
 		case EZCPlayerUpgradeType::RangeMultiplier:
-			Computed->Range *= Reward->Value;
-			Result = NSLOCTEXT("Zombie Crisis", "RangeUpgrade", "射程提升");
+			Computed->Range *= Reward.Value;
 			break;
 		case EZCPlayerUpgradeType::SpreadMultiplier:
-			Computed->SpreadDegrees *= Reward->Value;
+			Computed->SpreadDegrees *= Reward.Value;
 			// 同比例调整起始偏角，保持原来弹道排列的相对形状。
-			Computed->StartDegreeOffset *= Reward->Value;
-			Result = NSLOCTEXT("Zombie Crisis", "SpreadUpgrade", "散射范围调整");
+			Computed->StartDegreeOffset *= Reward.Value;
 			break;
 		case EZCPlayerUpgradeType::ExplosionRadiusMultiplier:
-			Computed->ExplosionRadius *= Reward->Value;
-			Result = NSLOCTEXT("Zombie Crisis", "ExplosionRadiusUpgrade", "爆炸半径提升");
+			Computed->ExplosionRadius *= Reward.Value;
 			break;
-		default: break;
+		case EZCPlayerUpgradeType::TraceCountAdd:
+		{
+			const int32 AddedTraces = FMath::RoundToInt(Reward.Value);
+			Computed->TraceCount += AddedTraces;
+			// 多出 N 条便增加 N 个间隔；起点向另一侧退总增角的一半，
+			// 保持原弹道扇面的中心方向，同时保留用户原有偏角。
+			Computed->StartDegreeOffset += Computed->SpreadDegrees * AddedTraces * 0.5f;
+			break;
 		}
-
-		// 每次成功更新后都通知；只有弹量奖励会让玩家补满对应武器。
+		default: return false;
+		}
+		// 只有弹量奖励补满库存；其他属性刷新保留弹药和已有射击冷却。
 		GameMode->NotifyWeaponPropertiesChanged(WeaponName, Type == EZCPlayerUpgradeType::AmmoMultiplier);
 		break;
 	}
 	default:
-		break;
+		return false;
 	}
-	GameMode->ApplyHintUI(Type, UpgradedWeaponName);
+	GameMode->ApplyHintUI(Type, WeaponName);
+	return true;
 }
 
 FText UZCPlayerProgressionComponent::GetWeaponDisplayName(FName WeaponName) const

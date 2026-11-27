@@ -13,6 +13,8 @@
 #include "Blueprint/UserWidget.h"
 #include "Components/VerticalBox.h"
 #include "Components/Border.h"
+#include "Internationalization/Internationalization.h"
+#include "Internationalization/Culture.h"
 
 AZCGameMode::AZCGameMode()
 {
@@ -119,6 +121,8 @@ void AZCGameMode::StartPlay()
 	BattleSound = 1.f;
 	CurrentAmmoCrate = CurrentHealCrate = 0;
 
+	// 初始手枪不消耗两张表的奖励行；后续武器由分数表解锁。
+	UnlockWeapon();
 	PlayerProgression->ApplyNewLevelRewards();
 
 	MinX = -3429.f;
@@ -257,18 +261,30 @@ const float AZCGameMode::GetBattleSound() const
 	return BattleSound;
 }
 
-void AZCGameMode::UnlockWeapon()
+bool AZCGameMode::UnlockWeapon()
 {
 	AZCPlayerCharacter* Player = Cast<AZCPlayerCharacter>(
 		UGameplayStatics::GetPlayerCharacter(this, 0)
 	);
 	if (IsValid(Player)) {
 		if (UnlockIndex < Weapons.Num()) {
+			if (!IsValid(PlayerProgression)) return false;
+			const FZCWeaponComputedStats* Computed = PlayerProgression->GetWeaponStates().Find(Weapons[UnlockIndex]);
+			// 表中没有该武器或缺少逻辑/外观类时，不消耗本次解锁奖励。
+			if (!Computed || !Computed->WeaponClass || !Computed->VisualClass) return false;
 			Player->AddNewWeapon(Weapons[UnlockIndex]);
 			CurrentWeapon = Weapons[UnlockIndex];
 			UnlockIndex++;
+			return true;
 		}
 	}
+	return false;
+}
+
+// 与补给请求同步触发；组件自己决定成功推进或保留当前行。
+void AZCGameMode::ApplyScoreReward()
+{
+	if (IsValid(PlayerProgression)) PlayerProgression->ApplyNewScoreRewards();
 }
 
 void AZCGameMode::ApplyHintUI(EZCPlayerUpgradeType Type, const FName& WeaponName)
@@ -308,6 +324,11 @@ void AZCGameMode::ApplyHintUI(EZCPlayerUpgradeType Type, const FName& WeaponName
 	case EZCPlayerUpgradeType::SpreadMultiplier:
 		Result = NSLOCTEXT("Zombie Crisis", "SpreadUpgrade", "散射范围调整");
 		break;
+	case EZCPlayerUpgradeType::TraceCountAdd:
+		// 本轮不改翻译资产，按当前语言提供新增提示的中英文文字。
+		Result = FText::FromString(FInternationalization::Get().GetCurrentCulture()->GetTwoLetterISOLanguageName() == TEXT("zh")
+			? TEXT("弹道数量增加") : TEXT("More pellets"));
+		break;
 	case EZCPlayerUpgradeType::ExplosionRadiusMultiplier:
 		Result = NSLOCTEXT("Zombie Crisis", "ExplosionRadiusUpgrade", "爆炸半径提升");
 		break;
@@ -345,7 +366,7 @@ void AZCGameMode::ApplyHintUI(EZCPlayerUpgradeType Type, const FName& WeaponName
  * 为组件选择本次强化的武器，仍由 GameMode 保存各类强化的独立进度。
  * Type：奖励表中的升级类型，用来选择索引和判断哪些属性适用。
  * 返回武器定义行名；没有适用武器时返回 NAME_None，且不推进索引。
- * 解锁先后由奖励表保证，这里不额外检查武器是否已经解锁。
+ * 两张表的进度可能不同；仅在 UnlockIndex 之前的已解锁范围选择目标。
  */
 FName AZCGameMode::GetNextUpgradeWeapon(EZCPlayerUpgradeType Type)
 {
@@ -360,6 +381,7 @@ FName AZCGameMode::GetNextUpgradeWeapon(EZCPlayerUpgradeType Type)
 	case EZCPlayerUpgradeType::RangeMultiplier: UpgradeIndex = &DamageRangeIndex; break;
 	case EZCPlayerUpgradeType::SpreadMultiplier: UpgradeIndex = &SpreadMultiplierIndex; break;
 	case EZCPlayerUpgradeType::ExplosionRadiusMultiplier: UpgradeIndex = &ExplosionRadiusIndex; break;
+	case EZCPlayerUpgradeType::TraceCountAdd: UpgradeIndex = &TraceCountIndex; break;
 	default: return NAME_None;
 	}
 
@@ -368,6 +390,8 @@ FName AZCGameMode::GetNextUpgradeWeapon(EZCPlayerUpgradeType Type)
 	for (int32 Offset = 0; Offset < Weapons.Num(); ++Offset)
 	{
 		const int32 CandidateIndex = (*UpgradeIndex + Offset) % Weapons.Num();
+		// 解锁按 Weapons 顺序进行，UnlockIndex 之前才是已解锁范围。
+		if (CandidateIndex >= UnlockIndex) continue;
 		const FName WeaponName = Weapons[CandidateIndex];
 		const FZCWeaponComputedStats* Computed = ComputedWeapons.Find(WeaponName);
 		if (!Computed) continue;
@@ -388,6 +412,7 @@ FName AZCGameMode::GetNextUpgradeWeapon(EZCPlayerUpgradeType Type)
 		case EZCPlayerUpgradeType::RangeMultiplier:
 			bApplicable = Computed->WeaponType == EZCWeaponType::Gun;
 			break;
+		case EZCPlayerUpgradeType::TraceCountAdd:
 		case EZCPlayerUpgradeType::SpreadMultiplier:
 			bApplicable = Computed->WeaponType == EZCWeaponType::Gun && Computed->TraceCount >= 2;
 			break;
@@ -419,13 +444,15 @@ void AZCGameMode::NotifyWeaponPropertiesChanged(const FName& WeaponName, bool bR
 
 /**
  * 应用玩家生命奖励：NewMaxHealth 来自本级 Reward.Value，表示新的生命上限。
- * 返回值：无；具体生命计算与血条通知由拥有这些状态的玩家完成。
+ * 返回 true 表示已找到玩家并交给它应用；没有玩家则返回 false，保留奖励行。
  */
-void AZCGameMode::UpgradePlayerMaxHealth(float NewMaxHealth)
+bool AZCGameMode::UpgradePlayerMaxHealth(float NewMaxHealth)
 {
 	AZCPlayerCharacter* Player = Cast<AZCPlayerCharacter>(
 		UGameplayStatics::GetPlayerCharacter(this, 0));
-	if (IsValid(Player)) Player->ApplyMaxHealthUpgrade(NewMaxHealth);
+	if (!IsValid(Player)) return false;
+	Player->ApplyMaxHealthUpgrade(NewMaxHealth);
+	return true;
 }
 
 const TObjectPtr<UZCPlayerProgressionComponent>& AZCGameMode::GetPlayerProgressionComponent() const

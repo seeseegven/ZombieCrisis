@@ -51,7 +51,9 @@ enum class EZCPlayerUpgradeType : uint8
 	AmmoMultiplier UMETA(DisplayName = "弹容量倍率"),
 	RangeMultiplier UMETA(DisplayName = "射程倍率"),
 	SpreadMultiplier UMETA(DisplayName = "散射范围倍率"),
-	ExplosionRadiusMultiplier UMETA(DisplayName = "爆炸半径倍率")
+	ExplosionRadiusMultiplier UMETA(DisplayName = "爆炸半径倍率"),
+	// Value 表示本次增加的射线条数，不是倍率；追加枚举以保留旧资产的枚举值。
+	TraceCountAdd UMETA(DisplayName = "弹道数量增加")
 };
 
 

@@ -54,7 +54,9 @@ public:
 	UFUNCTION(BlueprintCallable)
 	const float GetBattleSound() const;
 
-	void UnlockWeapon();
+	// 成功向玩家添加下一把武器才推进 UnlockIndex；失败返回 false。
+	bool UnlockWeapon();
+	void ApplyScoreReward();
 	// Type 是本次奖励类型；WeaponName 是实际强化的武器行名，其他奖励传 NAME_None。
 	void ApplyHintUI(EZCPlayerUpgradeType Type, const FName& WeaponName);
 
@@ -65,7 +67,7 @@ public:
 	void NotifyWeaponPropertiesChanged(const FName& WeaponName, bool bRefillAmmo);
 
 	// NewMaxHealth 是奖励表给出的新生命上限，由玩家处理自己的剩余生命和血条。
-	void UpgradePlayerMaxHealth(float NewMaxHealth);
+	bool UpgradePlayerMaxHealth(float NewMaxHealth);
 
 	const TObjectPtr<UZCPlayerProgressionComponent>& GetPlayerProgressionComponent() const;
 	TPair<int32, int32> GetRowAndCol(float X, float Y);
@@ -141,6 +143,7 @@ private:
 	int32 DamageRangeIndex = 0;
 	int32 SpreadMultiplierIndex = 0;
 	int32 ExplosionRadiusIndex = 0;
+	int32 TraceCountIndex = 0;
 
 	//运行时的玩家升级增益
 	UPROPERTY(VisibleAnywhere, Category = "ZC|Progression")

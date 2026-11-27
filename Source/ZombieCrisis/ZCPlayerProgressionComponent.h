@@ -38,6 +38,8 @@ public:
 	}
 
 	void ApplyNewLevelRewards();
+	// 每次分数补给触发尝试一条；失败保留当前行，表尾停止。
+	void ApplyNewScoreRewards();
 
 	const TMap<FName, FZCWeaponComputedStats>& GetWeaponStates() const;
 	// 按内部武器行名查询界面使用的本地化名称。
@@ -51,11 +53,21 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "ZC|Data")
 	TObjectPtr<UDataTable> LevelRewards;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "ZC|Data")
+	TObjectPtr<UDataTable> ScoreRewards;
 	
 private:
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, 
 		Category = "ZC|Progression", meta = (AllowPrivateAccess="true"))
 	int32 PlayerLevel = 0;                    //              私有变量，但是可以通过反射系统读取
+	// 已成功领取的分数奖励行数，与 PlayerLevel 分开推进。
+	int32 ScoreRewardIndex = 0;
+
+	// Table 提供奖励，RewardIndex 保存成功进度；无行或应用失败均不推进。
+	void TryApplyNextReward(UDataTable* Table, int32& RewardIndex);
+	// 两张表共用的执行入口；true 表示奖励已实际应用（None 为明确的空档）。
+	bool ApplyReward(const FZCLevelRewardRow& Reward);
 
 	// 按定义表行名保存本局最终配置；后续奖励直接更新对应 Computed 数值。
 	UPROPERTY(VisibleInstanceOnly, Category = "ZC|Progression")
