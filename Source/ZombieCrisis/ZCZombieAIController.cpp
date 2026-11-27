@@ -26,6 +26,7 @@ void AZCZombieAIController::OnPossess(APawn* InPawn)
 
 	ZeroMoveTimes = 0;
 	LastPosition = Zombie->GetActorLocation();
+	NextFallbackSearchTime = 0.0;
 
 	UE_LOG(
 		LogTemp,
@@ -116,6 +117,61 @@ void AZCZombieAIController::UpdateChase()
 			*GetNameSafe(GetPawn()),
 			*GetNameSafe(Player)
 		);
+	}
+
+	// 正常追踪已开始或已经够近时，不改走备用点。
+	if (Result != EPathFollowingRequestResult::Failed) return;
+	//只有没找到路径才去备用点
+	const FVector PlayerFeetLocation = Player->GetNavAgentLocation();
+	if (FVector::DistSquared2D(FeetLocation, PlayerFeetLocation)
+		<= FMath::Square(FallbackStopDistance)) {
+		// 直追失败但已经够近：原地徘徊，无需再搜索备用点。
+		if (IsValid(Zombie)) {
+			Zombie->SetPacing(true);
+		}
+		return;
+	}
+
+	// 只有备用点搜索限频，下一轮仍优先尝试直接追踪。
+	const double NowTime = GetWorld()->GetTimeSeconds();
+	if (NowTime < NextFallbackSearchTime) return;
+	NextFallbackSearchTime = NowTime + 1.0;
+
+	FNavLocation FallbackLocation;
+	FVector TowardZombie = (FeetLocation - PlayerFeetLocation).GetSafeNormal2D();//僵尸和玩家的连线
+	FVector SideDirection(-TowardZombie.Y, TowardZombie.X, 0.f);
+	FVector CenterSample = PlayerFeetLocation + TowardZombie * 200.f;
+	const FVector SamplePoints[] = {
+	CenterSample,                         // 正对僵尸的一侧
+	CenterSample + SideDirection * 120.0,  // 连线旁边的一侧
+	CenterSample - SideDirection * 120.0   // 连线旁边的另一侧
+	};
+	const FVector FallbackSearchExtent(80.f, 80.f, 80.f);
+
+	EPathFollowingRequestResult::Type FallbackResult;
+	for (auto Point : SamplePoints) {
+		if (!NavSystem->ProjectPointToNavigation(
+			Point,
+			FallbackLocation,
+			FallbackSearchExtent,
+			&GetPawn()->GetNavAgentPropertiesRef())){
+			continue;
+		}
+		if ((FallbackResult = MoveToLocation(
+			FallbackLocation.Location,
+			5.f,
+			true,    // 到达容差计入僵尸半径
+			true,    // 使用导航寻路
+			false,   // 目标已投影
+			false,   // 沿用原追踪设置，不启用侧移
+			nullptr, // 使用 Controller 默认导航过滤器
+			false    // 不接受部分路径
+		)) == EPathFollowingRequestResult::RequestSuccessful) {
+			return;
+		}
+	}
+	if (IsValid(Zombie)) {
+		Zombie->SetPacing(true);
 	}
 }
 
